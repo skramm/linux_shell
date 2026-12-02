@@ -4,8 +4,10 @@
 # each command should appear only once
 
 lscpu;1;détails sur archi CPU;;;CPU
-lsusb;1;liste périphs USB;;;USB
+lsusb;1;liste périphs USB;usb-devices;;USB
+usb-devices;1;détails sur périphériques USB;lsusb;;?
 lsblk;1;liste périphs stockage "bloc";blkid;;storage
+udevadm;1;gestion périphériques (`udev`);;;?
 lsdev;1;infos générales sur _hardware_;;;hardware
 lsof;1;_list open files_;ss;;?
 ss;1;_socket statistics_;lsof;;?
