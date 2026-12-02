@@ -11,8 +11,8 @@
 
 **Note**: certaines commandes apparaissent dans plusieurs catégories
 
-314 commandes<br>
-36 _builtin_, 211 _installed_, 67 NI (_not installed_)
+316 commandes<br>
+36 _builtin_, 213 _installed_, 67 NI (_not installed_)
 
 
 ## 7
@@ -297,7 +297,7 @@
 | [lsof](man/man_lsof.md) | _list open files_ | [Système & _Hardware_](linux_cmds_list_cat.md#cat1) | [ss](linux_cmds_list_alpha.md#s) | _installed_ |
 | [lspci](man/man_lspci.md) | _list all PCI devices_ | [Système & _Hardware_](linux_cmds_list_cat.md#cat1) |  | _installed_ |
 | lstopo ([G](https://www.google.fr/search?q=linux+lstopo)) | architecture CPU (coeurs, RAM cache, ...) | [Système & _Hardware_](linux_cmds_list_cat.md#cat1) - [Mémoire](linux_cmds_list_cat.md#cat22) |  | NI |
-| [lsusb](man/man_lsusb.md) | liste périphs USB | [Système & _Hardware_](linux_cmds_list_cat.md#cat1) |  | _installed_ |
+| [lsusb](man/man_lsusb.md) | liste périphs USB | [Système & _Hardware_](linux_cmds_list_cat.md#cat1) | [usb-devices](linux_cmds_list_alpha.md#u) | _installed_ |
 
 ## M
 <a name='m'></a>
@@ -507,6 +507,7 @@
 
 | Nom | Description | Catégorie | Voir aussi | Statut |
 |-----|-----|-----|-----|-----|
+| [udevadm](man/man_udevadm.md) | gestion périphériques (`udev`) | [Système & _Hardware_](linux_cmds_list_cat.md#cat1) |  | _installed_ |
 | [ufw](man/man_ufw.md) |  pilote CLI de Firewall  | [Réseau](linux_cmds_list_cat.md#cat3) - [Sécurité & Performance](linux_cmds_list_cat.md#cat17) |  | _installed_ |
 | [umask](man/help_umask.md) | permissions par défaut | [Fichiers & permissions](linux_cmds_list_cat.md#cat5) | [chmod](linux_cmds_list_alpha.md#c) | _builtin_ |
 | [umount](man/man_umount.md) | démontage de partitions | [Disque & stockage](linux_cmds_list_cat.md#cat2) | [mount](linux_cmds_list_alpha.md#m) | _installed_ |
@@ -518,6 +519,7 @@
 | updatedb ([G](https://www.google.fr/search?q=linux+updatedb)) | mise à jour BDD `locate` | [Général](linux_cmds_list_cat.md#cat4) | [locate](linux_cmds_list_alpha.md#l) | NI |
 | upower ([G](https://www.google.fr/search?q=linux+upower)) | client du _daemon_ `upowerd`, gerant l'alimentation | [Système & _Hardware_](linux_cmds_list_cat.md#cat1) | [acpi](linux_cmds_list_alpha.md#a) | NI |
 | [uptime](man/man_uptime.md) | durée fonctionnement système | [Divers](linux_cmds_list_cat.md#cat7) |  | _installed_ |
+| [usb-devices](man/man_usb-devices.md) | détails sur périphériques USB | [Système & _Hardware_](linux_cmds_list_cat.md#cat1) | [lsusb](linux_cmds_list_alpha.md#l) | _installed_ |
 | [useradd](man/man_useradd.md) | création utilisateur (bas niveau!) | [Gestion utilisateurs](linux_cmds_list_cat.md#cat9) | [adduser](linux_cmds_list_alpha.md#a) | _installed_ |
 | [userdel](man/man_userdel.md) | suppression compte | [Gestion utilisateurs](linux_cmds_list_cat.md#cat9) |  | _installed_ |
 | [usermod](man/man_usermod.md) | modification compte utilisateur | [Gestion utilisateurs](linux_cmds_list_cat.md#cat9) |  | _installed_ |
@@ -600,5 +602,5 @@
 | [zramctl](man/man_zramctl.md) | paramétrage et controle de la compression RAM | [Gestion Kernel](linux_cmds_list_cat.md#cat13) |  | _installed_ |
 
 
-_MAJ: 2026-11-24T14:20:39+0000_,
+_MAJ: 2026-12-02T11:37:07+0000_,
 _OS: Ubuntu - 22.04.5 LTS (Jammy Jellyfish)_

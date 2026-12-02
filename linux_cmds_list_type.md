@@ -152,7 +152,7 @@
 | [lsmod](man/man_lsmod.md) | _show the status of modules in the kernel_ | [Gestion Kernel](linux_cmds_list_cat.md#cat13) |  |
 | [lsof](man/man_lsof.md) | _list open files_ | [Système & _Hardware_](linux_cmds_list_cat.md#cat1) | [ss](linux_cmds_list_alpha.md#s) |
 | [lspci](man/man_lspci.md) | _list all PCI devices_ | [Système & _Hardware_](linux_cmds_list_cat.md#cat1) |  |
-| [lsusb](man/man_lsusb.md) | liste périphs USB | [Système & _Hardware_](linux_cmds_list_cat.md#cat1) |  |
+| [lsusb](man/man_lsusb.md) | liste périphs USB | [Système & _Hardware_](linux_cmds_list_cat.md#cat1) | [usb-devices](linux_cmds_list_alpha.md#u) |
 | [make](man/man_make.md) | construction d'une cible en fonction des dépendances | [Dev](linux_cmds_list_cat.md#cat6) |  |
 | [man](man/man_man.md) | manuel | [Référence & aide des commandes](linux_cmds_list_cat.md#cat23) | [help](linux_cmds_list_alpha.md#h) |
 | [md5sum](man/man_md5sum.md) | calcul de hash MD5 | [Encodage/décodage & générateurs](linux_cmds_list_cat.md#cat20) |  |
@@ -235,12 +235,14 @@
 | [tree](man/man_tree.md) | affiche l'arborescence d'un dossier | [Manipulation dossiers](linux_cmds_list_cat.md#cat15) | [ls](linux_cmds_list_alpha.md#l) |
 | [tty](man/man_tty.md) | indique le terminal courant (`/dev/pts/XX`) | [Divers](linux_cmds_list_cat.md#cat7) |  |
 | [tune2fs](man/man_tune2fs.md) | paramétrage système de fichier "ext" | [Fichiers & permissions](linux_cmds_list_cat.md#cat5) |  |
+| [udevadm](man/man_udevadm.md) | gestion périphériques (`udev`) | [Système & _Hardware_](linux_cmds_list_cat.md#cat1) |  |
 | [ufw](man/man_ufw.md) |  pilote CLI de Firewall  | [Réseau](linux_cmds_list_cat.md#cat3) - [Sécurité & Performance](linux_cmds_list_cat.md#cat17) |  |
 | [umount](man/man_umount.md) | démontage de partitions | [Disque & stockage](linux_cmds_list_cat.md#cat2) | [mount](linux_cmds_list_alpha.md#m) |
 | [uname](man/man_uname.md) | version noyau | [Général](linux_cmds_list_cat.md#cat4) - [Gestion Kernel](linux_cmds_list_cat.md#cat13) | [lsb_release,arch](linux_cmds_list_alpha.md#l) |
 | [uniq](man/man_uniq.md) | suppression lignes identiques | [Traitement données texte](linux_cmds_list_cat.md#cat8) |  |
 | [unzip](man/man_unzip.md) | décompression zip | [Compression](linux_cmds_list_cat.md#cat19) | [zip](linux_cmds_list_alpha.md#z) |
 | [uptime](man/man_uptime.md) | durée fonctionnement système | [Divers](linux_cmds_list_cat.md#cat7) |  |
+| [usb-devices](man/man_usb-devices.md) | détails sur périphériques USB | [Système & _Hardware_](linux_cmds_list_cat.md#cat1) | [lsusb](linux_cmds_list_alpha.md#l) |
 | [useradd](man/man_useradd.md) | création utilisateur (bas niveau!) | [Gestion utilisateurs](linux_cmds_list_cat.md#cat9) | [adduser](linux_cmds_list_alpha.md#a) |
 | [userdel](man/man_userdel.md) | suppression compte | [Gestion utilisateurs](linux_cmds_list_cat.md#cat9) |  |
 | [usermod](man/man_usermod.md) | modification compte utilisateur | [Gestion utilisateurs](linux_cmds_list_cat.md#cat9) |  |
@@ -337,5 +339,5 @@
 
 
 
-_MAJ: 2026-11-24T14:20:39+0000_,
+_MAJ: 2026-12-02T11:37:07+0000_,
 _OS: Ubuntu - 22.04.5 LTS (Jammy Jellyfish)_

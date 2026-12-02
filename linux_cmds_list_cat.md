@@ -32,7 +32,7 @@ Catégories:
 * 25 - [Référence & aide des commandes](#cat23)
 * 26 - [Multimédia](#cat24)
 
-Total: 321 commandes
+Total: 323 commandes
 
 **Statut**: 
 - _builtin_: commande intégrée au Shell
@@ -200,7 +200,7 @@ Total: 321 commandes
 ## 8 - catégorie: Système & _Hardware_
 <a name='cat1'></a>
 
-22 commandes - <a href='#top'>Haut de page</a> - [Liste alphabétique](linux_cmds_list_alpha.md) - [Liste par type](linux_cmds_list_type.md)
+24 commandes - <a href='#top'>Haut de page</a> - [Liste alphabétique](linux_cmds_list_alpha.md) - [Liste par type](linux_cmds_list_type.md)
 
 | Nom | Description | Voir aussi | Statut |
 |-----|-----|-----|-----|
@@ -218,14 +218,16 @@ Total: 321 commandes
 | [lsof](man/man_lsof.md) | _list open files_ | [ss](linux_cmds_list_alpha.md#s) | _installed_ |
 | [lspci](man/man_lspci.md) | _list all PCI devices_ |  | _installed_ |
 | lstopo ([G](https://www.google.fr/search?q=linux+lstopo)) | architecture CPU (coeurs, RAM cache, ...) |  | NI |
-| [lsusb](man/man_lsusb.md) | liste périphs USB |  | _installed_ |
+| [lsusb](man/man_lsusb.md) | liste périphs USB | [usb-devices](linux_cmds_list_alpha.md#u) | _installed_ |
 | [reboot](man/man_reboot.md) | reboot | [shutdown,halt](linux_cmds_list_alpha.md#s) | _installed_ |
 | sensors ([G](https://www.google.fr/search?q=linux+sensors)) | données capteurs (température, tension, etc.) |  | NI |
 | [shutdown](man/man_shutdown.md) | Comme son nom l'indique... | [reboot,halt](linux_cmds_list_alpha.md#r) | _installed_ |
 | [ss](man/man_ss.md) | _socket statistics_ | [lsof](linux_cmds_list_alpha.md#l) | _installed_ |
 | [su](man/man_su.md) | changement temporaire de _user_ | [sudo](linux_cmds_list_alpha.md#s) | _installed_ |
 | [sudo](man/man_sudo.md) | exécution d'une commande admin | [su](linux_cmds_list_alpha.md#s) | _installed_ |
+| [udevadm](man/man_udevadm.md) | gestion périphériques (`udev`) |  | _installed_ |
 | upower ([G](https://www.google.fr/search?q=linux+upower)) | client du _daemon_ `upowerd`, gerant l'alimentation | [acpi](linux_cmds_list_alpha.md#a) | NI |
+| [usb-devices](man/man_usb-devices.md) | détails sur périphériques USB | [lsusb](linux_cmds_list_alpha.md#l) | _installed_ |
 
 ## 9 - catégorie: Mémoire
 <a name='cat22'></a>
@@ -577,5 +579,5 @@ Total: 321 commandes
 | yt-dlp ([G](https://www.google.fr/search?q=linux+yt-dlp)) | téléchargement vidéos |  | NI |
 
 
-_MAJ: 2026-11-24T14:20:39+0000_,
+_MAJ: 2026-12-02T11:37:07+0000_,
 _OS: Ubuntu - 22.04.5 LTS (Jammy Jellyfish)_
