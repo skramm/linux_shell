@@ -11,8 +11,8 @@
 
 **Note**: certaines commandes apparaissent dans plusieurs catégories
 
-316 commandes<br>
-36 _builtin_, 213 _installed_, 67 NI (_not installed_)
+318 commandes<br>
+36 _builtin_, 215 _installed_, 67 NI (_not installed_)
 
 
 ## 7
@@ -20,7 +20,7 @@
 
 <a href='#top'>Haut de page</a> - [Liste par catégorie](linux_cmds_list_cat.md)
 
-[A](#a)-[B](#b)-[C](#c)-[D](#d)-[E](#e)-[F](#f)-[G](#g)-[H](#h)-[I](#i)-[J](#j)-[K](#k)-[L](#l)-[M](#m)-[N](#n)-[O](#o)-[P](#p)-[Q](#q)-[R](#r)-[S](#s)-[T](#t)-[U](#u)-[V](#v)-[W](#w)-[X](#x)-[Y](#y)-[Z](#z)-
+[ A ](#a)-[ B ](#b)-[ C ](#c)-[ D ](#d)-[ E ](#e)-[ F ](#f)-[ G ](#g)-[ H ](#h)-[ I ](#i)-[ J ](#j)-[ K ](#k)-[ L ](#l)-[ M ](#m)-[ N ](#n)-[ O ](#o)-[ P ](#p)-[ Q ](#q)-[ R ](#r)-[ S ](#s)-[ T ](#t)-[ U ](#u)-[ V ](#v)-[ W ](#w)-[ X ](#x)-[ Y ](#y)-[ Z ](#z)-
 
 | Nom | Description | Catégorie | Voir aussi | Statut |
 |-----|-----|-----|-----|-----|
@@ -31,7 +31,7 @@
 
 <a href='#top'>Haut de page</a> - [Liste par catégorie](linux_cmds_list_cat.md)
 
-[A](#a)-[B](#b)-[C](#c)-[D](#d)-[E](#e)-[F](#f)-[G](#g)-[H](#h)-[I](#i)-[J](#j)-[K](#k)-[L](#l)-[M](#m)-[N](#n)-[O](#o)-[P](#p)-[Q](#q)-[R](#r)-[S](#s)-[T](#t)-[U](#u)-[V](#v)-[W](#w)-[X](#x)-[Y](#y)-[Z](#z)-
+[ A ](#a)-[ B ](#b)-[ C ](#c)-[ D ](#d)-[ E ](#e)-[ F ](#f)-[ G ](#g)-[ H ](#h)-[ I ](#i)-[ J ](#j)-[ K ](#k)-[ L ](#l)-[ M ](#m)-[ N ](#n)-[ O ](#o)-[ P ](#p)-[ Q ](#q)-[ R ](#r)-[ S ](#s)-[ T ](#t)-[ U ](#u)-[ V ](#v)-[ W ](#w)-[ X ](#x)-[ Y ](#y)-[ Z ](#z)-
 
 | Nom | Description | Catégorie | Voir aussi | Statut |
 |-----|-----|-----|-----|-----|
@@ -57,7 +57,7 @@
 
 <a href='#top'>Haut de page</a> - [Liste par catégorie](linux_cmds_list_cat.md)
 
-[A](#a)-[B](#b)-[C](#c)-[D](#d)-[E](#e)-[F](#f)-[G](#g)-[H](#h)-[I](#i)-[J](#j)-[K](#k)-[L](#l)-[M](#m)-[N](#n)-[O](#o)-[P](#p)-[Q](#q)-[R](#r)-[S](#s)-[T](#t)-[U](#u)-[V](#v)-[W](#w)-[X](#x)-[Y](#y)-[Z](#z)-
+[ A ](#a)-[ B ](#b)-[ C ](#c)-[ D ](#d)-[ E ](#e)-[ F ](#f)-[ G ](#g)-[ H ](#h)-[ I ](#i)-[ J ](#j)-[ K ](#k)-[ L ](#l)-[ M ](#m)-[ N ](#n)-[ O ](#o)-[ P ](#p)-[ Q ](#q)-[ R ](#r)-[ S ](#s)-[ T ](#t)-[ U ](#u)-[ V ](#v)-[ W ](#w)-[ X ](#x)-[ Y ](#y)-[ Z ](#z)-
 
 | Nom | Description | Catégorie | Voir aussi | Statut |
 |-----|-----|-----|-----|-----|
@@ -79,7 +79,7 @@
 
 <a href='#top'>Haut de page</a> - [Liste par catégorie](linux_cmds_list_cat.md)
 
-[A](#a)-[B](#b)-[C](#c)-[D](#d)-[E](#e)-[F](#f)-[G](#g)-[H](#h)-[I](#i)-[J](#j)-[K](#k)-[L](#l)-[M](#m)-[N](#n)-[O](#o)-[P](#p)-[Q](#q)-[R](#r)-[S](#s)-[T](#t)-[U](#u)-[V](#v)-[W](#w)-[X](#x)-[Y](#y)-[Z](#z)-
+[ A ](#a)-[ B ](#b)-[ C ](#c)-[ D ](#d)-[ E ](#e)-[ F ](#f)-[ G ](#g)-[ H ](#h)-[ I ](#i)-[ J ](#j)-[ K ](#k)-[ L ](#l)-[ M ](#m)-[ N ](#n)-[ O ](#o)-[ P ](#p)-[ Q ](#q)-[ R ](#r)-[ S ](#s)-[ T ](#t)-[ U ](#u)-[ V ](#v)-[ W ](#w)-[ X ](#x)-[ Y ](#y)-[ Z ](#z)-
 
 | Nom | Description | Catégorie | Voir aussi | Statut |
 |-----|-----|-----|-----|-----|
@@ -113,7 +113,7 @@
 
 <a href='#top'>Haut de page</a> - [Liste par catégorie](linux_cmds_list_cat.md)
 
-[A](#a)-[B](#b)-[C](#c)-[D](#d)-[E](#e)-[F](#f)-[G](#g)-[H](#h)-[I](#i)-[J](#j)-[K](#k)-[L](#l)-[M](#m)-[N](#n)-[O](#o)-[P](#p)-[Q](#q)-[R](#r)-[S](#s)-[T](#t)-[U](#u)-[V](#v)-[W](#w)-[X](#x)-[Y](#y)-[Z](#z)-
+[ A ](#a)-[ B ](#b)-[ C ](#c)-[ D ](#d)-[ E ](#e)-[ F ](#f)-[ G ](#g)-[ H ](#h)-[ I ](#i)-[ J ](#j)-[ K ](#k)-[ L ](#l)-[ M ](#m)-[ N ](#n)-[ O ](#o)-[ P ](#p)-[ Q ](#q)-[ R ](#r)-[ S ](#s)-[ T ](#t)-[ U ](#u)-[ V ](#v)-[ W ](#w)-[ X ](#x)-[ Y ](#y)-[ Z ](#z)-
 
 | Nom | Description | Catégorie | Voir aussi | Statut |
 |-----|-----|-----|-----|-----|
@@ -137,7 +137,7 @@
 
 <a href='#top'>Haut de page</a> - [Liste par catégorie](linux_cmds_list_cat.md)
 
-[A](#a)-[B](#b)-[C](#c)-[D](#d)-[E](#e)-[F](#f)-[G](#g)-[H](#h)-[I](#i)-[J](#j)-[K](#k)-[L](#l)-[M](#m)-[N](#n)-[O](#o)-[P](#p)-[Q](#q)-[R](#r)-[S](#s)-[T](#t)-[U](#u)-[V](#v)-[W](#w)-[X](#x)-[Y](#y)-[Z](#z)-
+[ A ](#a)-[ B ](#b)-[ C ](#c)-[ D ](#d)-[ E ](#e)-[ F ](#f)-[ G ](#g)-[ H ](#h)-[ I ](#i)-[ J ](#j)-[ K ](#k)-[ L ](#l)-[ M ](#m)-[ N ](#n)-[ O ](#o)-[ P ](#p)-[ Q ](#q)-[ R ](#r)-[ S ](#s)-[ T ](#t)-[ U ](#u)-[ V ](#v)-[ W ](#w)-[ X ](#x)-[ Y ](#y)-[ Z ](#z)-
 
 | Nom | Description | Catégorie | Voir aussi | Statut |
 |-----|-----|-----|-----|-----|
@@ -155,7 +155,7 @@
 
 <a href='#top'>Haut de page</a> - [Liste par catégorie](linux_cmds_list_cat.md)
 
-[A](#a)-[B](#b)-[C](#c)-[D](#d)-[E](#e)-[F](#f)-[G](#g)-[H](#h)-[I](#i)-[J](#j)-[K](#k)-[L](#l)-[M](#m)-[N](#n)-[O](#o)-[P](#p)-[Q](#q)-[R](#r)-[S](#s)-[T](#t)-[U](#u)-[V](#v)-[W](#w)-[X](#x)-[Y](#y)-[Z](#z)-
+[ A ](#a)-[ B ](#b)-[ C ](#c)-[ D ](#d)-[ E ](#e)-[ F ](#f)-[ G ](#g)-[ H ](#h)-[ I ](#i)-[ J ](#j)-[ K ](#k)-[ L ](#l)-[ M ](#m)-[ N ](#n)-[ O ](#o)-[ P ](#p)-[ Q ](#q)-[ R ](#r)-[ S ](#s)-[ T ](#t)-[ U ](#u)-[ V ](#v)-[ W ](#w)-[ X ](#x)-[ Y ](#y)-[ Z ](#z)-
 
 | Nom | Description | Catégorie | Voir aussi | Statut |
 |-----|-----|-----|-----|-----|
@@ -181,7 +181,7 @@
 
 <a href='#top'>Haut de page</a> - [Liste par catégorie](linux_cmds_list_cat.md)
 
-[A](#a)-[B](#b)-[C](#c)-[D](#d)-[E](#e)-[F](#f)-[G](#g)-[H](#h)-[I](#i)-[J](#j)-[K](#k)-[L](#l)-[M](#m)-[N](#n)-[O](#o)-[P](#p)-[Q](#q)-[R](#r)-[S](#s)-[T](#t)-[U](#u)-[V](#v)-[W](#w)-[X](#x)-[Y](#y)-[Z](#z)-
+[ A ](#a)-[ B ](#b)-[ C ](#c)-[ D ](#d)-[ E ](#e)-[ F ](#f)-[ G ](#g)-[ H ](#h)-[ I ](#i)-[ J ](#j)-[ K ](#k)-[ L ](#l)-[ M ](#m)-[ N ](#n)-[ O ](#o)-[ P ](#p)-[ Q ](#q)-[ R ](#r)-[ S ](#s)-[ T ](#t)-[ U ](#u)-[ V ](#v)-[ W ](#w)-[ X ](#x)-[ Y ](#y)-[ Z ](#z)-
 
 | Nom | Description | Catégorie | Voir aussi | Statut |
 |-----|-----|-----|-----|-----|
@@ -203,7 +203,7 @@
 
 <a href='#top'>Haut de page</a> - [Liste par catégorie](linux_cmds_list_cat.md)
 
-[A](#a)-[B](#b)-[C](#c)-[D](#d)-[E](#e)-[F](#f)-[G](#g)-[H](#h)-[I](#i)-[J](#j)-[K](#k)-[L](#l)-[M](#m)-[N](#n)-[O](#o)-[P](#p)-[Q](#q)-[R](#r)-[S](#s)-[T](#t)-[U](#u)-[V](#v)-[W](#w)-[X](#x)-[Y](#y)-[Z](#z)-
+[ A ](#a)-[ B ](#b)-[ C ](#c)-[ D ](#d)-[ E ](#e)-[ F ](#f)-[ G ](#g)-[ H ](#h)-[ I ](#i)-[ J ](#j)-[ K ](#k)-[ L ](#l)-[ M ](#m)-[ N ](#n)-[ O ](#o)-[ P ](#p)-[ Q ](#q)-[ R ](#r)-[ S ](#s)-[ T ](#t)-[ U ](#u)-[ V ](#v)-[ W ](#w)-[ X ](#x)-[ Y ](#y)-[ Z ](#z)-
 
 | Nom | Description | Catégorie | Voir aussi | Statut |
 |-----|-----|-----|-----|-----|
@@ -223,7 +223,7 @@
 
 <a href='#top'>Haut de page</a> - [Liste par catégorie](linux_cmds_list_cat.md)
 
-[A](#a)-[B](#b)-[C](#c)-[D](#d)-[E](#e)-[F](#f)-[G](#g)-[H](#h)-[I](#i)-[J](#j)-[K](#k)-[L](#l)-[M](#m)-[N](#n)-[O](#o)-[P](#p)-[Q](#q)-[R](#r)-[S](#s)-[T](#t)-[U](#u)-[V](#v)-[W](#w)-[X](#x)-[Y](#y)-[Z](#z)-
+[ A ](#a)-[ B ](#b)-[ C ](#c)-[ D ](#d)-[ E ](#e)-[ F ](#f)-[ G ](#g)-[ H ](#h)-[ I ](#i)-[ J ](#j)-[ K ](#k)-[ L ](#l)-[ M ](#m)-[ N ](#n)-[ O ](#o)-[ P ](#p)-[ Q ](#q)-[ R ](#r)-[ S ](#s)-[ T ](#t)-[ U ](#u)-[ V ](#v)-[ W ](#w)-[ X ](#x)-[ Y ](#y)-[ Z ](#z)-
 
 | Nom | Description | Catégorie | Voir aussi | Statut |
 |-----|-----|-----|-----|-----|
@@ -245,7 +245,7 @@
 
 <a href='#top'>Haut de page</a> - [Liste par catégorie](linux_cmds_list_cat.md)
 
-[A](#a)-[B](#b)-[C](#c)-[D](#d)-[E](#e)-[F](#f)-[G](#g)-[H](#h)-[I](#i)-[J](#j)-[K](#k)-[L](#l)-[M](#m)-[N](#n)-[O](#o)-[P](#p)-[Q](#q)-[R](#r)-[S](#s)-[T](#t)-[U](#u)-[V](#v)-[W](#w)-[X](#x)-[Y](#y)-[Z](#z)-
+[ A ](#a)-[ B ](#b)-[ C ](#c)-[ D ](#d)-[ E ](#e)-[ F ](#f)-[ G ](#g)-[ H ](#h)-[ I ](#i)-[ J ](#j)-[ K ](#k)-[ L ](#l)-[ M ](#m)-[ N ](#n)-[ O ](#o)-[ P ](#p)-[ Q ](#q)-[ R ](#r)-[ S ](#s)-[ T ](#t)-[ U ](#u)-[ V ](#v)-[ W ](#w)-[ X ](#x)-[ Y ](#y)-[ Z ](#z)-
 
 | Nom | Description | Catégorie | Voir aussi | Statut |
 |-----|-----|-----|-----|-----|
@@ -260,7 +260,7 @@
 
 <a href='#top'>Haut de page</a> - [Liste par catégorie](linux_cmds_list_cat.md)
 
-[A](#a)-[B](#b)-[C](#c)-[D](#d)-[E](#e)-[F](#f)-[G](#g)-[H](#h)-[I](#i)-[J](#j)-[K](#k)-[L](#l)-[M](#m)-[N](#n)-[O](#o)-[P](#p)-[Q](#q)-[R](#r)-[S](#s)-[T](#t)-[U](#u)-[V](#v)-[W](#w)-[X](#x)-[Y](#y)-[Z](#z)-
+[ A ](#a)-[ B ](#b)-[ C ](#c)-[ D ](#d)-[ E ](#e)-[ F ](#f)-[ G ](#g)-[ H ](#h)-[ I ](#i)-[ J ](#j)-[ K ](#k)-[ L ](#l)-[ M ](#m)-[ N ](#n)-[ O ](#o)-[ P ](#p)-[ Q ](#q)-[ R ](#r)-[ S ](#s)-[ T ](#t)-[ U ](#u)-[ V ](#v)-[ W ](#w)-[ X ](#x)-[ Y ](#y)-[ Z ](#z)-
 
 | Nom | Description | Catégorie | Voir aussi | Statut |
 |-----|-----|-----|-----|-----|
@@ -272,7 +272,7 @@
 
 <a href='#top'>Haut de page</a> - [Liste par catégorie](linux_cmds_list_cat.md)
 
-[A](#a)-[B](#b)-[C](#c)-[D](#d)-[E](#e)-[F](#f)-[G](#g)-[H](#h)-[I](#i)-[J](#j)-[K](#k)-[L](#l)-[M](#m)-[N](#n)-[O](#o)-[P](#p)-[Q](#q)-[R](#r)-[S](#s)-[T](#t)-[U](#u)-[V](#v)-[W](#w)-[X](#x)-[Y](#y)-[Z](#z)-
+[ A ](#a)-[ B ](#b)-[ C ](#c)-[ D ](#d)-[ E ](#e)-[ F ](#f)-[ G ](#g)-[ H ](#h)-[ I ](#i)-[ J ](#j)-[ K ](#k)-[ L ](#l)-[ M ](#m)-[ N ](#n)-[ O ](#o)-[ P ](#p)-[ Q ](#q)-[ R ](#r)-[ S ](#s)-[ T ](#t)-[ U ](#u)-[ V ](#v)-[ W ](#w)-[ X ](#x)-[ Y ](#y)-[ Z ](#z)-
 
 | Nom | Description | Catégorie | Voir aussi | Statut |
 |-----|-----|-----|-----|-----|
@@ -280,7 +280,7 @@
 | [ld](man/man_ld.md) | _linker_ de binaires | [Dev](linux_cmds_list_cat.md#cat6) |  | _installed_ |
 | [ldconfig](man/man_ldconfig.md) | _configure dynamic linker run-time bindings_ | [Dev](linux_cmds_list_cat.md#cat6) |  | _installed_ |
 | [less](man/man_less.md) | filtre d'affichage | [Édition/visualisation fichiers](linux_cmds_list_cat.md#cat14) | [more](linux_cmds_list_alpha.md#m) | _installed_ |
-| [ln](man/man_ln.md) | création de lien, symbolique ou _hardlink_ | [Manipulation fichiers](linux_cmds_list_cat.md#cat11) | [GNU](linux_cmds_list_alpha.md#G) | _installed_ |
+| [ln](man/man_ln.md) | création de lien, symbolique ou _hardlink_ | [Manipulation fichiers](linux_cmds_list_cat.md#cat11) | [readlink](linux_cmds_list_alpha.md#r) | _installed_ |
 | locate ([G](https://www.google.fr/search?q=linux+locate)) | localise un programme dans le système | [Général](linux_cmds_list_cat.md#cat4) | [which](linux_cmds_list_alpha.md#w) | NI |
 | [logger](man/man_logger.md) | écriture dans un log système | [Sécurité & Performance](linux_cmds_list_cat.md#cat17) |  | _installed_ |
 | [loginctl](man/man_loginctl.md) | _Control the systemd login manager_ | [Gestion Kernel](linux_cmds_list_cat.md#cat13) | [systemctl](linux_cmds_list_alpha.md#s) | _installed_ |
@@ -304,7 +304,7 @@
 
 <a href='#top'>Haut de page</a> - [Liste par catégorie](linux_cmds_list_cat.md)
 
-[A](#a)-[B](#b)-[C](#c)-[D](#d)-[E](#e)-[F](#f)-[G](#g)-[H](#h)-[I](#i)-[J](#j)-[K](#k)-[L](#l)-[M](#m)-[N](#n)-[O](#o)-[P](#p)-[Q](#q)-[R](#r)-[S](#s)-[T](#t)-[U](#u)-[V](#v)-[W](#w)-[X](#x)-[Y](#y)-[Z](#z)-
+[ A ](#a)-[ B ](#b)-[ C ](#c)-[ D ](#d)-[ E ](#e)-[ F ](#f)-[ G ](#g)-[ H ](#h)-[ I ](#i)-[ J ](#j)-[ K ](#k)-[ L ](#l)-[ M ](#m)-[ N ](#n)-[ O ](#o)-[ P ](#p)-[ Q ](#q)-[ R ](#r)-[ S ](#s)-[ T ](#t)-[ U ](#u)-[ V ](#v)-[ W ](#w)-[ X ](#x)-[ Y ](#y)-[ Z ](#z)-
 
 | Nom | Description | Catégorie | Voir aussi | Statut |
 |-----|-----|-----|-----|-----|
@@ -328,7 +328,7 @@
 
 <a href='#top'>Haut de page</a> - [Liste par catégorie](linux_cmds_list_cat.md)
 
-[A](#a)-[B](#b)-[C](#c)-[D](#d)-[E](#e)-[F](#f)-[G](#g)-[H](#h)-[I](#i)-[J](#j)-[K](#k)-[L](#l)-[M](#m)-[N](#n)-[O](#o)-[P](#p)-[Q](#q)-[R](#r)-[S](#s)-[T](#t)-[U](#u)-[V](#v)-[W](#w)-[X](#x)-[Y](#y)-[Z](#z)-
+[ A ](#a)-[ B ](#b)-[ C ](#c)-[ D ](#d)-[ E ](#e)-[ F ](#f)-[ G ](#g)-[ H ](#h)-[ I ](#i)-[ J ](#j)-[ K ](#k)-[ L ](#l)-[ M ](#m)-[ N ](#n)-[ O ](#o)-[ P ](#p)-[ Q ](#q)-[ R ](#r)-[ S ](#s)-[ T ](#t)-[ U ](#u)-[ V ](#v)-[ W ](#w)-[ X ](#x)-[ Y ](#y)-[ Z ](#z)-
 
 | Nom | Description | Catégorie | Voir aussi | Statut |
 |-----|-----|-----|-----|-----|
@@ -350,7 +350,7 @@
 
 <a href='#top'>Haut de page</a> - [Liste par catégorie](linux_cmds_list_cat.md)
 
-[A](#a)-[B](#b)-[C](#c)-[D](#d)-[E](#e)-[F](#f)-[G](#g)-[H](#h)-[I](#i)-[J](#j)-[K](#k)-[L](#l)-[M](#m)-[N](#n)-[O](#o)-[P](#p)-[Q](#q)-[R](#r)-[S](#s)-[T](#t)-[U](#u)-[V](#v)-[W](#w)-[X](#x)-[Y](#y)-[Z](#z)-
+[ A ](#a)-[ B ](#b)-[ C ](#c)-[ D ](#d)-[ E ](#e)-[ F ](#f)-[ G ](#g)-[ H ](#h)-[ I ](#i)-[ J ](#j)-[ K ](#k)-[ L ](#l)-[ M ](#m)-[ N ](#n)-[ O ](#o)-[ P ](#p)-[ Q ](#q)-[ R ](#r)-[ S ](#s)-[ T ](#t)-[ U ](#u)-[ V ](#v)-[ W ](#w)-[ X ](#x)-[ Y ](#y)-[ Z ](#z)-
 
 | Nom | Description | Catégorie | Voir aussi | Statut |
 |-----|-----|-----|-----|-----|
@@ -361,7 +361,7 @@
 
 <a href='#top'>Haut de page</a> - [Liste par catégorie](linux_cmds_list_cat.md)
 
-[A](#a)-[B](#b)-[C](#c)-[D](#d)-[E](#e)-[F](#f)-[G](#g)-[H](#h)-[I](#i)-[J](#j)-[K](#k)-[L](#l)-[M](#m)-[N](#n)-[O](#o)-[P](#p)-[Q](#q)-[R](#r)-[S](#s)-[T](#t)-[U](#u)-[V](#v)-[W](#w)-[X](#x)-[Y](#y)-[Z](#z)-
+[ A ](#a)-[ B ](#b)-[ C ](#c)-[ D ](#d)-[ E ](#e)-[ F ](#f)-[ G ](#g)-[ H ](#h)-[ I ](#i)-[ J ](#j)-[ K ](#k)-[ L ](#l)-[ M ](#m)-[ N ](#n)-[ O ](#o)-[ P ](#p)-[ Q ](#q)-[ R ](#r)-[ S ](#s)-[ T ](#t)-[ U ](#u)-[ V ](#v)-[ W ](#w)-[ X ](#x)-[ Y ](#y)-[ Z ](#z)-
 
 | Nom | Description | Catégorie | Voir aussi | Statut |
 |-----|-----|-----|-----|-----|
@@ -391,7 +391,7 @@
 
 <a href='#top'>Haut de page</a> - [Liste par catégorie](linux_cmds_list_cat.md)
 
-[A](#a)-[B](#b)-[C](#c)-[D](#d)-[E](#e)-[F](#f)-[G](#g)-[H](#h)-[I](#i)-[J](#j)-[K](#k)-[L](#l)-[M](#m)-[N](#n)-[O](#o)-[P](#p)-[Q](#q)-[R](#r)-[S](#s)-[T](#t)-[U](#u)-[V](#v)-[W](#w)-[X](#x)-[Y](#y)-[Z](#z)-
+[ A ](#a)-[ B ](#b)-[ C ](#c)-[ D ](#d)-[ E ](#e)-[ F ](#f)-[ G ](#g)-[ H ](#h)-[ I ](#i)-[ J ](#j)-[ K ](#k)-[ L ](#l)-[ M ](#m)-[ N ](#n)-[ O ](#o)-[ P ](#p)-[ Q ](#q)-[ R ](#r)-[ S ](#s)-[ T ](#t)-[ U ](#u)-[ V ](#v)-[ W ](#w)-[ X ](#x)-[ Y ](#y)-[ Z ](#z)-
 
 | Nom | Description | Catégorie | Voir aussi | Statut |
 |-----|-----|-----|-----|-----|
@@ -402,12 +402,13 @@
 
 <a href='#top'>Haut de page</a> - [Liste par catégorie](linux_cmds_list_cat.md)
 
-[A](#a)-[B](#b)-[C](#c)-[D](#d)-[E](#e)-[F](#f)-[G](#g)-[H](#h)-[I](#i)-[J](#j)-[K](#k)-[L](#l)-[M](#m)-[N](#n)-[O](#o)-[P](#p)-[Q](#q)-[R](#r)-[S](#s)-[T](#t)-[U](#u)-[V](#v)-[W](#w)-[X](#x)-[Y](#y)-[Z](#z)-
+[ A ](#a)-[ B ](#b)-[ C ](#c)-[ D ](#d)-[ E ](#e)-[ F ](#f)-[ G ](#g)-[ H ](#h)-[ I ](#i)-[ J ](#j)-[ K ](#k)-[ L ](#l)-[ M ](#m)-[ N ](#n)-[ O ](#o)-[ P ](#p)-[ Q ](#q)-[ R ](#r)-[ S ](#s)-[ T ](#t)-[ U ](#u)-[ V ](#v)-[ W ](#w)-[ X ](#x)-[ Y ](#y)-[ Z ](#z)-
 
 | Nom | Description | Catégorie | Voir aussi | Statut |
 |-----|-----|-----|-----|-----|
 | rdap ([G](https://www.google.fr/search?q=linux+rdap)) | infos/domaine | [Réseau](linux_cmds_list_cat.md#cat3) | [whois](linux_cmds_list_alpha.md#w) | NI |
 | [read](man/help_read.md) | saisie ligne (clavier ou fichier) | [Controle des scripts](linux_cmds_list_cat.md#cat16) |  | _builtin_ |
+| [readlink](man/man_readlink.md) | canonisation de lien symbolique | [Manipulation fichiers](linux_cmds_list_cat.md#cat11) | [ln](linux_cmds_list_alpha.md#l) | _installed_ |
 | [reboot](man/man_reboot.md) | reboot | [Système & _Hardware_](linux_cmds_list_cat.md#cat1) | [shutdown,halt](linux_cmds_list_alpha.md#s) | _installed_ |
 | [return](man/help_return.md) | fin de fonction | [Controle des scripts](linux_cmds_list_cat.md#cat16) | [exit,function](linux_cmds_list_alpha.md#e) | _builtin_ |
 | [rev](man/man_rev.md) | inversion de texte | [Traitement données texte](linux_cmds_list_cat.md#cat8) |  | _installed_ |
@@ -424,7 +425,7 @@
 
 <a href='#top'>Haut de page</a> - [Liste par catégorie](linux_cmds_list_cat.md)
 
-[A](#a)-[B](#b)-[C](#c)-[D](#d)-[E](#e)-[F](#f)-[G](#g)-[H](#h)-[I](#i)-[J](#j)-[K](#k)-[L](#l)-[M](#m)-[N](#n)-[O](#o)-[P](#p)-[Q](#q)-[R](#r)-[S](#s)-[T](#t)-[U](#u)-[V](#v)-[W](#w)-[X](#x)-[Y](#y)-[Z](#z)-
+[ A ](#a)-[ B ](#b)-[ C ](#c)-[ D ](#d)-[ E ](#e)-[ F ](#f)-[ G ](#g)-[ H ](#h)-[ I ](#i)-[ J ](#j)-[ K ](#k)-[ L ](#l)-[ M ](#m)-[ N ](#n)-[ O ](#o)-[ P ](#p)-[ Q ](#q)-[ R ](#r)-[ S ](#s)-[ T ](#t)-[ U ](#u)-[ V ](#v)-[ W ](#w)-[ X ](#x)-[ Y ](#y)-[ Z ](#z)-
 
 | Nom | Description | Catégorie | Voir aussi | Statut |
 |-----|-----|-----|-----|-----|
@@ -462,6 +463,7 @@
 | [strace](man/man_strace.md) | _trace system calls and signals_ | [Gestion Kernel](linux_cmds_list_cat.md#cat13) - [Sécurité & Performance](linux_cmds_list_cat.md#cat17) |  | _installed_ |
 | stress ([G](https://www.google.fr/search?q=linux+stress)) | génération de charge CPU | [Sécurité & Performance](linux_cmds_list_cat.md#cat17) |  | NI |
 | [strings](man/man_strings.md) | extraction de chaines dans des binaires | [Dev](linux_cmds_list_cat.md#cat6) |  | _installed_ |
+| [stty](man/man_stty.md) | _change and print terminal line settings_ | [Divers](linux_cmds_list_cat.md#cat7) |  | _installed_ |
 | [su](man/man_su.md) | changement temporaire de _user_ | [Système & _Hardware_](linux_cmds_list_cat.md#cat1) | [sudo](linux_cmds_list_alpha.md#s) | _installed_ |
 | [sudo](man/man_sudo.md) | exécution d'une commande admin | [Système & _Hardware_](linux_cmds_list_cat.md#cat1) | [su](linux_cmds_list_alpha.md#s) | _installed_ |
 | [swapoff](man/man_swapoff.md) | gestion mémoire _swap_ | [Mémoire](linux_cmds_list_cat.md#cat22) | [swapon](linux_cmds_list_alpha.md#s) | _installed_ |
@@ -473,7 +475,7 @@
 
 <a href='#top'>Haut de page</a> - [Liste par catégorie](linux_cmds_list_cat.md)
 
-[A](#a)-[B](#b)-[C](#c)-[D](#d)-[E](#e)-[F](#f)-[G](#g)-[H](#h)-[I](#i)-[J](#j)-[K](#k)-[L](#l)-[M](#m)-[N](#n)-[O](#o)-[P](#p)-[Q](#q)-[R](#r)-[S](#s)-[T](#t)-[U](#u)-[V](#v)-[W](#w)-[X](#x)-[Y](#y)-[Z](#z)-
+[ A ](#a)-[ B ](#b)-[ C ](#c)-[ D ](#d)-[ E ](#e)-[ F ](#f)-[ G ](#g)-[ H ](#h)-[ I ](#i)-[ J ](#j)-[ K ](#k)-[ L ](#l)-[ M ](#m)-[ N ](#n)-[ O ](#o)-[ P ](#p)-[ Q ](#q)-[ R ](#r)-[ S ](#s)-[ T ](#t)-[ U ](#u)-[ V ](#v)-[ W ](#w)-[ X ](#x)-[ Y ](#y)-[ Z ](#z)-
 
 | Nom | Description | Catégorie | Voir aussi | Statut |
 |-----|-----|-----|-----|-----|
@@ -503,7 +505,7 @@
 
 <a href='#top'>Haut de page</a> - [Liste par catégorie](linux_cmds_list_cat.md)
 
-[A](#a)-[B](#b)-[C](#c)-[D](#d)-[E](#e)-[F](#f)-[G](#g)-[H](#h)-[I](#i)-[J](#j)-[K](#k)-[L](#l)-[M](#m)-[N](#n)-[O](#o)-[P](#p)-[Q](#q)-[R](#r)-[S](#s)-[T](#t)-[U](#u)-[V](#v)-[W](#w)-[X](#x)-[Y](#y)-[Z](#z)-
+[ A ](#a)-[ B ](#b)-[ C ](#c)-[ D ](#d)-[ E ](#e)-[ F ](#f)-[ G ](#g)-[ H ](#h)-[ I ](#i)-[ J ](#j)-[ K ](#k)-[ L ](#l)-[ M ](#m)-[ N ](#n)-[ O ](#o)-[ P ](#p)-[ Q ](#q)-[ R ](#r)-[ S ](#s)-[ T ](#t)-[ U ](#u)-[ V ](#v)-[ W ](#w)-[ X ](#x)-[ Y ](#y)-[ Z ](#z)-
 
 | Nom | Description | Catégorie | Voir aussi | Statut |
 |-----|-----|-----|-----|-----|
@@ -530,7 +532,7 @@
 
 <a href='#top'>Haut de page</a> - [Liste par catégorie](linux_cmds_list_cat.md)
 
-[A](#a)-[B](#b)-[C](#c)-[D](#d)-[E](#e)-[F](#f)-[G](#g)-[H](#h)-[I](#i)-[J](#j)-[K](#k)-[L](#l)-[M](#m)-[N](#n)-[O](#o)-[P](#p)-[Q](#q)-[R](#r)-[S](#s)-[T](#t)-[U](#u)-[V](#v)-[W](#w)-[X](#x)-[Y](#y)-[Z](#z)-
+[ A ](#a)-[ B ](#b)-[ C ](#c)-[ D ](#d)-[ E ](#e)-[ F ](#f)-[ G ](#g)-[ H ](#h)-[ I ](#i)-[ J ](#j)-[ K ](#k)-[ L ](#l)-[ M ](#m)-[ N ](#n)-[ O ](#o)-[ P ](#p)-[ Q ](#q)-[ R ](#r)-[ S ](#s)-[ T ](#t)-[ U ](#u)-[ V ](#v)-[ W ](#w)-[ X ](#x)-[ Y ](#y)-[ Z ](#z)-
 
 | Nom | Description | Catégorie | Voir aussi | Statut |
 |-----|-----|-----|-----|-----|
@@ -541,7 +543,7 @@
 
 <a href='#top'>Haut de page</a> - [Liste par catégorie](linux_cmds_list_cat.md)
 
-[A](#a)-[B](#b)-[C](#c)-[D](#d)-[E](#e)-[F](#f)-[G](#g)-[H](#h)-[I](#i)-[J](#j)-[K](#k)-[L](#l)-[M](#m)-[N](#n)-[O](#o)-[P](#p)-[Q](#q)-[R](#r)-[S](#s)-[T](#t)-[U](#u)-[V](#v)-[W](#w)-[X](#x)-[Y](#y)-[Z](#z)-
+[ A ](#a)-[ B ](#b)-[ C ](#c)-[ D ](#d)-[ E ](#e)-[ F ](#f)-[ G ](#g)-[ H ](#h)-[ I ](#i)-[ J ](#j)-[ K ](#k)-[ L ](#l)-[ M ](#m)-[ N ](#n)-[ O ](#o)-[ P ](#p)-[ Q ](#q)-[ R ](#r)-[ S ](#s)-[ T ](#t)-[ U ](#u)-[ V ](#v)-[ W ](#w)-[ X ](#x)-[ Y ](#y)-[ Z ](#z)-
 
 | Nom | Description | Catégorie | Voir aussi | Statut |
 |-----|-----|-----|-----|-----|
@@ -563,7 +565,7 @@
 
 <a href='#top'>Haut de page</a> - [Liste par catégorie](linux_cmds_list_cat.md)
 
-[A](#a)-[B](#b)-[C](#c)-[D](#d)-[E](#e)-[F](#f)-[G](#g)-[H](#h)-[I](#i)-[J](#j)-[K](#k)-[L](#l)-[M](#m)-[N](#n)-[O](#o)-[P](#p)-[Q](#q)-[R](#r)-[S](#s)-[T](#t)-[U](#u)-[V](#v)-[W](#w)-[X](#x)-[Y](#y)-[Z](#z)-
+[ A ](#a)-[ B ](#b)-[ C ](#c)-[ D ](#d)-[ E ](#e)-[ F ](#f)-[ G ](#g)-[ H ](#h)-[ I ](#i)-[ J ](#j)-[ K ](#k)-[ L ](#l)-[ M ](#m)-[ N ](#n)-[ O ](#o)-[ P ](#p)-[ Q ](#q)-[ R ](#r)-[ S ](#s)-[ T ](#t)-[ U ](#u)-[ V ](#v)-[ W ](#w)-[ X ](#x)-[ Y ](#y)-[ Z ](#z)-
 
 | Nom | Description | Catégorie | Voir aussi | Statut |
 |-----|-----|-----|-----|-----|
@@ -580,7 +582,7 @@
 
 <a href='#top'>Haut de page</a> - [Liste par catégorie](linux_cmds_list_cat.md)
 
-[A](#a)-[B](#b)-[C](#c)-[D](#d)-[E](#e)-[F](#f)-[G](#g)-[H](#h)-[I](#i)-[J](#j)-[K](#k)-[L](#l)-[M](#m)-[N](#n)-[O](#o)-[P](#p)-[Q](#q)-[R](#r)-[S](#s)-[T](#t)-[U](#u)-[V](#v)-[W](#w)-[X](#x)-[Y](#y)-[Z](#z)-
+[ A ](#a)-[ B ](#b)-[ C ](#c)-[ D ](#d)-[ E ](#e)-[ F ](#f)-[ G ](#g)-[ H ](#h)-[ I ](#i)-[ J ](#j)-[ K ](#k)-[ L ](#l)-[ M ](#m)-[ N ](#n)-[ O ](#o)-[ P ](#p)-[ Q ](#q)-[ R ](#r)-[ S ](#s)-[ T ](#t)-[ U ](#u)-[ V ](#v)-[ W ](#w)-[ X ](#x)-[ Y ](#y)-[ Z ](#z)-
 
 | Nom | Description | Catégorie | Voir aussi | Statut |
 |-----|-----|-----|-----|-----|
@@ -593,7 +595,7 @@
 
 <a href='#top'>Haut de page</a> - [Liste par catégorie](linux_cmds_list_cat.md)
 
-[A](#a)-[B](#b)-[C](#c)-[D](#d)-[E](#e)-[F](#f)-[G](#g)-[H](#h)-[I](#i)-[J](#j)-[K](#k)-[L](#l)-[M](#m)-[N](#n)-[O](#o)-[P](#p)-[Q](#q)-[R](#r)-[S](#s)-[T](#t)-[U](#u)-[V](#v)-[W](#w)-[X](#x)-[Y](#y)-[Z](#z)-
+[ A ](#a)-[ B ](#b)-[ C ](#c)-[ D ](#d)-[ E ](#e)-[ F ](#f)-[ G ](#g)-[ H ](#h)-[ I ](#i)-[ J ](#j)-[ K ](#k)-[ L ](#l)-[ M ](#m)-[ N ](#n)-[ O ](#o)-[ P ](#p)-[ Q ](#q)-[ R ](#r)-[ S ](#s)-[ T ](#t)-[ U ](#u)-[ V ](#v)-[ W ](#w)-[ X ](#x)-[ Y ](#y)-[ Z ](#z)-
 
 | Nom | Description | Catégorie | Voir aussi | Statut |
 |-----|-----|-----|-----|-----|
@@ -602,5 +604,5 @@
 | [zramctl](man/man_zramctl.md) | paramétrage et controle de la compression RAM | [Gestion Kernel](linux_cmds_list_cat.md#cat13) |  | _installed_ |
 
 
-_MAJ: 2026-12-02T11:37:07+0000_,
+_MAJ: 2026-12-04T14:17:32+0000_,
 _OS: Ubuntu - 22.04.5 LTS (Jammy Jellyfish)_

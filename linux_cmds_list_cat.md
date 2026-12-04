@@ -32,7 +32,7 @@ Catégories:
 * 25 - [Référence & aide des commandes](#cat23)
 * 26 - [Multimédia](#cat24)
 
-Total: 323 commandes
+Total: 325 commandes
 
 **Statut**: 
 - _builtin_: commande intégrée au Shell
@@ -106,7 +106,7 @@ Total: 323 commandes
 ## 4 - catégorie: Manipulation fichiers
 <a name='cat11'></a>
 
-10 commandes - <a href='#top'>Haut de page</a> - [Liste alphabétique](linux_cmds_list_alpha.md) - [Liste par type](linux_cmds_list_type.md)
+11 commandes - <a href='#top'>Haut de page</a> - [Liste alphabétique](linux_cmds_list_alpha.md) - [Liste par type](linux_cmds_list_type.md)
 
 | Nom | Description | Voir aussi | Statut |
 |-----|-----|-----|-----|
@@ -115,8 +115,9 @@ Total: 323 commandes
 | [cp](man/man_cp.md) | copie fichier(s) | [mv](linux_cmds_list_alpha.md#m) | _installed_ |
 | [diff](man/man_diff.md) | différences entre 2 fichiers, ligne par ligne | [cmp](linux_cmds_list_alpha.md#c) | _installed_ |
 | exiftool ([G](https://www.google.fr/search?q=linux+exiftool)) | manipulation métadonnées fichier image, audio, etc. |  | NI |
-| [ln](man/man_ln.md) | création de lien, symbolique ou _hardlink_ | [GNU](linux_cmds_list_alpha.md#G) | _installed_ |
+| [ln](man/man_ln.md) | création de lien, symbolique ou _hardlink_ | [readlink](linux_cmds_list_alpha.md#r) | _installed_ |
 | [mv](man/man_mv.md) | déplacement/renommage | [cp](linux_cmds_list_alpha.md#c) | _installed_ |
+| [readlink](man/man_readlink.md) | canonisation de lien symbolique | [ln](linux_cmds_list_alpha.md#l) | _installed_ |
 | [rm](man/man_rm.md) | suppression fichier | [rmdir](linux_cmds_list_alpha.md#r) | _installed_ |
 | [rsync](man/man_rsync.md) | copie et synchronisation de fichiers entre machines |  | _installed_ |
 | [scp](man/man_scp.md) | tranfert de fichiers entre machines |  | _installed_ |
@@ -331,7 +332,7 @@ Total: 323 commandes
 ## 14 - catégorie: Divers
 <a name='cat7'></a>
 
-29 commandes - <a href='#top'>Haut de page</a> - [Liste alphabétique](linux_cmds_list_alpha.md) - [Liste par type](linux_cmds_list_type.md)
+30 commandes - <a href='#top'>Haut de page</a> - [Liste alphabétique](linux_cmds_list_alpha.md) - [Liste par type](linux_cmds_list_type.md)
 
 | Nom | Description | Voir aussi | Statut |
 |-----|-----|-----|-----|
@@ -355,6 +356,7 @@ Total: 323 commandes
 | [seq](man/man_seq.md) | _print a sequence of numbers_ |  | _installed_ |
 | [set](man/man_set.md) | paramétrage du shell |  | _builtin_ |
 | [sleep](man/man_sleep.md) | attente | [time,at](linux_cmds_list_alpha.md#t) | _installed_ |
+| [stty](man/man_stty.md) | _change and print terminal line settings_ |  | _installed_ |
 | [tee](man/man_tee.md) | modif redirection (stdout, stderr) |  | _installed_ |
 | [time](man/man_time.md) | chronométrage de tâche |  | _builtin_ |
 | [tty](man/man_tty.md) | indique le terminal courant (`/dev/pts/XX`) |  | _installed_ |
@@ -579,5 +581,5 @@ Total: 323 commandes
 | yt-dlp ([G](https://www.google.fr/search?q=linux+yt-dlp)) | téléchargement vidéos |  | NI |
 
 
-_MAJ: 2026-12-02T11:37:07+0000_,
+_MAJ: 2026-12-04T14:17:32+0000_,
 _OS: Ubuntu - 22.04.5 LTS (Jammy Jellyfish)_

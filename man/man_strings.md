@@ -173,4 +173,4 @@
        Texts.  A copy of the license is included in the section entitled "GNU
        Free Documentation License".
 
-binutils-2.38                     2025-12-03                        STRINGS(1)
+binutils-2.38                     2026-11-25                        STRINGS(1)

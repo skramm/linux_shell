@@ -139,7 +139,7 @@
 | [ld](man/man_ld.md) | _linker_ de binaires | [Dev](linux_cmds_list_cat.md#cat6) |  |
 | [ldconfig](man/man_ldconfig.md) | _configure dynamic linker run-time bindings_ | [Dev](linux_cmds_list_cat.md#cat6) |  |
 | [less](man/man_less.md) | filtre d'affichage | [Édition/visualisation fichiers](linux_cmds_list_cat.md#cat14) | [more](linux_cmds_list_alpha.md#m) |
-| [ln](man/man_ln.md) | création de lien, symbolique ou _hardlink_ | [Manipulation fichiers](linux_cmds_list_cat.md#cat11) | [GNU](linux_cmds_list_alpha.md#G) |
+| [ln](man/man_ln.md) | création de lien, symbolique ou _hardlink_ | [Manipulation fichiers](linux_cmds_list_cat.md#cat11) | [readlink](linux_cmds_list_alpha.md#r) |
 | [logger](man/man_logger.md) | écriture dans un log système | [Sécurité & Performance](linux_cmds_list_cat.md#cat17) |  |
 | [loginctl](man/man_loginctl.md) | _Control the systemd login manager_ | [Gestion Kernel](linux_cmds_list_cat.md#cat13) | [systemctl](linux_cmds_list_alpha.md#s) |
 | [look](man/man_look.md) | _display lines beginning with a given string_ | [Traitement données texte](linux_cmds_list_cat.md#cat8) |  |
@@ -185,6 +185,7 @@
 | [printenv](man/man_printenv.md) | liste var. environnement | [Divers](linux_cmds_list_cat.md#cat7) | [env](linux_cmds_list_alpha.md#e) |
 | [ps](man/man_ps.md) | snapshot des process | [Monitoring système](linux_cmds_list_cat.md#cat21) | [top,pstree](linux_cmds_list_alpha.md#t) |
 | [pstree](man/man_pstree.md) | arborescence des process | [Monitoring système](linux_cmds_list_cat.md#cat21) | [ps](linux_cmds_list_alpha.md#p) |
+| [readlink](man/man_readlink.md) | canonisation de lien symbolique | [Manipulation fichiers](linux_cmds_list_cat.md#cat11) | [ln](linux_cmds_list_alpha.md#l) |
 | [reboot](man/man_reboot.md) | reboot | [Système & _Hardware_](linux_cmds_list_cat.md#cat1) | [shutdown,halt](linux_cmds_list_alpha.md#s) |
 | [rev](man/man_rev.md) | inversion de texte | [Traitement données texte](linux_cmds_list_cat.md#cat8) |  |
 | [rm](man/man_rm.md) | suppression fichier | [Manipulation fichiers](linux_cmds_list_cat.md#cat11) | [rmdir](linux_cmds_list_alpha.md#r) |
@@ -218,6 +219,7 @@
 | [stat](man/man_stat.md) | détails complets sur un fichier | [Édition/visualisation fichiers](linux_cmds_list_cat.md#cat14) |  |
 | [strace](man/man_strace.md) | _trace system calls and signals_ | [Gestion Kernel](linux_cmds_list_cat.md#cat13) - [Sécurité & Performance](linux_cmds_list_cat.md#cat17) |  |
 | [strings](man/man_strings.md) | extraction de chaines dans des binaires | [Dev](linux_cmds_list_cat.md#cat6) |  |
+| [stty](man/man_stty.md) | _change and print terminal line settings_ | [Divers](linux_cmds_list_cat.md#cat7) |  |
 | [su](man/man_su.md) | changement temporaire de _user_ | [Système & _Hardware_](linux_cmds_list_cat.md#cat1) | [sudo](linux_cmds_list_alpha.md#s) |
 | [sudo](man/man_sudo.md) | exécution d'une commande admin | [Système & _Hardware_](linux_cmds_list_cat.md#cat1) | [su](linux_cmds_list_alpha.md#s) |
 | [swapoff](man/man_swapoff.md) | gestion mémoire _swap_ | [Mémoire](linux_cmds_list_cat.md#cat22) | [swapon](linux_cmds_list_alpha.md#s) |
@@ -263,7 +265,7 @@
 | [zip](man/man_zip.md) | compression zip | [Compression](linux_cmds_list_cat.md#cat19) | [gzip,unzip](linux_cmds_list_alpha.md#g) |
 | [zramctl](man/man_zramctl.md) | paramétrage et controle de la compression RAM | [Gestion Kernel](linux_cmds_list_cat.md#cat13) |  |
 
-[A](#a)-[B](#b)-[C](#c)-[D](#d)-[E](#e)-[F](#f)-[G](#g)-[H](#h)-[I](#i)-[J](#j)-[K](#k)-[L](#l)-[M](#m)-[N](#n)-[O](#o)-[P](#p)-[Q](#q)-[R](#r)-[S](#s)-[T](#t)-[U](#u)-[V](#v)-[W](#w)-[X](#x)-[Y](#y)-[Z](#z)-
+[ A ](#a)-[ B ](#b)-[ C ](#c)-[ D ](#d)-[ E ](#e)-[ F ](#f)-[ G ](#g)-[ H ](#h)-[ I ](#i)-[ J ](#j)-[ K ](#k)-[ L ](#l)-[ M ](#m)-[ N ](#n)-[ O ](#o)-[ P ](#p)-[ Q ](#q)-[ R ](#r)-[ S ](#s)-[ T ](#t)-[ U ](#u)-[ V ](#v)-[ W ](#w)-[ X ](#x)-[ Y ](#y)-[ Z ](#z)-
 
 ## Commandes "NI"
 
@@ -339,5 +341,5 @@
 
 
 
-_MAJ: 2026-12-02T11:37:07+0000_,
+_MAJ: 2026-12-04T14:17:32+0000_,
 _OS: Ubuntu - 22.04.5 LTS (Jammy Jellyfish)_
