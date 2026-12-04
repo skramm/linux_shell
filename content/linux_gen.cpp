@@ -366,7 +366,7 @@ void
 printAlpha( std::ofstream& f )
 {
 	for( uint8_t i=0;i<26;i++ )
-		f << "[" << (char)(i+'A') << "](#" << (char)(i+'a') << ")-";
+		f << "[ " << (char)(i+'A') << " ](#" << (char)(i+'a') << ")-";
 	f << "\n\n";
 }
 
@@ -495,10 +495,10 @@ genListAlpha(
 	std::sort( cmds.begin(), cmds.end() );
 	auto first_letter = cmds[0]._name.at(0);
 	bool start = true;
-	for( const auto& cmd: cmds )
+	for( const auto& cmd: cmds ) // parse all commands
 	{
 		auto first = cmd._name.at(0);
-		if( first != first_letter || start )
+		if( first != first_letter || start ) // new character, so print header again
 		{
 			f << "\n## " << (char)std::toupper(first)
 				<< "\n<a name='" << first << "'></a>\n\n"
@@ -511,19 +511,13 @@ genListAlpha(
 			first_letter = first;
 			start = false;
 		}
-
 		f << "| ";
 		printManLink( f, cmd );
 		f << " | " << cmd._comment << " | ";
-
-
 		printCategories( f, cmd, categs );
-
-
 		f << " | ";
 		printRelatedCommands( f, cmd );
 		f << " | " << getString(cmd._type) << " |\n";		
-
 	}
 	printfooter(f);
 }

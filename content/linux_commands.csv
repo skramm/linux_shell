@@ -84,7 +84,8 @@ uname;4-13;version noyau;lsb_release,arch;GNU;?
 cp;11;copie fichier(s);mv;GNU;?
 mv;11;déplacement/renommage;cp;GNU;?
 rm;11;suppression fichier;rmdir;GNU;?
-ln;11;création de lien, symbolique ou _hardlink_;GNU;;?
+ln;11;création de lien, symbolique ou _hardlink_;readlink;GNU;;?
+readlink;11;canonisation de lien symbolique;ln;GNU;;?
 cmp;11;comparaison de fichiers, par octet;diff;GNU;?
 comm;11;comparaison de fichiers, par ligne;diff;;?
 diff;11;différences entre 2 fichiers, ligne par ligne;cmp;;?
@@ -252,6 +253,7 @@ groupmod;9;modification d'un groupe d'utilisateurs;;;?
 which;7;localisation (chemin) d'un programme;locate;;?
 type;7;indique si une commande est interne (_builtin_) ou externe;;GNU;?
 tty;7;indique le terminal courant (`/dev/pts/XX`);;;?
+stty;7;_change and print terminal line settings_;;;?
 seq;7;_print a sequence of numbers_;;GNU;?
 nl;7;numérotation lignes d'un fichier;bat;GNU;?
 
