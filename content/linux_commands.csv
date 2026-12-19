@@ -45,7 +45,8 @@ pidof;12; donne le PID d'un process;ps;;?
 kill;12;stoppe un process par PID (envoi d'un signal POSIX);pkill;GNU;?
 pkill;12;stoppe un process par nom;kill;;?
 killall;12;stoppe tous les process par nom;;;?
-chrt;12;manipulation attributs d'un process;;;?
+chrt;12;manipulation attributs d'un process;taskset;;?
+taskset;12;_set or retrieve a process's CPU affinity_;chrt;;?
 fmt;7;text formatter;;;?
 
 fdisk;2;_manipulate disk partition table_;;;?
@@ -280,11 +281,12 @@ date;7;affiche date & heure;cal;GNU;?
 pv;7;_Pipe Viewer_ (monitoring de _pipe_ ou de copie);;;?
 cal;7;affichage calendrier;date;;?
 
-continue;_resume for, while, or until loops_;;;?
-if;16;test d'une condition;;;?
+continue;16;_resume for, while, or until loops_;;;?
+if;16;exécution conditionnelle;test;;?
+test;16;test d'une condition;if;;?
 while;16;;;;?
 for;16;;;;?
-exit;16;terminaison du script et renvoi  d'une valeur à l'OS;return;;?
+exit;16;terminaison du script et renvoi d'une valeur à l'OS;return;;?
 source;16;exécution d'un script dans le même shell;;GNU;?
 return;16;fin de fonction;exit,function;;?
 function;16;définition d'une fonction Bash;;;?
