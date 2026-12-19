@@ -46,6 +46,8 @@
 | [until](man/help_until.md) | exécution d'une commande tant qu'un test est vrai | [Controle des scripts](linux_cmds_list_cat.md#cat16) |  |
 | [while](man/help_while.md) |  | [Controle des scripts](linux_cmds_list_cat.md#cat16) |  |
 
+[ A ](#a)-[ B ](#b)-[ C ](#c)-[ D ](#d)-[ E ](#e)-[ F ](#f)-[ G ](#g)-[ H ](#h)-[ I ](#i)-[ J ](#j)-[ K ](#k)-[ L ](#l)-[ M ](#m)-[ N ](#n)-[ O ](#o)-[ P ](#p)-[ Q ](#q)-[ R ](#r)-[ S ](#s)-[ T ](#t)-[ U ](#u)-[ V ](#v)-[ W ](#w)-[ X ](#x)-[ Y ](#y)-[ Z ](#z)-
+
 ## Commandes "_installed_"
 
 | Nom | Description | Catégorie | Voir aussi |
@@ -267,8 +269,6 @@
 | [zip](man/man_zip.md) | compression zip | [Compression](linux_cmds_list_cat.md#cat19) | [gzip,unzip](linux_cmds_list_alpha.md#g) |
 | [zramctl](man/man_zramctl.md) | paramétrage et controle de la compression RAM | [Gestion Kernel](linux_cmds_list_cat.md#cat13) |  |
 
-[ A ](#a)-[ B ](#b)-[ C ](#c)-[ D ](#d)-[ E ](#e)-[ F ](#f)-[ G ](#g)-[ H ](#h)-[ I ](#i)-[ J ](#j)-[ K ](#k)-[ L ](#l)-[ M ](#m)-[ N ](#n)-[ O ](#o)-[ P ](#p)-[ Q ](#q)-[ R ](#r)-[ S ](#s)-[ T ](#t)-[ U ](#u)-[ V ](#v)-[ W ](#w)-[ X ](#x)-[ Y ](#y)-[ Z ](#z)-
-
 ## Commandes "NI"
 
 | Nom | Description | Catégorie | Voir aussi |
@@ -343,5 +343,5 @@
 
 
 
-_MAJ: 2026-12-19T07:34:16+0000_,
+_MAJ: 2026-12-19T17:19:12+0000_,
 _OS: Ubuntu - 22.04.5 LTS (Jammy Jellyfish)_

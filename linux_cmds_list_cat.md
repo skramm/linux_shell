@@ -584,5 +584,5 @@ Total: 328 commandes
 | yt-dlp ([G](https://www.google.fr/search?q=linux+yt-dlp)) | téléchargement vidéos |  | NI |
 
 
-_MAJ: 2026-12-19T07:34:16+0000_,
+_MAJ: 2026-12-19T17:19:12+0000_,
 _OS: Ubuntu - 22.04.5 LTS (Jammy Jellyfish)_

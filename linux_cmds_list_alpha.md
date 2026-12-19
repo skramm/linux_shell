@@ -18,7 +18,7 @@
 ## 7
 <a name='7'></a>
 
-<a href='#top'>Haut de page</a> - [Liste par catégorie](linux_cmds_list_cat.md)
+<a href='#top'>Haut de page</a> - [Liste par catégorie](linux_cmds_list_cat.md) - [Liste par type](linux_cmds_list_type.md)
 
 [ A ](#a)-[ B ](#b)-[ C ](#c)-[ D ](#d)-[ E ](#e)-[ F ](#f)-[ G ](#g)-[ H ](#h)-[ I ](#i)-[ J ](#j)-[ K ](#k)-[ L ](#l)-[ M ](#m)-[ N ](#n)-[ O ](#o)-[ P ](#p)-[ Q ](#q)-[ R ](#r)-[ S ](#s)-[ T ](#t)-[ U ](#u)-[ V ](#v)-[ W ](#w)-[ X ](#x)-[ Y ](#y)-[ Z ](#z)-
 
@@ -29,7 +29,7 @@
 ## A
 <a name='a'></a>
 
-<a href='#top'>Haut de page</a> - [Liste par catégorie](linux_cmds_list_cat.md)
+<a href='#top'>Haut de page</a> - [Liste par catégorie](linux_cmds_list_cat.md) - [Liste par type](linux_cmds_list_type.md)
 
 [ A ](#a)-[ B ](#b)-[ C ](#c)-[ D ](#d)-[ E ](#e)-[ F ](#f)-[ G ](#g)-[ H ](#h)-[ I ](#i)-[ J ](#j)-[ K ](#k)-[ L ](#l)-[ M ](#m)-[ N ](#n)-[ O ](#o)-[ P ](#p)-[ Q ](#q)-[ R ](#r)-[ S ](#s)-[ T ](#t)-[ U ](#u)-[ V ](#v)-[ W ](#w)-[ X ](#x)-[ Y ](#y)-[ Z ](#z)-
 
@@ -55,7 +55,7 @@
 ## B
 <a name='b'></a>
 
-<a href='#top'>Haut de page</a> - [Liste par catégorie](linux_cmds_list_cat.md)
+<a href='#top'>Haut de page</a> - [Liste par catégorie](linux_cmds_list_cat.md) - [Liste par type](linux_cmds_list_type.md)
 
 [ A ](#a)-[ B ](#b)-[ C ](#c)-[ D ](#d)-[ E ](#e)-[ F ](#f)-[ G ](#g)-[ H ](#h)-[ I ](#i)-[ J ](#j)-[ K ](#k)-[ L ](#l)-[ M ](#m)-[ N ](#n)-[ O ](#o)-[ P ](#p)-[ Q ](#q)-[ R ](#r)-[ S ](#s)-[ T ](#t)-[ U ](#u)-[ V ](#v)-[ W ](#w)-[ X ](#x)-[ Y ](#y)-[ Z ](#z)-
 
@@ -77,7 +77,7 @@
 ## C
 <a name='c'></a>
 
-<a href='#top'>Haut de page</a> - [Liste par catégorie](linux_cmds_list_cat.md)
+<a href='#top'>Haut de page</a> - [Liste par catégorie](linux_cmds_list_cat.md) - [Liste par type](linux_cmds_list_type.md)
 
 [ A ](#a)-[ B ](#b)-[ C ](#c)-[ D ](#d)-[ E ](#e)-[ F ](#f)-[ G ](#g)-[ H ](#h)-[ I ](#i)-[ J ](#j)-[ K ](#k)-[ L ](#l)-[ M ](#m)-[ N ](#n)-[ O ](#o)-[ P ](#p)-[ Q ](#q)-[ R ](#r)-[ S ](#s)-[ T ](#t)-[ U ](#u)-[ V ](#v)-[ W ](#w)-[ X ](#x)-[ Y ](#y)-[ Z ](#z)-
 
@@ -111,7 +111,7 @@
 ## D
 <a name='d'></a>
 
-<a href='#top'>Haut de page</a> - [Liste par catégorie](linux_cmds_list_cat.md)
+<a href='#top'>Haut de page</a> - [Liste par catégorie](linux_cmds_list_cat.md) - [Liste par type](linux_cmds_list_type.md)
 
 [ A ](#a)-[ B ](#b)-[ C ](#c)-[ D ](#d)-[ E ](#e)-[ F ](#f)-[ G ](#g)-[ H ](#h)-[ I ](#i)-[ J ](#j)-[ K ](#k)-[ L ](#l)-[ M ](#m)-[ N ](#n)-[ O ](#o)-[ P ](#p)-[ Q ](#q)-[ R ](#r)-[ S ](#s)-[ T ](#t)-[ U ](#u)-[ V ](#v)-[ W ](#w)-[ X ](#x)-[ Y ](#y)-[ Z ](#z)-
 
@@ -135,7 +135,7 @@
 ## E
 <a name='e'></a>
 
-<a href='#top'>Haut de page</a> - [Liste par catégorie](linux_cmds_list_cat.md)
+<a href='#top'>Haut de page</a> - [Liste par catégorie](linux_cmds_list_cat.md) - [Liste par type](linux_cmds_list_type.md)
 
 [ A ](#a)-[ B ](#b)-[ C ](#c)-[ D ](#d)-[ E ](#e)-[ F ](#f)-[ G ](#g)-[ H ](#h)-[ I ](#i)-[ J ](#j)-[ K ](#k)-[ L ](#l)-[ M ](#m)-[ N ](#n)-[ O ](#o)-[ P ](#p)-[ Q ](#q)-[ R ](#r)-[ S ](#s)-[ T ](#t)-[ U ](#u)-[ V ](#v)-[ W ](#w)-[ X ](#x)-[ Y ](#y)-[ Z ](#z)-
 
@@ -153,7 +153,7 @@
 ## F
 <a name='f'></a>
 
-<a href='#top'>Haut de page</a> - [Liste par catégorie](linux_cmds_list_cat.md)
+<a href='#top'>Haut de page</a> - [Liste par catégorie](linux_cmds_list_cat.md) - [Liste par type](linux_cmds_list_type.md)
 
 [ A ](#a)-[ B ](#b)-[ C ](#c)-[ D ](#d)-[ E ](#e)-[ F ](#f)-[ G ](#g)-[ H ](#h)-[ I ](#i)-[ J ](#j)-[ K ](#k)-[ L ](#l)-[ M ](#m)-[ N ](#n)-[ O ](#o)-[ P ](#p)-[ Q ](#q)-[ R ](#r)-[ S ](#s)-[ T ](#t)-[ U ](#u)-[ V ](#v)-[ W ](#w)-[ X ](#x)-[ Y ](#y)-[ Z ](#z)-
 
@@ -179,7 +179,7 @@
 ## G
 <a name='g'></a>
 
-<a href='#top'>Haut de page</a> - [Liste par catégorie](linux_cmds_list_cat.md)
+<a href='#top'>Haut de page</a> - [Liste par catégorie](linux_cmds_list_cat.md) - [Liste par type](linux_cmds_list_type.md)
 
 [ A ](#a)-[ B ](#b)-[ C ](#c)-[ D ](#d)-[ E ](#e)-[ F ](#f)-[ G ](#g)-[ H ](#h)-[ I ](#i)-[ J ](#j)-[ K ](#k)-[ L ](#l)-[ M ](#m)-[ N ](#n)-[ O ](#o)-[ P ](#p)-[ Q ](#q)-[ R ](#r)-[ S ](#s)-[ T ](#t)-[ U ](#u)-[ V ](#v)-[ W ](#w)-[ X ](#x)-[ Y ](#y)-[ Z ](#z)-
 
@@ -201,7 +201,7 @@
 ## H
 <a name='h'></a>
 
-<a href='#top'>Haut de page</a> - [Liste par catégorie](linux_cmds_list_cat.md)
+<a href='#top'>Haut de page</a> - [Liste par catégorie](linux_cmds_list_cat.md) - [Liste par type](linux_cmds_list_type.md)
 
 [ A ](#a)-[ B ](#b)-[ C ](#c)-[ D ](#d)-[ E ](#e)-[ F ](#f)-[ G ](#g)-[ H ](#h)-[ I ](#i)-[ J ](#j)-[ K ](#k)-[ L ](#l)-[ M ](#m)-[ N ](#n)-[ O ](#o)-[ P ](#p)-[ Q ](#q)-[ R ](#r)-[ S ](#s)-[ T ](#t)-[ U ](#u)-[ V ](#v)-[ W ](#w)-[ X ](#x)-[ Y ](#y)-[ Z ](#z)-
 
@@ -221,7 +221,7 @@
 ## I
 <a name='i'></a>
 
-<a href='#top'>Haut de page</a> - [Liste par catégorie](linux_cmds_list_cat.md)
+<a href='#top'>Haut de page</a> - [Liste par catégorie](linux_cmds_list_cat.md) - [Liste par type](linux_cmds_list_type.md)
 
 [ A ](#a)-[ B ](#b)-[ C ](#c)-[ D ](#d)-[ E ](#e)-[ F ](#f)-[ G ](#g)-[ H ](#h)-[ I ](#i)-[ J ](#j)-[ K ](#k)-[ L ](#l)-[ M ](#m)-[ N ](#n)-[ O ](#o)-[ P ](#p)-[ Q ](#q)-[ R ](#r)-[ S ](#s)-[ T ](#t)-[ U ](#u)-[ V ](#v)-[ W ](#w)-[ X ](#x)-[ Y ](#y)-[ Z ](#z)-
 
@@ -243,7 +243,7 @@
 ## J
 <a name='j'></a>
 
-<a href='#top'>Haut de page</a> - [Liste par catégorie](linux_cmds_list_cat.md)
+<a href='#top'>Haut de page</a> - [Liste par catégorie](linux_cmds_list_cat.md) - [Liste par type](linux_cmds_list_type.md)
 
 [ A ](#a)-[ B ](#b)-[ C ](#c)-[ D ](#d)-[ E ](#e)-[ F ](#f)-[ G ](#g)-[ H ](#h)-[ I ](#i)-[ J ](#j)-[ K ](#k)-[ L ](#l)-[ M ](#m)-[ N ](#n)-[ O ](#o)-[ P ](#p)-[ Q ](#q)-[ R ](#r)-[ S ](#s)-[ T ](#t)-[ U ](#u)-[ V ](#v)-[ W ](#w)-[ X ](#x)-[ Y ](#y)-[ Z ](#z)-
 
@@ -258,7 +258,7 @@
 ## K
 <a name='k'></a>
 
-<a href='#top'>Haut de page</a> - [Liste par catégorie](linux_cmds_list_cat.md)
+<a href='#top'>Haut de page</a> - [Liste par catégorie](linux_cmds_list_cat.md) - [Liste par type](linux_cmds_list_type.md)
 
 [ A ](#a)-[ B ](#b)-[ C ](#c)-[ D ](#d)-[ E ](#e)-[ F ](#f)-[ G ](#g)-[ H ](#h)-[ I ](#i)-[ J ](#j)-[ K ](#k)-[ L ](#l)-[ M ](#m)-[ N ](#n)-[ O ](#o)-[ P ](#p)-[ Q ](#q)-[ R ](#r)-[ S ](#s)-[ T ](#t)-[ U ](#u)-[ V ](#v)-[ W ](#w)-[ X ](#x)-[ Y ](#y)-[ Z ](#z)-
 
@@ -270,7 +270,7 @@
 ## L
 <a name='l'></a>
 
-<a href='#top'>Haut de page</a> - [Liste par catégorie](linux_cmds_list_cat.md)
+<a href='#top'>Haut de page</a> - [Liste par catégorie](linux_cmds_list_cat.md) - [Liste par type](linux_cmds_list_type.md)
 
 [ A ](#a)-[ B ](#b)-[ C ](#c)-[ D ](#d)-[ E ](#e)-[ F ](#f)-[ G ](#g)-[ H ](#h)-[ I ](#i)-[ J ](#j)-[ K ](#k)-[ L ](#l)-[ M ](#m)-[ N ](#n)-[ O ](#o)-[ P ](#p)-[ Q ](#q)-[ R ](#r)-[ S ](#s)-[ T ](#t)-[ U ](#u)-[ V ](#v)-[ W ](#w)-[ X ](#x)-[ Y ](#y)-[ Z ](#z)-
 
@@ -302,7 +302,7 @@
 ## M
 <a name='m'></a>
 
-<a href='#top'>Haut de page</a> - [Liste par catégorie](linux_cmds_list_cat.md)
+<a href='#top'>Haut de page</a> - [Liste par catégorie](linux_cmds_list_cat.md) - [Liste par type](linux_cmds_list_type.md)
 
 [ A ](#a)-[ B ](#b)-[ C ](#c)-[ D ](#d)-[ E ](#e)-[ F ](#f)-[ G ](#g)-[ H ](#h)-[ I ](#i)-[ J ](#j)-[ K ](#k)-[ L ](#l)-[ M ](#m)-[ N ](#n)-[ O ](#o)-[ P ](#p)-[ Q ](#q)-[ R ](#r)-[ S ](#s)-[ T ](#t)-[ U ](#u)-[ V ](#v)-[ W ](#w)-[ X ](#x)-[ Y ](#y)-[ Z ](#z)-
 
@@ -326,7 +326,7 @@
 ## N
 <a name='n'></a>
 
-<a href='#top'>Haut de page</a> - [Liste par catégorie](linux_cmds_list_cat.md)
+<a href='#top'>Haut de page</a> - [Liste par catégorie](linux_cmds_list_cat.md) - [Liste par type](linux_cmds_list_type.md)
 
 [ A ](#a)-[ B ](#b)-[ C ](#c)-[ D ](#d)-[ E ](#e)-[ F ](#f)-[ G ](#g)-[ H ](#h)-[ I ](#i)-[ J ](#j)-[ K ](#k)-[ L ](#l)-[ M ](#m)-[ N ](#n)-[ O ](#o)-[ P ](#p)-[ Q ](#q)-[ R ](#r)-[ S ](#s)-[ T ](#t)-[ U ](#u)-[ V ](#v)-[ W ](#w)-[ X ](#x)-[ Y ](#y)-[ Z ](#z)-
 
@@ -348,7 +348,7 @@
 ## O
 <a name='o'></a>
 
-<a href='#top'>Haut de page</a> - [Liste par catégorie](linux_cmds_list_cat.md)
+<a href='#top'>Haut de page</a> - [Liste par catégorie](linux_cmds_list_cat.md) - [Liste par type](linux_cmds_list_type.md)
 
 [ A ](#a)-[ B ](#b)-[ C ](#c)-[ D ](#d)-[ E ](#e)-[ F ](#f)-[ G ](#g)-[ H ](#h)-[ I ](#i)-[ J ](#j)-[ K ](#k)-[ L ](#l)-[ M ](#m)-[ N ](#n)-[ O ](#o)-[ P ](#p)-[ Q ](#q)-[ R ](#r)-[ S ](#s)-[ T ](#t)-[ U ](#u)-[ V ](#v)-[ W ](#w)-[ X ](#x)-[ Y ](#y)-[ Z ](#z)-
 
@@ -359,7 +359,7 @@
 ## P
 <a name='p'></a>
 
-<a href='#top'>Haut de page</a> - [Liste par catégorie](linux_cmds_list_cat.md)
+<a href='#top'>Haut de page</a> - [Liste par catégorie](linux_cmds_list_cat.md) - [Liste par type](linux_cmds_list_type.md)
 
 [ A ](#a)-[ B ](#b)-[ C ](#c)-[ D ](#d)-[ E ](#e)-[ F ](#f)-[ G ](#g)-[ H ](#h)-[ I ](#i)-[ J ](#j)-[ K ](#k)-[ L ](#l)-[ M ](#m)-[ N ](#n)-[ O ](#o)-[ P ](#p)-[ Q ](#q)-[ R ](#r)-[ S ](#s)-[ T ](#t)-[ U ](#u)-[ V ](#v)-[ W ](#w)-[ X ](#x)-[ Y ](#y)-[ Z ](#z)-
 
@@ -389,7 +389,7 @@
 ## Q
 <a name='q'></a>
 
-<a href='#top'>Haut de page</a> - [Liste par catégorie](linux_cmds_list_cat.md)
+<a href='#top'>Haut de page</a> - [Liste par catégorie](linux_cmds_list_cat.md) - [Liste par type](linux_cmds_list_type.md)
 
 [ A ](#a)-[ B ](#b)-[ C ](#c)-[ D ](#d)-[ E ](#e)-[ F ](#f)-[ G ](#g)-[ H ](#h)-[ I ](#i)-[ J ](#j)-[ K ](#k)-[ L ](#l)-[ M ](#m)-[ N ](#n)-[ O ](#o)-[ P ](#p)-[ Q ](#q)-[ R ](#r)-[ S ](#s)-[ T ](#t)-[ U ](#u)-[ V ](#v)-[ W ](#w)-[ X ](#x)-[ Y ](#y)-[ Z ](#z)-
 
@@ -400,7 +400,7 @@
 ## R
 <a name='r'></a>
 
-<a href='#top'>Haut de page</a> - [Liste par catégorie](linux_cmds_list_cat.md)
+<a href='#top'>Haut de page</a> - [Liste par catégorie](linux_cmds_list_cat.md) - [Liste par type](linux_cmds_list_type.md)
 
 [ A ](#a)-[ B ](#b)-[ C ](#c)-[ D ](#d)-[ E ](#e)-[ F ](#f)-[ G ](#g)-[ H ](#h)-[ I ](#i)-[ J ](#j)-[ K ](#k)-[ L ](#l)-[ M ](#m)-[ N ](#n)-[ O ](#o)-[ P ](#p)-[ Q ](#q)-[ R ](#r)-[ S ](#s)-[ T ](#t)-[ U ](#u)-[ V ](#v)-[ W ](#w)-[ X ](#x)-[ Y ](#y)-[ Z ](#z)-
 
@@ -423,7 +423,7 @@
 ## S
 <a name='s'></a>
 
-<a href='#top'>Haut de page</a> - [Liste par catégorie](linux_cmds_list_cat.md)
+<a href='#top'>Haut de page</a> - [Liste par catégorie](linux_cmds_list_cat.md) - [Liste par type](linux_cmds_list_type.md)
 
 [ A ](#a)-[ B ](#b)-[ C ](#c)-[ D ](#d)-[ E ](#e)-[ F ](#f)-[ G ](#g)-[ H ](#h)-[ I ](#i)-[ J ](#j)-[ K ](#k)-[ L ](#l)-[ M ](#m)-[ N ](#n)-[ O ](#o)-[ P ](#p)-[ Q ](#q)-[ R ](#r)-[ S ](#s)-[ T ](#t)-[ U ](#u)-[ V ](#v)-[ W ](#w)-[ X ](#x)-[ Y ](#y)-[ Z ](#z)-
 
@@ -473,7 +473,7 @@
 ## T
 <a name='t'></a>
 
-<a href='#top'>Haut de page</a> - [Liste par catégorie](linux_cmds_list_cat.md)
+<a href='#top'>Haut de page</a> - [Liste par catégorie](linux_cmds_list_cat.md) - [Liste par type](linux_cmds_list_type.md)
 
 [ A ](#a)-[ B ](#b)-[ C ](#c)-[ D ](#d)-[ E ](#e)-[ F ](#f)-[ G ](#g)-[ H ](#h)-[ I ](#i)-[ J ](#j)-[ K ](#k)-[ L ](#l)-[ M ](#m)-[ N ](#n)-[ O ](#o)-[ P ](#p)-[ Q ](#q)-[ R ](#r)-[ S ](#s)-[ T ](#t)-[ U ](#u)-[ V ](#v)-[ W ](#w)-[ X ](#x)-[ Y ](#y)-[ Z ](#z)-
 
@@ -505,7 +505,7 @@
 ## U
 <a name='u'></a>
 
-<a href='#top'>Haut de page</a> - [Liste par catégorie](linux_cmds_list_cat.md)
+<a href='#top'>Haut de page</a> - [Liste par catégorie](linux_cmds_list_cat.md) - [Liste par type](linux_cmds_list_type.md)
 
 [ A ](#a)-[ B ](#b)-[ C ](#c)-[ D ](#d)-[ E ](#e)-[ F ](#f)-[ G ](#g)-[ H ](#h)-[ I ](#i)-[ J ](#j)-[ K ](#k)-[ L ](#l)-[ M ](#m)-[ N ](#n)-[ O ](#o)-[ P ](#p)-[ Q ](#q)-[ R ](#r)-[ S ](#s)-[ T ](#t)-[ U ](#u)-[ V ](#v)-[ W ](#w)-[ X ](#x)-[ Y ](#y)-[ Z ](#z)-
 
@@ -532,7 +532,7 @@
 ## V
 <a name='v'></a>
 
-<a href='#top'>Haut de page</a> - [Liste par catégorie](linux_cmds_list_cat.md)
+<a href='#top'>Haut de page</a> - [Liste par catégorie](linux_cmds_list_cat.md) - [Liste par type](linux_cmds_list_type.md)
 
 [ A ](#a)-[ B ](#b)-[ C ](#c)-[ D ](#d)-[ E ](#e)-[ F ](#f)-[ G ](#g)-[ H ](#h)-[ I ](#i)-[ J ](#j)-[ K ](#k)-[ L ](#l)-[ M ](#m)-[ N ](#n)-[ O ](#o)-[ P ](#p)-[ Q ](#q)-[ R ](#r)-[ S ](#s)-[ T ](#t)-[ U ](#u)-[ V ](#v)-[ W ](#w)-[ X ](#x)-[ Y ](#y)-[ Z ](#z)-
 
@@ -543,7 +543,7 @@
 ## W
 <a name='w'></a>
 
-<a href='#top'>Haut de page</a> - [Liste par catégorie](linux_cmds_list_cat.md)
+<a href='#top'>Haut de page</a> - [Liste par catégorie](linux_cmds_list_cat.md) - [Liste par type](linux_cmds_list_type.md)
 
 [ A ](#a)-[ B ](#b)-[ C ](#c)-[ D ](#d)-[ E ](#e)-[ F ](#f)-[ G ](#g)-[ H ](#h)-[ I ](#i)-[ J ](#j)-[ K ](#k)-[ L ](#l)-[ M ](#m)-[ N ](#n)-[ O ](#o)-[ P ](#p)-[ Q ](#q)-[ R ](#r)-[ S ](#s)-[ T ](#t)-[ U ](#u)-[ V ](#v)-[ W ](#w)-[ X ](#x)-[ Y ](#y)-[ Z ](#z)-
 
@@ -565,7 +565,7 @@
 ## X
 <a name='x'></a>
 
-<a href='#top'>Haut de page</a> - [Liste par catégorie](linux_cmds_list_cat.md)
+<a href='#top'>Haut de page</a> - [Liste par catégorie](linux_cmds_list_cat.md) - [Liste par type](linux_cmds_list_type.md)
 
 [ A ](#a)-[ B ](#b)-[ C ](#c)-[ D ](#d)-[ E ](#e)-[ F ](#f)-[ G ](#g)-[ H ](#h)-[ I ](#i)-[ J ](#j)-[ K ](#k)-[ L ](#l)-[ M ](#m)-[ N ](#n)-[ O ](#o)-[ P ](#p)-[ Q ](#q)-[ R ](#r)-[ S ](#s)-[ T ](#t)-[ U ](#u)-[ V ](#v)-[ W ](#w)-[ X ](#x)-[ Y ](#y)-[ Z ](#z)-
 
@@ -582,7 +582,7 @@
 ## Y
 <a name='y'></a>
 
-<a href='#top'>Haut de page</a> - [Liste par catégorie](linux_cmds_list_cat.md)
+<a href='#top'>Haut de page</a> - [Liste par catégorie](linux_cmds_list_cat.md) - [Liste par type](linux_cmds_list_type.md)
 
 [ A ](#a)-[ B ](#b)-[ C ](#c)-[ D ](#d)-[ E ](#e)-[ F ](#f)-[ G ](#g)-[ H ](#h)-[ I ](#i)-[ J ](#j)-[ K ](#k)-[ L ](#l)-[ M ](#m)-[ N ](#n)-[ O ](#o)-[ P ](#p)-[ Q ](#q)-[ R ](#r)-[ S ](#s)-[ T ](#t)-[ U ](#u)-[ V ](#v)-[ W ](#w)-[ X ](#x)-[ Y ](#y)-[ Z ](#z)-
 
@@ -595,7 +595,7 @@
 ## Z
 <a name='z'></a>
 
-<a href='#top'>Haut de page</a> - [Liste par catégorie](linux_cmds_list_cat.md)
+<a href='#top'>Haut de page</a> - [Liste par catégorie](linux_cmds_list_cat.md) - [Liste par type](linux_cmds_list_type.md)
 
 [ A ](#a)-[ B ](#b)-[ C ](#c)-[ D ](#d)-[ E ](#e)-[ F ](#f)-[ G ](#g)-[ H ](#h)-[ I ](#i)-[ J ](#j)-[ K ](#k)-[ L ](#l)-[ M ](#m)-[ N ](#n)-[ O ](#o)-[ P ](#p)-[ Q ](#q)-[ R ](#r)-[ S ](#s)-[ T ](#t)-[ U ](#u)-[ V ](#v)-[ W ](#w)-[ X ](#x)-[ Y ](#y)-[ Z ](#z)-
 
@@ -606,5 +606,5 @@
 | [zramctl](man/man_zramctl.md) | paramétrage et controle de la compression RAM | [Gestion Kernel](linux_cmds_list_cat.md#cat13) |  | _installed_ |
 
 
-_MAJ: 2026-12-19T07:34:16+0000_,
+_MAJ: 2026-12-19T17:19:12+0000_,
 _OS: Ubuntu - 22.04.5 LTS (Jammy Jellyfish)_
