@@ -41,6 +41,7 @@ Utilisation:
 /**
 \todo Instead of a (long & never ending) list of keywords, should instead search for all caps text on a single line with a regex !
 */
+#if 0
 std::vector<std::string> mantitles = {
 	"NAME"
 	,"LIBRARY"
@@ -83,6 +84,7 @@ std::vector<std::string> mantitles = {
 	,"MATH"               // jq
 	,"KNOWN BUGS"
 };
+#endif
 
 using Categories = std::vector<std::pair<int,std::string>>;
 
@@ -213,15 +215,15 @@ generateMan( std::string name )
 		auto ret2 = std::system( oss2.str().c_str() );
 		if( ret2 != 0 )
 		{
-			std::cout << "failure of:" << oss2.str() << "\n";
+			std::cout << "failure 2 of:" << oss2.str() << "\n";
 			return MT_NONE;
 		}
 		std::stringstream oss3;
-		oss3 << "sed -i 's/^\(" << name << ".*\\)$/`\1`/' ../man/help_" << name << ".md";
-		std::cout << oss3.str() << "\n"; // tmp, to check why this doesnt seem to work
+		oss3 << "sed -i 's/^" << name << ".+$/`&`/' ../man/help_" << name << ".md";
+//		std::cout << "processing '" << name << "': " << oss3.str() << "\n"; // tmp, to check why this doesnt seem to work
 		auto ret3 = std::system( oss3.str().c_str() );
 		if( ret3 != 0 )
-			std::cout << "failure of:" << oss3.str() << "\n";
+			std::cout << "failure 3 of:" << oss3.str() << "\n";
 
 		return MT_HELP;
 	}
@@ -232,6 +234,7 @@ generateMan( std::string name )
 		// remove first line
 		oss2 << "tail -n +2 /tmp/manfile >>../man/man_" << name << ".md";
 		auto ret2 = std::system( oss2.str().c_str() );
+#if 0
 		for( const auto& title: mantitles )
 		{
 			std::stringstream oss3;
@@ -243,6 +246,16 @@ generateMan( std::string name )
 				std::cout << "failure of:" << oss3.str() << "\n";
 			}
 		}
+#else
+		std::stringstream oss3;
+		// -E: extended regular expressions, -i: in place
+		oss3 << "sed -i -E 's/^[A-Z]+/## &/' ../man/man_" << name << ".md";
+		auto ret3 = std::system( oss3.str().c_str() );
+		if( ret3 != 0 )
+		{
+			std::cout << "failure 1 of:" << oss3.str() << "\n";
+		}
+#endif		
 		return MT_MAN;
 	}
 	return MT_NONE; // to avoid a warning
