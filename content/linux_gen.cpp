@@ -26,8 +26,21 @@ Utilisation:
 #include <chrono>
 #include <iomanip>
 
+#define STOI(a) \
+	try { \
+		stoi_val = std::stoi(a); \
+	} \
+	catch( std::exception& err ) \
+	{ \
+		std::cerr << "stoi error:\n- err=" << err.what() << "\n- value=-" << a << "-\n"; \
+	}
+
 /// static stuff, used to edit generated man pages with markdown section titles (`##`)
 /// source: https://man7.org/linux/man-pages/man7/man-pages.7.html
+/// (but added some that were found, but not listed above)
+/**
+\todo Instead of a (long & never ending) list of keywords, should instead search for all caps text on a single line with a regex !
+*/
 std::vector<std::string> mantitles = {
 	"NAME"
 	,"LIBRARY"
@@ -53,6 +66,22 @@ std::vector<std::string> mantitles = {
 	,"EXAMPLES"
 	,"AUTHORS"
 	,"SEE ALSO"
+	,"SUMMARY"
+	,"OUTPUT"
+	,"AUTHOR"
+	,"COPYRIGHT"
+	,"COMMANDS"
+	,"DIAGNOSTICS"
+	,"MEMORY MANAGEMENT"  // bzip2
+	,"RECOVERING DATA"    // bzip2
+	,"SOURCE OPTIONS"     // journalctl
+	,"FILTERING OPTIONS"  // journalctl
+	,"PAGER"              // journalctl
+	,"TYPES"              // jq
+	,"CONDITIONALS"       // jq
+	,"ADVANCED FEATURES"  // jq
+	,"MATH"               // jq
+	,"KNOWN BUGS"
 };
 
 using Categories = std::vector<std::pair<int,std::string>>;
@@ -76,7 +105,7 @@ split_string( const std::string &s, char delim )
 
 
 //--------------------------------------------------
-/// read CSV file \c filename
+/// Read CSV file \c filename
 std::vector<std::vector<std::string>>
 readCSV( std::string filename )
 {
@@ -113,12 +142,13 @@ readCSV_cat( std::string filename )
 	auto vcat = readCSV( filename );
 	Categories vout;
 	for( const auto& elems: vcat )
+	{
+		int stoi_val = 0;
+		STOI(elems[0]);
 		vout.push_back(
-			std::make_pair(
-				std::stoi(elems[0]),
-				elems[1]
-			)
+			std::make_pair( stoi_val, elems[1] )
 		);
+	}
 	return vout;
 }
 
@@ -128,11 +158,13 @@ createHeader( std::string str /* "man" or "help" */, std::string name )
 {
 	std::ofstream f( "../man/" + str + "_" + name + ".md" );
 	assert( f.is_open() );
-	f << "# Manuel de `" << name << "`\n\n"
-		<< "[alpha list](../linux_cmds_list_alpha.md) - "
-		<< "[cat list](../linux_cmds_list_cat.md)\n\n"
-		<< "<a href='https://www.google.fr/search?q=linux+" << name << "'>Google search</a>\n\n---\n"; 
-	f.close();
+	f << "# Documentation de `" << name
+		<< "`, générée via `" << str
+		<< "`\n\n[Liste alphabétique](../linux_cmds_list_alpha.md) - "
+		<< "[Liste par catégorie](../linux_cmds_list_cat.md) - "
+		<< "[Liste par type](../linux_cmds_list_type.md)\n\n"
+		<< "[Recherche Google](https://www.google.fr/search?q=linux+"
+		<< name << ")\n\n---\n"; 
 }
 
 //--------------------------------------------------
@@ -143,7 +175,21 @@ enum En_ManType
 };
 
 //--------------------------------------------------
-/// Generate man (or "help") md pages
+
+/// helper function for generateMan()
+/// !!! WIP !!!
+/*
+void
+addSeeAlso( std::string name )
+{
+	std::ofstream& f;
+	printRelatedCommands(
+	std::ofstream& f,
+	const Command& cmd
+)
+*/
+//--------------------------------------------------
+/// Generate man (or "help" for builtin) md pages
 /**
 If no `man`, an attempt is made with `help`
 
@@ -154,33 +200,43 @@ En_ManType
 generateMan( std::string name )
 {
 	std::stringstream oss;
-	oss << "man " << name << " >/tmp/manfile 2>/dev/null";
-	
+	oss << "man " << name << " 1>/tmp/manfile 2>>stderr";
 	auto ret = std::system( oss.str().c_str() ); // run "man"
+
+	std::stringstream oss2;
 	if( ret != 0 )                               // if no manual, then try with 'help'
 	{ 
 		createHeader( "help", name );
+//     addSeeAlso( name );
 
-		std::stringstream oss2;
-		oss2 << "bash -c 'help " << name << "' >>../man/help_" << name << ".md 2>/dev/null";
+		oss2 << "bash -c 'help " << name << "' >>../man/help_" << name << ".md 2>>stderr";
 		auto ret2 = std::system( oss2.str().c_str() );
 		if( ret2 != 0 )
 		{
 			std::cout << "failure of:" << oss2.str() << "\n";
 			return MT_NONE;
 		}
+		std::stringstream oss3;
+		oss3 << "sed -i 's/^\(" << name << ".*\\)$/`\1`/' ../man/help_" << name << ".md";
+		std::cout << oss3.str() << "\n"; // tmp, to check why this doesnt seem to work
+		auto ret3 = std::system( oss3.str().c_str() );
+		if( ret3 != 0 )
+			std::cout << "failure of:" << oss3.str() << "\n";
+
 		return MT_HELP;
 	}
 	else // edit man page to improve the markdown
 	{
 		createHeader( "man", name );
-		std::stringstream oss3;
+
 		// remove first line
-		oss3 << "tail -n +2 /tmp/manfile >>../man/man_" << name << ".md";
+		oss2 << "tail -n +2 /tmp/manfile >>../man/man_" << name << ".md";
+		auto ret2 = std::system( oss2.str().c_str() );
 		for( const auto& title: mantitles )
 		{
-			std::stringstream oss3;                 	// -i is for editing file "in place"
-			oss3 << "sed -E -i 's/^" << title << "/## " << title << "/' ../man/man_" << name << ".md";
+			std::stringstream oss3;
+			// -E: extended regular expressions, -i: in place
+			oss3 << "sed -i -E 's/^" << title << "/## " << title << "/' ../man/man_" << name << ".md";
 			auto ret3 = std::system( oss3.str().c_str() );
 			if( ret3 != 0 )
 			{
@@ -189,6 +245,7 @@ generateMan( std::string name )
 		}
 		return MT_MAN;
 	}
+	return MT_NONE; // to avoid a warning
 }
 
 /// Type of command on local machine
@@ -220,8 +277,9 @@ struct Command
 	std::string _name;
 	std::string _comment;
 	std::string _seealso;
+//	std::vector<std::string> _seealso;
 	En_Type     _type;
-	En_ManType  _mantype;
+	En_ManType  _mantype = MT_NONE;
 	
 	Command() = default;
 	Command( const std::vector<std::string>& vin )
@@ -233,13 +291,29 @@ struct Command
 		_comment = vin[2];
 		_seealso = vin[3];
 		_mantype = generateMan( _name );
-		_type    = En_Type( std::stoi( vin[4] ) );
+		int stoi_val = 0;
+		STOI( vin[4] );		
+		_type    = En_Type( stoi_val );
+
+#if 0
+// fill the "see also"
+		if( !vin[3].empty() ) // can be empty
+		{
+			auto vsa = split_string( vin[3], '-' );
+			for( const auto& sa: vsa )
+				_seealso.emplace_back( sa );
+		}
+#endif
 
 // fill the categories
 		auto cats = split_string( vin[1], '-' );
 		assert( !cats.empty() );
 		for( const auto& c: cats )
-			_cats.emplace_back( std::stoi( c ) );
+		{
+			int stoi_val = 0;
+			STOI( c );
+			_cats.emplace_back( stoi_val );
+		}
 	}
 	bool operator < ( const Command& other )
 	{
@@ -292,7 +366,7 @@ void
 printAlpha( std::ofstream& f )
 {
 	for( uint8_t i=0;i<26;i++ )
-		f << "[" << (char)(i+'A') << "](#" << (char)(i+'a') << ")-";
+		f << "[ " << (char)(i+'A') << " ](#" << (char)(i+'a') << ")-";
 	f << "\n\n";
 }
 
@@ -345,6 +419,55 @@ printCategories(
 }
 
 //--------------------------------------------------
+/// WIP...
+void
+printRelatedCommands(
+	std::ofstream& f,
+	const Command& cmd
+)
+{
+	if( !cmd._seealso.empty() )
+	{
+#if 1	
+		auto letter = cmd._seealso.at(0);
+		f << "[" << cmd._seealso << "](linux_cmds_list_alpha.md#" << letter << ")";
+#else
+		for( const auto& sa: _seealso )
+		{
+			auto sacmd = findCommand( sa );
+			if( sacmd._mantype == MT_HELP )
+				f << "[" << sacmd._name << "](man/help_" << sacmd._name << ".md)";
+			else
+				f << "[" << sacmd._name << "](man/man_" << sacmd._name << ".md)";
+		}
+#endif
+	}
+}
+
+//--------------------------------------------------
+void
+printManLink(
+	std::ofstream& f,
+	const Command& cmd
+)
+{
+	switch( cmd._mantype )
+	{
+		case MT_MAN:
+			f << "[" << cmd._name << "](man/man_" << cmd._name << ".md)";
+		break;
+		case MT_HELP:
+			f << "[" << cmd._name << "](man/help_" << cmd._name << ".md)";
+		break;
+		case MT_NONE:
+			f << cmd._name << " ([G](https://www.google.fr/search?q=linux+" << cmd._name << "))";
+		break;
+		default:
+			assert(0);
+	}
+}
+
+//--------------------------------------------------
 /// Generation of alphabetical list
 void
 genListAlpha(
@@ -356,7 +479,8 @@ genListAlpha(
 	std::ofstream f( fn );
 	assert( f.is_open() );
 	f << "# Linux Shell: liste alphabétique de commandes\n\n"
-		<< "[Liste par catégorie](linux_cmds_list_cat.md)\n\n"
+		<< "[Liste par catégorie](linux_cmds_list_cat.md) - "
+		<< "[Liste par type](linux_cmds_list_type.md)\n\n"
 		<< "<a name='#top'></a>\n\n";
 
 	printHeader( f );
@@ -371,14 +495,10 @@ genListAlpha(
 	std::sort( cmds.begin(), cmds.end() );
 	auto first_letter = cmds[0]._name.at(0);
 	bool start = true;
-	for( const auto& cmd: cmds )
+	for( const auto& cmd: cmds ) // parse all commands
 	{
-//		EnManType mtype = NONE;
-//		if( cmd._type != "NI" )        // generate man page
-//			mtype = generate_man( cmd._name );
-	
 		auto first = cmd._name.at(0);
-		if( first != first_letter || start )
+		if( first != first_letter || start ) // new character, so print header again
 		{
 			f << "\n## " << (char)std::toupper(first)
 				<< "\n<a name='" << first << "'></a>\n\n"
@@ -392,38 +512,13 @@ genListAlpha(
 			first_letter = first;
 			start = false;
 		}
-
 		f << "| ";
-		
-		switch( cmd._mantype )
-		{
-			case MT_MAN:
-				f << "[" << cmd._name << "](man/man_" << cmd._name << ".md";
-			break;
-			case MT_HELP:
-				f << "[" << cmd._name << "](man/help_" << cmd._name << ".md";
-			break;
-			case MT_NONE:
-				f << cmd._name << " ( [G](https://www.google.fr/search?q=linux+" << cmd._name << ") ";
-			break;
-			default:
-				assert(0);
-		}
-		f << ") | "<< cmd._comment << " | ";
-
-
+		printManLink( f, cmd );
+		f << " | " << cmd._comment << " | ";
 		printCategories( f, cmd, categs );
-
-
 		f << " | ";
-
-		if( !cmd._seealso.empty() )
-		{
-			auto letter = cmd._seealso.at(0);
-			f << "[" << cmd._seealso << "](#" << letter << ")";
-		}
+		printRelatedCommands( f, cmd );
 		f << " | " << getString(cmd._type) << " |\n";		
-
 	}
 	printfooter(f);
 }
@@ -473,15 +568,10 @@ genCat(
 	
 	for( const auto& cmd: newvec )
 	{
-		f << "| <a href='https://www.google.fr/search?q=linux+"
-			<< cmd._name << "'>" 
-			<< cmd._name << "</a> | "
-			<< cmd._comment << " | ";
-		if( !cmd._seealso.empty() )
-		{
-			auto letter = cmd._seealso.at(0);
-			f << "[" << cmd._seealso << "](linux_cmds_list_alpha.md#" << letter << ")";
-		}
+		f << "| ";
+		printManLink( f, cmd );
+		f << " | " << cmd._comment << " | ";
+		printRelatedCommands( f, cmd );
 		f << " | " << getString(cmd._type) << " |\n";
 	}
 }
@@ -537,15 +627,12 @@ printForType(
 	for( const auto& cmd: cmds )
 		if( cmd._type == type )
 		{
-			f << "| " << cmd._name
-				<< " | " << cmd._comment << " | ";
+			f << "| ";
+			printManLink( f, cmd );
+			f << " | " << cmd._comment << " | ";
 			printCategories( f, cmd, categs );
 			f << " | ";
-			if( !cmd._seealso.empty() )
-			{
-				auto letter = cmd._seealso.at(0);
-				f << "[" << cmd._seealso << "](linux_cmds_list_alpha.md#" << letter << ")";
-			}
+			printRelatedCommands( f, cmd );
 			f << " |\n";
 		}
 	f << "\n";

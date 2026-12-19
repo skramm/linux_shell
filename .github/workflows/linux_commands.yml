@@ -11,11 +11,16 @@ on:
 
 jobs:
   job_index:
-    runs-on: ubuntu-latest
+# changed on 20261120, see readme.md  
+#    runs-on: ubuntu-latest
+    runs-on: ubuntu-22.04
     steps:
       - uses: actions/checkout@v6
       - name: Show GCC version
         run: g++ --version
+      - run: sudo apt-get update
+      - run: sudo apt-get install lsb-release
+      - run: lsb_release -a
       - run: echo "shell=$SHELL"
       
       - name: Determination type
@@ -25,7 +30,6 @@ jobs:
         run: cd content; g++ linux_gen.cpp
       - name: Exécution
         run: cd content; ./a.out out.csv
-
       - run: rm content/out.csv
 
       - name: Ajout version OS
@@ -33,6 +37,7 @@ jobs:
           source /etc/os-release
           echo "_OS: $NAME - ${VERSION}_">> linux_cmds_list_alpha.md
           echo "_OS: $NAME - ${VERSION}_">> linux_cmds_list_cat.md
+          echo "_OS: $NAME - ${VERSION}_">> linux_cmds_list_type.md
 
       - name: auto commit
         uses: stefanzweifel/git-auto-commit-action@v7
