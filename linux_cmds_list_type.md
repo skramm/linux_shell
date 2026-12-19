@@ -13,18 +13,18 @@
 | [break](man/help_break.md) | sortie de boucle for, while | [Controle des scripts](linux_cmds_list_cat.md#cat16) | [for](linux_cmds_list_alpha.md#f) |
 | [case](man/help_case.md) |  | [Controle des scripts](linux_cmds_list_cat.md#cat16) |  |
 | [cd](man/help_cd.md) | _Change Directory_ | [Manipulation dossiers](linux_cmds_list_cat.md#cat15) | [pushd](linux_cmds_list_alpha.md#p) |
-| [continue](man/help_continue.md) |  | [undefined](linux_cmds_list_cat.md#cat0) |  |
+| [continue](man/help_continue.md) | _resume for, while, or until loops_ | [Controle des scripts](linux_cmds_list_cat.md#cat16) |  |
 | [echo](man/man_echo.md) | affichage de texte/variable | [Controle des scripts](linux_cmds_list_cat.md#cat16) | [printf](linux_cmds_list_alpha.md#p) |
 | [eval](man/help_eval.md) | exécute la commande passée en argument | [Divers](linux_cmds_list_cat.md#cat7) | [exec](linux_cmds_list_alpha.md#e) |
 | [exec](man/help_exec.md) | exécute la commande passée en argument dans le même process | [Divers](linux_cmds_list_cat.md#cat7) | [eval](linux_cmds_list_alpha.md#e) |
-| [exit](man/help_exit.md) | terminaison du script et renvoi  d'une valeur à l'OS | [Controle des scripts](linux_cmds_list_cat.md#cat16) | [return](linux_cmds_list_alpha.md#r) |
+| [exit](man/help_exit.md) | terminaison du script et renvoi d'une valeur à l'OS | [Controle des scripts](linux_cmds_list_cat.md#cat16) | [return](linux_cmds_list_alpha.md#r) |
 | [export](man/help_export.md) | exportation de variable dans un sous-shell | [Divers](linux_cmds_list_cat.md#cat7) |  |
 | [fg](man/help_fg.md) | passage d'un _job_ au premier plan (_ForeGround_) | [Gestion des jobs & process](linux_cmds_list_cat.md#cat12) | [bg](linux_cmds_list_alpha.md#b) |
 | [for](man/help_for.md) |  | [Controle des scripts](linux_cmds_list_cat.md#cat16) |  |
 | [function](man/help_function.md) | définition d'une fonction Bash | [Controle des scripts](linux_cmds_list_cat.md#cat16) |  |
 | [help](man/help_help.md) | liste commandes "_builtin_" et aide | [Référence & aide des commandes](linux_cmds_list_cat.md#cat23) | [man](linux_cmds_list_alpha.md#m) |
 | [history](man/man_history.md) | historique des commandes | [Général](linux_cmds_list_cat.md#cat4) |  |
-| [if](man/help_if.md) | test d'une condition | [Controle des scripts](linux_cmds_list_cat.md#cat16) |  |
+| [if](man/help_if.md) | exécution conditionnelle | [Controle des scripts](linux_cmds_list_cat.md#cat16) | [test](linux_cmds_list_alpha.md#t) |
 | [jobs](man/help_jobs.md) | affichage des _jobs_ lancés | [Gestion des jobs & process](linux_cmds_list_cat.md#cat12) |  |
 | [kill](man/man_kill.md) | stoppe un process par PID (envoi d'un signal POSIX) | [Gestion des jobs & process](linux_cmds_list_cat.md#cat12) | [pkill](linux_cmds_list_alpha.md#p) |
 | [popd](man/help_popd.md) | récupération dossier courant | [Manipulation dossiers](linux_cmds_list_cat.md#cat15) | [pushd](linux_cmds_list_alpha.md#p) |
@@ -36,6 +36,7 @@
 | [set](man/man_set.md) | paramétrage du shell | [Divers](linux_cmds_list_cat.md#cat7) |  |
 | [shift](man/help_shift.md) | décalage paramètres positionnels ($1, $2, ...) | [Controle des scripts](linux_cmds_list_cat.md#cat16) |  |
 | [source](man/help_source.md) | exécution d'un script dans le même shell | [Controle des scripts](linux_cmds_list_cat.md#cat16) |  |
+| [test](man/man_test.md) | test d'une condition | [Controle des scripts](linux_cmds_list_cat.md#cat16) | [if](linux_cmds_list_alpha.md#i) |
 | [test](man/man_test.md) | test d'une condition | [Controle des scripts](linux_cmds_list_cat.md#cat16) |  |
 | [time](man/man_time.md) | chronométrage de tâche | [Divers](linux_cmds_list_cat.md#cat7) |  |
 | [trap](man/help_trap.md) | interception de signal POSIX | [Controle des scripts](linux_cmds_list_cat.md#cat16) |  |
@@ -70,7 +71,7 @@
 | [chgrp](man/man_chgrp.md) | chgt groupe propriétaire fichier | [Fichiers & permissions](linux_cmds_list_cat.md#cat5) | [chown](linux_cmds_list_alpha.md#c) |
 | [chmod](man/man_chmod.md) | chgt permissions fichier | [Fichiers & permissions](linux_cmds_list_cat.md#cat5) |  |
 | [chown](man/man_chown.md) | chgt propriétaire fichier | [Fichiers & permissions](linux_cmds_list_cat.md#cat5) | [chgrp](linux_cmds_list_alpha.md#c) |
-| [chrt](man/man_chrt.md) | manipulation attributs d'un process | [Gestion des jobs & process](linux_cmds_list_cat.md#cat12) |  |
+| [chrt](man/man_chrt.md) | manipulation attributs d'un process | [Gestion des jobs & process](linux_cmds_list_cat.md#cat12) | [taskset](linux_cmds_list_alpha.md#t) |
 | [clear](man/man_clear.md) | effacement terminal | [Gestion Terminal](linux_cmds_list_cat.md#cat25) |  |
 | [cmake](man/man_cmake.md) | outil de _build_ multi OS | [Dev](linux_cmds_list_cat.md#cat6) |  |
 | [cmp](man/man_cmp.md) | comparaison de fichiers, par octet | [Manipulation fichiers](linux_cmds_list_cat.md#cat11) | [diff](linux_cmds_list_alpha.md#d) |
@@ -228,6 +229,7 @@
 | [tac](man/man_tac.md) | affichage fichier à l'envers | [Édition/visualisation fichiers](linux_cmds_list_cat.md#cat14) | [cat](linux_cmds_list_alpha.md#c) |
 | [tail](man/man_tail.md) | dernières lignes texte | [Édition/visualisation fichiers](linux_cmds_list_cat.md#cat14) | [head](linux_cmds_list_alpha.md#h) |
 | [tar](man/man_tar.md) | utilitaire archivage | [Compression](linux_cmds_list_cat.md#cat19) | [zip](linux_cmds_list_alpha.md#z) |
+| [taskset](man/man_taskset.md) | _set or retrieve a process's CPU affinity_ | [Gestion des jobs & process](linux_cmds_list_cat.md#cat12) | [chrt](linux_cmds_list_alpha.md#c) |
 | [tcpdump](man/man_tcpdump.md) | capture trames réseau (Wireshark en CLI) | [Réseau](linux_cmds_list_cat.md#cat3) |  |
 | [tee](man/man_tee.md) | modif redirection (stdout, stderr) | [Divers](linux_cmds_list_cat.md#cat7) |  |
 | [tmux](man/man_tmux.md) | multiplexeur de terminal | [Gestion Terminal](linux_cmds_list_cat.md#cat25) | [screen,terminal](linux_cmds_list_alpha.md#s) |
@@ -341,5 +343,5 @@
 
 
 
-_MAJ: 2026-12-04T14:17:32+0000_,
+_MAJ: 2026-12-19T07:34:16+0000_,
 _OS: Ubuntu - 22.04.5 LTS (Jammy Jellyfish)_
