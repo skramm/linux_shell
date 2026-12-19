@@ -32,7 +32,7 @@ Catégories:
 * 25 - [Référence & aide des commandes](#cat23)
 * 26 - [Multimédia](#cat24)
 
-Total: 325 commandes
+Total: 328 commandes
 
 **Statut**: 
 - _builtin_: commande intégrée au Shell
@@ -382,40 +382,43 @@ Total: 325 commandes
 ## 16 - catégorie: Gestion des jobs & process
 <a name='cat12'></a>
 
-8 commandes - <a href='#top'>Haut de page</a> - [Liste alphabétique](linux_cmds_list_alpha.md) - [Liste par type](linux_cmds_list_type.md)
+9 commandes - <a href='#top'>Haut de page</a> - [Liste alphabétique](linux_cmds_list_alpha.md) - [Liste par type](linux_cmds_list_type.md)
 
 | Nom | Description | Voir aussi | Statut |
 |-----|-----|-----|-----|
 | [bg](man/help_bg.md) | passage d'un _job_ en arrière plan (_BackGround_) | [fg](linux_cmds_list_alpha.md#f) | _builtin_ |
-| [chrt](man/man_chrt.md) | manipulation attributs d'un process |  | _installed_ |
+| [chrt](man/man_chrt.md) | manipulation attributs d'un process | [taskset](linux_cmds_list_alpha.md#t) | _installed_ |
 | [fg](man/help_fg.md) | passage d'un _job_ au premier plan (_ForeGround_) | [bg](linux_cmds_list_alpha.md#b) | _builtin_ |
 | [jobs](man/help_jobs.md) | affichage des _jobs_ lancés |  | _builtin_ |
 | [kill](man/man_kill.md) | stoppe un process par PID (envoi d'un signal POSIX) | [pkill](linux_cmds_list_alpha.md#p) | _builtin_ |
 | [killall](man/man_killall.md) | stoppe tous les process par nom |  | _installed_ |
 | [pidof](man/man_pidof.md) |  donne le PID d'un process | [ps](linux_cmds_list_alpha.md#p) | _installed_ |
 | [pkill](man/man_pkill.md) | stoppe un process par nom | [kill](linux_cmds_list_alpha.md#k) | _installed_ |
+| [taskset](man/man_taskset.md) | _set or retrieve a process's CPU affinity_ | [chrt](linux_cmds_list_alpha.md#c) | _installed_ |
 
 ## 17 - catégorie: Controle des scripts
 <a name='cat16'></a>
 
-18 commandes - <a href='#top'>Haut de page</a> - [Liste alphabétique](linux_cmds_list_alpha.md) - [Liste par type](linux_cmds_list_type.md)
+20 commandes - <a href='#top'>Haut de page</a> - [Liste alphabétique](linux_cmds_list_alpha.md) - [Liste par type](linux_cmds_list_type.md)
 
 | Nom | Description | Voir aussi | Statut |
 |-----|-----|-----|-----|
 | [basename](man/man_basename.md) | extraction nom à partir d'un chemin complet | [dirname](linux_cmds_list_alpha.md#d) | _installed_ |
 | [break](man/help_break.md) | sortie de boucle for, while | [for](linux_cmds_list_alpha.md#f) | _builtin_ |
 | [case](man/help_case.md) |  |  | _builtin_ |
+| [continue](man/help_continue.md) | _resume for, while, or until loops_ |  | _builtin_ |
 | [dirname](man/man_dirname.md) | extraction du dossier à partir d'un chemin complet | [basename](linux_cmds_list_alpha.md#b) | _installed_ |
 | [echo](man/man_echo.md) | affichage de texte/variable | [printf](linux_cmds_list_alpha.md#p) | _builtin_ |
-| [exit](man/help_exit.md) | terminaison du script et renvoi  d'une valeur à l'OS | [return](linux_cmds_list_alpha.md#r) | _builtin_ |
+| [exit](man/help_exit.md) | terminaison du script et renvoi d'une valeur à l'OS | [return](linux_cmds_list_alpha.md#r) | _builtin_ |
 | [for](man/help_for.md) |  |  | _builtin_ |
 | [function](man/help_function.md) | définition d'une fonction Bash |  | _builtin_ |
-| [if](man/help_if.md) | test d'une condition |  | _builtin_ |
+| [if](man/help_if.md) | exécution conditionnelle | [test](linux_cmds_list_alpha.md#t) | _builtin_ |
 | [printf](man/man_printf.md) | affichage de texte/variable formatté | [echo](linux_cmds_list_alpha.md#e) | _builtin_ |
 | [read](man/help_read.md) | saisie ligne (clavier ou fichier) |  | _builtin_ |
 | [return](man/help_return.md) | fin de fonction | [exit,function](linux_cmds_list_alpha.md#e) | _builtin_ |
 | [shift](man/help_shift.md) | décalage paramètres positionnels ($1, $2, ...) |  | _builtin_ |
 | [source](man/help_source.md) | exécution d'un script dans le même shell |  | _builtin_ |
+| [test](man/man_test.md) | test d'une condition | [if](linux_cmds_list_alpha.md#i) | _builtin_ |
 | [test](man/man_test.md) | test d'une condition |  | _builtin_ |
 | [trap](man/help_trap.md) | interception de signal POSIX |  | _builtin_ |
 | [until](man/help_until.md) | exécution d'une commande tant qu'un test est vrai |  | _builtin_ |
@@ -581,5 +584,5 @@ Total: 325 commandes
 | yt-dlp ([G](https://www.google.fr/search?q=linux+yt-dlp)) | téléchargement vidéos |  | NI |
 
 
-_MAJ: 2026-12-04T14:17:32+0000_,
+_MAJ: 2026-12-19T07:34:16+0000_,
 _OS: Ubuntu - 22.04.5 LTS (Jammy Jellyfish)_

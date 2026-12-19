@@ -137,4 +137,4 @@
        chfn(1), chsh(1), passwd(1), gpasswd(8), groupadd(8), groupdel(8),
        login.defs(5), useradd(8), userdel(8), usermod(8).
 
-shadow-utils 4.8.1                02/06/2024                       GROUPMOD(8)
+shadow-utils 4.8.1                12/04/2026                       GROUPMOD(8)

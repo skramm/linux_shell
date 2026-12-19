@@ -196,4 +196,4 @@
 ## SEE ALSO
        chpasswd(8), passwd(5), shadow(5), usermod(8).
 
-shadow-utils 4.8.1                02/06/2024                         PASSWD(1)
+shadow-utils 4.8.1                12/04/2026                         PASSWD(1)

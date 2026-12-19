@@ -11,8 +11,8 @@
 
 **Note**: certaines commandes apparaissent dans plusieurs catégories
 
-318 commandes<br>
-36 _builtin_, 215 _installed_, 67 NI (_not installed_)
+320 commandes<br>
+37 _builtin_, 216 _installed_, 67 NI (_not installed_)
 
 
 ## 7
@@ -91,14 +91,14 @@
 | [chgrp](man/man_chgrp.md) | chgt groupe propriétaire fichier | [Fichiers & permissions](linux_cmds_list_cat.md#cat5) | [chown](linux_cmds_list_alpha.md#c) | _installed_ |
 | [chmod](man/man_chmod.md) | chgt permissions fichier | [Fichiers & permissions](linux_cmds_list_cat.md#cat5) |  | _installed_ |
 | [chown](man/man_chown.md) | chgt propriétaire fichier | [Fichiers & permissions](linux_cmds_list_cat.md#cat5) | [chgrp](linux_cmds_list_alpha.md#c) | _installed_ |
-| [chrt](man/man_chrt.md) | manipulation attributs d'un process | [Gestion des jobs & process](linux_cmds_list_cat.md#cat12) |  | _installed_ |
+| [chrt](man/man_chrt.md) | manipulation attributs d'un process | [Gestion des jobs & process](linux_cmds_list_cat.md#cat12) | [taskset](linux_cmds_list_alpha.md#t) | _installed_ |
 | [clear](man/man_clear.md) | effacement terminal | [Gestion Terminal](linux_cmds_list_cat.md#cat25) |  | _installed_ |
 | cloc ([G](https://www.google.fr/search?q=linux+cloc)) | _Count Lines Of Code_ | [Dev](linux_cmds_list_cat.md#cat6) | [wc](linux_cmds_list_alpha.md#w) | NI |
 | [cmake](man/man_cmake.md) | outil de _build_ multi OS | [Dev](linux_cmds_list_cat.md#cat6) |  | _installed_ |
 | [cmp](man/man_cmp.md) | comparaison de fichiers, par octet | [Manipulation fichiers](linux_cmds_list_cat.md#cat11) | [diff](linux_cmds_list_alpha.md#d) | _installed_ |
 | [column](man/man_column.md) | transformation texte en colonnes | [Traitement données texte](linux_cmds_list_cat.md#cat8) |  | _installed_ |
 | [comm](man/man_comm.md) | comparaison de fichiers, par ligne | [Manipulation fichiers](linux_cmds_list_cat.md#cat11) | [diff](linux_cmds_list_alpha.md#d) | _installed_ |
-| [continue](man/help_continue.md) |  | [undefined](linux_cmds_list_cat.md#cat0) |  | _builtin_ |
+| [continue](man/help_continue.md) | _resume for, while, or until loops_ | [Controle des scripts](linux_cmds_list_cat.md#cat16) |  | _builtin_ |
 | [convert](man/man_convert.md) | conversion format d'image | [Divers](linux_cmds_list_cat.md#cat7) |  | _installed_ |
 | cowsay ([G](https://www.google.fr/search?q=linux+cowsay)) | [lien](https://en.wikipedia.org/wiki/Cattle#/media/File:Cow_(Fleckvieh_breed)_Oeschinensee_Slaunger_2009-07-07.jpg) | [Encodage/décodage & générateurs](linux_cmds_list_cat.md#cat20) |  | NI |
 | [cp](man/man_cp.md) | copie fichier(s) | [Manipulation fichiers](linux_cmds_list_cat.md#cat11) | [mv](linux_cmds_list_alpha.md#m) | _installed_ |
@@ -147,7 +147,7 @@
 | evtest ([G](https://www.google.fr/search?q=linux+evtest)) | affichage évènements clavier+souris | [Interface avec bureau](linux_cmds_list_cat.md#cat18) | [showkey,xev](linux_cmds_list_alpha.md#s) | NI |
 | [exec](man/help_exec.md) | exécute la commande passée en argument dans le même process | [Divers](linux_cmds_list_cat.md#cat7) | [eval](linux_cmds_list_alpha.md#e) | _builtin_ |
 | exiftool ([G](https://www.google.fr/search?q=linux+exiftool)) | manipulation métadonnées fichier image, audio, etc. | [Manipulation fichiers](linux_cmds_list_cat.md#cat11) |  | NI |
-| [exit](man/help_exit.md) | terminaison du script et renvoi  d'une valeur à l'OS | [Controle des scripts](linux_cmds_list_cat.md#cat16) | [return](linux_cmds_list_alpha.md#r) | _builtin_ |
+| [exit](man/help_exit.md) | terminaison du script et renvoi d'une valeur à l'OS | [Controle des scripts](linux_cmds_list_cat.md#cat16) | [return](linux_cmds_list_alpha.md#r) | _builtin_ |
 | [export](man/help_export.md) | exportation de variable dans un sous-shell | [Divers](linux_cmds_list_cat.md#cat7) |  | _builtin_ |
 
 ## F
@@ -229,7 +229,7 @@
 |-----|-----|-----|-----|-----|
 | [iconv](man/man_iconv.md) | conversion encodage (UTF8, Latin-1, ISO/IEC 8859, ...) | [Traitement données texte](linux_cmds_list_cat.md#cat8) |  | _installed_ |
 | [id](man/man_id.md) | affiche les infos sur un utilisateur | [Gestion utilisateurs](linux_cmds_list_cat.md#cat9) | [whoami](linux_cmds_list_alpha.md#w) | _installed_ |
-| [if](man/help_if.md) | test d'une condition | [Controle des scripts](linux_cmds_list_cat.md#cat16) |  | _builtin_ |
+| [if](man/help_if.md) | exécution conditionnelle | [Controle des scripts](linux_cmds_list_cat.md#cat16) | [test](linux_cmds_list_alpha.md#t) | _builtin_ |
 | ifdown ([G](https://www.google.fr/search?q=linux+ifdown)) | désactivation interface réseau | [Réseau](linux_cmds_list_cat.md#cat3) |  | NI |
 | iftop ([G](https://www.google.fr/search?q=linux+iftop)) | monitoring réseau | [Réseau](linux_cmds_list_cat.md#cat3) - [Monitoring système](linux_cmds_list_cat.md#cat21) |  | NI |
 | ifup ([G](https://www.google.fr/search?q=linux+ifup)) | activation interface réseau | [Réseau](linux_cmds_list_cat.md#cat3) |  | NI |
@@ -482,8 +482,10 @@
 | [tac](man/man_tac.md) | affichage fichier à l'envers | [Édition/visualisation fichiers](linux_cmds_list_cat.md#cat14) | [cat](linux_cmds_list_alpha.md#c) | _installed_ |
 | [tail](man/man_tail.md) | dernières lignes texte | [Édition/visualisation fichiers](linux_cmds_list_cat.md#cat14) | [head](linux_cmds_list_alpha.md#h) | _installed_ |
 | [tar](man/man_tar.md) | utilitaire archivage | [Compression](linux_cmds_list_cat.md#cat19) | [zip](linux_cmds_list_alpha.md#z) | _installed_ |
+| [taskset](man/man_taskset.md) | _set or retrieve a process's CPU affinity_ | [Gestion des jobs & process](linux_cmds_list_cat.md#cat12) | [chrt](linux_cmds_list_alpha.md#c) | _installed_ |
 | [tcpdump](man/man_tcpdump.md) | capture trames réseau (Wireshark en CLI) | [Réseau](linux_cmds_list_cat.md#cat3) |  | _installed_ |
 | [tee](man/man_tee.md) | modif redirection (stdout, stderr) | [Divers](linux_cmds_list_cat.md#cat7) |  | _installed_ |
+| [test](man/man_test.md) | test d'une condition | [Controle des scripts](linux_cmds_list_cat.md#cat16) | [if](linux_cmds_list_alpha.md#i) | _builtin_ |
 | [test](man/man_test.md) | test d'une condition | [Controle des scripts](linux_cmds_list_cat.md#cat16) |  | _builtin_ |
 | testdisk ([G](https://www.google.fr/search?q=linux+testdisk)) | récupération données HDD | [Disque & stockage](linux_cmds_list_cat.md#cat2) | [ddrescue](linux_cmds_list_alpha.md#d) | NI |
 | [time](man/man_time.md) | chronométrage de tâche | [Divers](linux_cmds_list_cat.md#cat7) |  | _builtin_ |
@@ -604,5 +606,5 @@
 | [zramctl](man/man_zramctl.md) | paramétrage et controle de la compression RAM | [Gestion Kernel](linux_cmds_list_cat.md#cat13) |  | _installed_ |
 
 
-_MAJ: 2026-12-04T14:17:32+0000_,
+_MAJ: 2026-12-19T07:34:16+0000_,
 _OS: Ubuntu - 22.04.5 LTS (Jammy Jellyfish)_

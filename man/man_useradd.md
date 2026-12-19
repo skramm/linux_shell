@@ -488,4 +488,4 @@
        groupmod(8), login.defs(5), newusers(8), subgid(5), subuid(5),
        userdel(8), usermod(8).
 
-shadow-utils 4.8.1                02/06/2024                        USERADD(8)
+shadow-utils 4.8.1                12/04/2026                        USERADD(8)

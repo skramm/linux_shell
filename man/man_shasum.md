@@ -83,4 +83,4 @@
 ## SEE ALSO
        shasum is implemented using the Perl module Digest::SHA.
 
-perl v5.34.0                      2026-11-05                         SHASUM(1)
+perl v5.34.0                      2026-11-30                         SHASUM(1)

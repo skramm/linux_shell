@@ -251,63 +251,102 @@ MULTI-HOST SECURITY
 
        See the --trust-sender option for additional details.
 
-       CAUTION: it is not particularly safe to use rsync to copy files from  a
-       case-preserving  filesystem to a case-ignoring filesystem.  If you must
-       perform such a copy, you should either disable symlinks via  --no-links
-       or  enable the munging of symlinks via --munge-links (and make sure you
-       use the right local or remote option).  This will  prevent  rsync  from
-       doing  potentially  dangerous  things if a symlink name overlaps with a
-       file or directory. It does not, however, ensure that  you  get  a  full
-       copy  of  all  the files (since that may not be possible when the names
-       overlap). A potentially better solution is to list all the source files
-       and  create  a safe list of filenames that you pass to the --files-from
-       option.  Any files that conflict in name would need  to  be  copied  to
-       different destination directories using more than one copy.
+   Copying between case-preserving and case-insensitive filesystems
+       Copying from case-preserving to case-insensitive  filesystems  requires
+       caution because it is possible for the name of a symbolic link to over‐
+       lap with the name of a file or directory once the case distinctions are
+       removed,  which  can  cause potentially dangerous results such as files
+       being written outside the destination directory hierarchy.  Either dis‐
+       able  symlinks  via  --no-links  or  enable the munging of symlinks via
+       --munge-links on the side which owns the source tree.   This  does  not
+       ensure  that every source file can be represented when names overlap. A
+       safe list supplied through --files-from can separate conflicting  names
+       into different destination directories.
 
-       While  a copy of a case-ignoring filesystem to a case-ignoring filesys‐
-       tem can work out fairly well, if no --delete-during or  --delete-before
-       option  is active, rsync can potentially update an existing file on the
-       receiveing side without noticing  that  the  upper-/lower-case  of  the
-       filename should be changed to match the sender.
+       Even between case-insensitive filesystems, rsync can update an existing
+       file without changing the filename's case to match  the  sender  unless
+       --delete-during or --delete-before is active.
+
+   Symbolic links
+       --archive (-a) includes --links (-l), which copies symlinks as symlinks
+       rather than copying their targets.  It  does  not  imply  --safe-links:
+       links pointing outside the copied tree are preserved unless that option
+       is requested. --munge-links stores symlinks in an unusable but recover‐
+       able form; --no-links drops them entirely.
+
+       For  example, rsync -ax SRC HOST:DEST preserves the symlinks inside SRC
+       without --insecure-links. A symlink in the path leading to DEST is dif‐
+       ferent:  rsync  must  follow it to reach the destination. By default it
+       follows that link only if it is owned by root or the user  running  the
+       receiver.  A  symlink  owned  by  another user is refused. The explicit
+       source argument selects the transfer root and is not  subject  to  this
+       ownership check. The -x option does not change these rules.
+
+       The  same  ownership  check applies to auxiliary files and directories;
+       see --insecure-links. That option disables the check and should only be
+       used  when  every directory along those paths is trusted. Root confine‐
+       ment is a separate restriction described under  --confine-root  and  in
+       rsyncd.conf(5).
+
+   Use strong checksums
+       Rsync  auto-negotiates  the  strongest checksum that both ends support;
+       keeping both local and remote rsync versions reasonably current is usu‐
+       ally  sufficient.   The  choice  can  be  pinned with --checksum-choice
+       (--cc) using a value such as sha1 or one of the  xxHash  variants.  The
+       RSYNC_CHECKSUM_LIST  environment  variable  can  constrain negotiation;
+       only very old peers fall back to MD4/MD5. This pre-transfer "does  this
+       file  need updating?" checksum is separate from the whole-file checksum
+       rsync normally computes to  verify  each  transferred  file  afterwards
+       (verification is off when --checksum-choice=none is forced).
+
+   Protocol version
+       The  client and server automatically negotiate the newest protocol they
+       both support. A current pair therefore uses the most recent shared ver‐
+       sion;  --protocol  only  forces  an older version for compatibility and
+       should not be used to downgrade a connection.  Avoiding  old  protocols
+       is therefore a matter of running a current rsync on both ends (a proto‐
+       col below 30 also forces the weak MD4 authentication digest on a daemon
+       connection --    see    the    AUTHENTICATION   STRENGTH   section   of
+       rsyncd.conf(5)).
 
 ADVANCED USAGE
-       The  syntax for requesting multiple files from a remote host is done by
-       specifying additional remote-host args in the same style as the  first,
+       The syntax for requesting multiple files from a remote host is done  by
+       specifying  additional remote-host args in the same style as the first,
        or with the hostname omitted.  For instance, all these work:
 
            rsync -aiv host:file1 :file2 host:file{3,4} /dest/
            rsync -aiv host::modname/file{1,2} host::modname/extra /dest/
            rsync -aiv host::modname/first ::extra-file{1,2} /dest/
 
-       Note  that  a  daemon connection only supports accessing one module per
-       copy command, so if the start of a follow-up path  doesn't  begin  with
+       Note that a daemon connection only supports accessing  one  module  per
+       copy  command,  so  if the start of a follow-up path doesn't begin with
        the modname of the first path, it is assumed to be a path in the module
        (such as the extra-file1 & extra-file2 that are grabbed above).
 
        Really old versions of rsync (2.6.9 and before) only allowed specifying
-       one  remote-source  arg,  so some people have instead relied on the re‐
-       mote-shell performing space splitting to break up an arg into  multiple
-       paths.  Such  unintuitive  behavior  is  no longer supported by default
+       one remote-source arg, so some people have instead relied  on  the  re‐
+       mote-shell  performing space splitting to break up an arg into multiple
+       paths. Such unintuitive behavior is  no  longer  supported  by  default
        (though you can request it, as described below).
 
        Starting in 3.2.4, filenames are passed to a remote shell in such a way
-       as  to preserve the characters you give it. Thus, if you ask for a file
+       as to preserve the characters you give it. Thus, if you ask for a  file
        with spaces in the name, that's what the remote rsync looks for:
 
            rsync -aiv host:'a simple file.pdf' /dest/
 
        If you use scripts that have been written to manually apply extra quot‐
-       ing  to the remote rsync args (or to require remote arg splitting), you
-       can ask rsync to let your script handle the extra  escaping.   This  is
-       done  by  either  adding the --old-args option to the rsync runs in the
-       script (which requires a new rsync) or exporting  RSYNC_OLD_ARGS=1  and
+       ing to the remote rsync args (or to require remote arg splitting),  you
+       can  ask  rsync  to let your script handle the extra escaping.  This is
+       done by either adding the --old-args option to the rsync  runs  in  the
+       script  (which  requires a new rsync) or exporting RSYNC_OLD_ARGS=1 and
        RSYNC_PROTECT_ARGS=0 (which works with old or new rsync versions).
 
 CONNECTING TO AN RSYNC DAEMON
-       It  is  also possible to use rsync without a remote shell as the trans‐
+       It is also possible to use rsync without a remote shell as  the  trans‐
        port.  In this case you will directly connect to a remote rsync daemon,
        typically using TCP port 873. (This obviously requires the daemon to be
-       running on the remote system, so refer to the STARTING AN RSYNC  DAEMON
+       running  on the remote system, so refer to the STARTING AN RSYNC DAEMON
        TO ACCEPT CONNECTIONS section below for information on that.)
 
        Using rsync in this way is the same as using it with a remote shell ex‐
@@ -319,16 +358,16 @@ CONNECTING TO AN RSYNC DAEMON
        o      The first element of the "path" is actually a module name.
 
        o      Additional remote source args can use an abbreviated syntax that
-              omits the hostname and/or the module name, as discussed  in  AD‐
+              omits  the  hostname and/or the module name, as discussed in AD‐
               VANCED USAGE.
 
        o      The remote daemon may print a "message of the day" when you con‐
               nect.
 
-       o      If you specify only the host (with no module  or  path)  then  a
+       o      If  you  specify  only  the host (with no module or path) then a
               list of accessible modules on the daemon is output.
 
-       o      If  you specify a remote source path but no destination, a list‐
+       o      If you specify a remote source path but no destination, a  list‐
               ing of the matching files on the remote daemon is output.
 
        o      The --rsh (-e) option must be omitted to avoid changing the con‐
@@ -339,25 +378,25 @@ CONNECTING TO AN RSYNC DAEMON
 
            rsync -av host::src /dest
 
-       Some modules on the remote daemon may require authentication.   If  so,
+       Some  modules  on the remote daemon may require authentication.  If so,
        you will receive a password prompt when you connect.  You can avoid the
-       password prompt by setting the environment variable  RSYNC_PASSWORD  to
+       password  prompt  by setting the environment variable RSYNC_PASSWORD to
        the password you want to use or using the --password-file option.  This
        may be useful when scripting rsync.
 
-       WARNING: On some systems  environment  variables  are  visible  to  all
+       WARNING:  On  some  systems  environment  variables  are visible to all
        users.  On those systems using --password-file is recommended.
 
-       You  may  establish the connection via a web proxy by setting the envi‐
-       ronment variable RSYNC_PROXY to a hostname:port pair pointing  to  your
+       You may establish the connection via a web proxy by setting  the  envi‐
+       ronment  variable  RSYNC_PROXY to a hostname:port pair pointing to your
        web proxy.  Note that your web proxy's configuration must support proxy
        connections to port 873.
 
-       You may also establish a daemon connection using a program as  a  proxy
-       by  setting the environment variable RSYNC_CONNECT_PROG to the commands
-       you wish to run in place of making a  direct  socket  connection.   The
-       string  may contain the escape "%H" to represent the hostname specified
-       in the rsync command (so use "%%" if you need  a  single  "%"  in  your
+       You  may  also establish a daemon connection using a program as a proxy
+       by setting the environment variable RSYNC_CONNECT_PROG to the  commands
+       you  wish  to  run  in place of making a direct socket connection.  The
+       string may contain the escape "%H" to represent the hostname  specified
+       in  the  rsync  command  (so  use "%%" if you need a single "%" in your
        string).  For example:
 
            export RSYNC_CONNECT_PROG='ssh proxyhost nc %H 873'
@@ -365,30 +404,30 @@ CONNECTING TO AN RSYNC DAEMON
            rsync -av rsync://targethost2/module/src/ /dest/
 
        The command specified above uses ssh to run nc (netcat) on a proxyhost,
-       which forwards all data to port 873 (the rsync daemon) on the  targeth‐
+       which  forwards all data to port 873 (the rsync daemon) on the targeth‐
        ost (%H).
 
-       Note  also  that  if  the RSYNC_SHELL environment variable is set, that
-       program will be used to run the RSYNC_CONNECT_PROG command  instead  of
+       Note also that if the RSYNC_SHELL environment  variable  is  set,  that
+       program  will  be used to run the RSYNC_CONNECT_PROG command instead of
        using the default shell of the system() call.
 
 USING RSYNC-DAEMON FEATURES VIA A REMOTE-SHELL CONNECTION
        It is sometimes useful to use various features of an rsync daemon (such
-       as named modules) without actually allowing any new socket  connections
-       into  a  system  (other  than what is already required to allow remote-
-       shell access).  Rsync supports connecting to  a  host  using  a  remote
-       shell  and  then  spawning a single-use "daemon" server that expects to
-       read its config file in the home dir of the remote user.  This  can  be
+       as  named modules) without actually allowing any new socket connections
+       into a system (other than what is already  required  to  allow  remote-
+       shell  access).   Rsync  supports  connecting  to a host using a remote
+       shell and then spawning a single-use "daemon" server  that  expects  to
+       read  its  config file in the home dir of the remote user.  This can be
        useful if you want to encrypt a daemon-style transfer's data, but since
-       the daemon is started up fresh by the remote user, you may not be  able
-       to  use  features  such as chroot or change the uid used by the daemon.
-       (For another way to encrypt a daemon transfer, consider  using  ssh  to
-       tunnel  a  local  port to a remote machine and configure a normal rsync
+       the  daemon is started up fresh by the remote user, you may not be able
+       to use features such as chroot or change the uid used  by  the  daemon.
+       (For  another  way  to encrypt a daemon transfer, consider using ssh to
+       tunnel a local port to a remote machine and configure  a  normal  rsync
        daemon on that remote host to only allow connections from "localhost".)
 
-       From the user's perspective, a daemon transfer via a remote-shell  con‐
+       From  the user's perspective, a daemon transfer via a remote-shell con‐
        nection uses nearly the same command-line syntax as a normal rsync-dae‐
-       mon transfer, with the only exception being that  you  must  explicitly
+       mon  transfer,  with  the only exception being that you must explicitly
        set the remote shell program on the command-line with the --rsh=COMMAND
        option. (Setting the RSYNC_RSH in the environment will not turn on this
        functionality.) For example:
@@ -396,19 +435,19 @@ USING RSYNC-DAEMON FEATURES VIA A REMOTE-SHELL CONNECTION
            rsync -av --rsh=ssh host::module /dest
 
        If you need to specify a different remote-shell user, keep in mind that
-       the user@ prefix in front of the  host  is  specifying  the  rsync-user
-       value  (for  a  module  that requires user-based authentication).  This
-       means that you must give the '-l user' option to  ssh  when  specifying
+       the  user@  prefix  in  front  of the host is specifying the rsync-user
+       value (for a module that  requires  user-based  authentication).   This
+       means  that  you  must give the '-l user' option to ssh when specifying
        the remote-shell, as in this example that uses the short version of the
        --rsh option:
 
            rsync -av -e "ssh -l ssh-user" rsync-user@host::module /dest
 
-       The "ssh-user" will be used at the ssh level; the "rsync-user" will  be
+       The  "ssh-user" will be used at the ssh level; the "rsync-user" will be
        used to log-in to the "module".
 
        In this setup, the daemon is started by the ssh command that is access‐
-       ing the system (which can  be  forced  via  the  ~/.ssh/authorized_keys
+       ing  the  system  (which  can  be forced via the ~/.ssh/authorized_keys
        file, if desired).  However, when accessing a daemon directly, it needs
        to be started beforehand.
 
@@ -416,19 +455,19 @@ STARTING AN RSYNC DAEMON TO ACCEPT CONNECTIONS
        In order to connect to an rsync daemon, the remote system needs to have
        a daemon already running (or it needs to have configured something like
        inetd to spawn an rsync daemon for incoming connections on a particular
-       port).   For  full  information on how to start a daemon that will han‐
-       dling incoming socket connections, see  the  rsyncd.conf(5)  manpage --
-       that  is  the  config file for the daemon, and it contains the full de‐
-       tails for how to run the daemon (including stand-alone and  inetd  con‐
+       port).  For full information on how to start a daemon  that  will  han‐
+       dling  incoming  socket  connections, see the rsyncd.conf(5) manpage --
+       that is the config file for the daemon, and it contains  the  full  de‐
+       tails  for  how to run the daemon (including stand-alone and inetd con‐
        figurations).
 
-       If  you're  using  one of the remote-shell transports for the transfer,
+       If you're using one of the remote-shell transports  for  the  transfer,
        there is no need to manually start an rsync daemon.
 
 ## EXAMPLES
        Here are some examples of how rsync can be used.
 
-       To backup a home directory, which consists of large MS Word  files  and
+       To  backup  a home directory, which consists of large MS Word files and
        mail folders, a per-user cron job can be used that runs this each day:
 
            rsync -aiz . bkhost:backup/joe/
@@ -467,6 +506,8 @@ OPTION SUMMARY
        --copy-links, -L         transform symlink into referent file/dir
        --copy-unsafe-links      only "unsafe" symlinks are transformed
        --safe-links             ignore symlinks that point outside the tree
+       --insecure-links         follow attacker-owned symlinks in operator paths
+       --confine-root=DIR       refuse operator paths resolving outside DIR
        --munge-links            munge symlinks to make them safe & unusable
        --copy-dirlinks, -k      transform symlink to dir into referent dir
        --keep-dirlinks, -K      treat symlinked dir on receiver as dir
@@ -482,6 +523,7 @@ OPTION SUMMARY
        --copy-devices           copy device contents as a regular file
        --write-devices          write to devices as files (implies --inplace)
        --specials               preserve special files
+       --drop-D                 receiver refuses to create devices/specials
        -D                       same as --devices --specials
        --times, -t              preserve modification times
        --atimes, -U             preserve access (use) times
@@ -587,7 +629,7 @@ OPTION SUMMARY
        --version, -V            print the version + other info and exit
        --help, -h (*)           show this help (* -h is help only on its own)
 
-       Rsync can also be run as a daemon, in which case the following  options
+       Rsync  can also be run as a daemon, in which case the following options
        are accepted:
 
        --daemon                 run as an rsync daemon
@@ -606,105 +648,105 @@ OPTION SUMMARY
        --help, -h               show this help (when used with --daemon)
 
 ## OPTIONS
-       Rsync  accepts  both long (double-dash + word) and short (single-dash +
-       letter) options.  The full list of the available options are  described
+       Rsync accepts both long (double-dash + word) and short  (single-dash  +
+       letter)  options.  The full list of the available options are described
        below.  If an option can be specified in more than one way, the choices
-       are comma-separated.  Some options only have  a  long  variant,  not  a
+       are  comma-separated.   Some  options  only  have a long variant, not a
        short.
 
        If the option takes a parameter, the parameter is only listed after the
-       long variant, even though it must also  be  specified  for  the  short.
-       When  specifying  a  parameter,  you  can  either  use  the  form --op‐
-       tion=param, --option param, -o=param, -o param, or -oparam (the  latter
+       long  variant,  even  though  it  must also be specified for the short.
+       When specifying  a  parameter,  you  can  either  use  the  form  --op‐
+       tion=param,  --option param, -o=param, -o param, or -oparam (the latter
        choices assume that your option has a short variant).
 
-       The  parameter  may  need to be quoted in some manner for it to survive
-       the shell's command-line parsing.  Also keep in  mind  that  a  leading
+       The parameter may need to be quoted in some manner for  it  to  survive
+       the  shell's  command-line  parsing.   Also keep in mind that a leading
        tilde (~) in a pathname is substituted by your shell, so make sure that
-       you separate the option name from the pathname using  a  space  if  you
+       you  separate  the  option  name from the pathname using a space if you
        want the local shell to expand it.
 
-       --help Print  a  short  help  page  describing the options available in
-              rsync and exit.  You can also use -h for --help when it is  used
+       --help Print a short help page  describing  the  options  available  in
+              rsync  and exit.  You can also use -h for --help when it is used
               without any other options (since it normally means --human-read‐
               able).
 
        --version, -V
-              Print the rsync version plus other  info  and  exit.   When  re‐
+              Print  the  rsync  version  plus  other info and exit.  When re‐
               peated, the information is output is a JSON format that is still
               fairly readable (client side only).
 
-              The output includes a list of compiled-in capabilities,  a  list
-              of  optimizations,  the default list of checksum algorithms, the
+              The  output  includes a list of compiled-in capabilities, a list
+              of optimizations, the default list of checksum  algorithms,  the
               default list of compression algorithms, the default list of dae‐
-              mon  auth digests, a link to the rsync web site, and a few other
+              mon auth digests, a link to the rsync web site, and a few  other
               items.
 
        --verbose, -v
-              This option increases the amount of information  you  are  given
-              during  the transfer.  By default, rsync works silently.  A sin‐
-              gle -v will give you information  about  what  files  are  being
+              This  option  increases  the amount of information you are given
+              during the transfer.  By default, rsync works silently.  A  sin‐
+              gle  -v  will  give  you  information about what files are being
               transferred and a brief summary at the end.  Two -v options will
-              give you  information  on  what  files  are  being  skipped  and
-              slightly  more information at the end.  More than two -v options
+              give  you  information  on  what  files  are  being  skipped and
+              slightly more information at the end.  More than two -v  options
               should only be used if you are debugging rsync.
 
               The end-of-run summary tells you the number of bytes sent to the
-              remote  rsync (which is the receiving side on a local copy), the
-              number of bytes received from the remote host, and  the  average
-              bytes  per  second of the transferred data computed over the en‐
-              tire length of the rsync run. The second line  shows  the  total
-              size  (in  bytes),  which  is the sum of all the file sizes that
+              remote rsync (which is the receiving side on a local copy),  the
+              number  of  bytes received from the remote host, and the average
+              bytes per second of the transferred data computed over  the  en‐
+              tire  length  of  the rsync run. The second line shows the total
+              size (in bytes), which is the sum of all  the  file  sizes  that
               rsync considered transferring.  It also shows a "speedup" value,
-              which  is  a  ratio of the total file size divided by the sum of
-              the sent and received bytes (which is really  just  a  feel-good
-              bigger-is-better  number).   Note  that these byte values can be
+              which is a ratio of the total file size divided by  the  sum  of
+              the  sent  and  received bytes (which is really just a feel-good
+              bigger-is-better number).  Note that these byte  values  can  be
               made more (or less) human-readable by using the --human-readable
               (or --no-human-readable) options.
 
               In a modern rsync, the -v option is equivalent to the setting of
-              groups of --info and --debug options.  You  can  choose  to  use
-              these  newer options in addition to, or in place of using --ver‐
+              groups  of  --info  and  --debug options.  You can choose to use
+              these newer options in addition to, or in place of using  --ver‐
               bose, as any fine-grained settings override the implied settings
-              of  -v.  Both --info and --debug have a way to ask for help that
-              tells you exactly what flags are set for each increase  in  ver‐
+              of -v.  Both --info and --debug have a way to ask for help  that
+              tells  you  exactly what flags are set for each increase in ver‐
               bosity.
 
               However, do keep in mind that a daemon's "max verbosity" setting
-              will limit how high of a level the various individual flags  can
-              be  set on the daemon side.  For instance, if the max is 2, then
-              any info and/or debug flag that is set to a  higher  value  than
-              what  would be set by -vv will be downgraded to the -vv level in
+              will  limit how high of a level the various individual flags can
+              be set on the daemon side.  For instance, if the max is 2,  then
+              any  info  and/or  debug flag that is set to a higher value than
+              what would be set by -vv will be downgraded to the -vv level  in
               the daemon's logging.
 
        --info=FLAGS
               This option lets you have fine-grained control over the informa‐
-              tion  output  you  want  to see.  An individual flag name may be
-              followed by a level number, with 0 meaning to silence that  out‐
-              put,  1  being  the default output level, and higher numbers in‐
-              creasing the output of that flag (for those that support  higher
-              levels).   Use  --info=help to see all the available flag names,
-              what they output, and what flag names are  added  for  each  in‐
+              tion output you want to see.  An individual  flag  name  may  be
+              followed  by a level number, with 0 meaning to silence that out‐
+              put, 1 being the default output level, and  higher  numbers  in‐
+              creasing  the output of that flag (for those that support higher
+              levels).  Use --info=help to see all the available  flag  names,
+              what  they  output,  and  what flag names are added for each in‐
               crease in the verbose level.  Some examples:
 
                   rsync -a --info=progress2 src/ dest/
                   rsync -avv --info=stats2,misc1,flist0 src/ dest/
 
-              Note  that  --info=name's output is affected by the --out-format
-              and --itemize-changes (-i) options.  See those options for  more
+              Note that --info=name's output is affected by  the  --out-format
+              and  --itemize-changes (-i) options.  See those options for more
               information on what is output and when.
 
-              This  option was added to 3.1.0, so an older rsync on the server
-              side might reject your attempts at fine-grained control (if  one
+              This option was added to 3.1.0, so an older rsync on the  server
+              side  might reject your attempts at fine-grained control (if one
               or more flags needed to be send to the server and the server was
-              too old to  understand  them).   See  also  the  "max verbosity"
+              too  old  to  understand  them).   See  also the "max verbosity"
               caveat above when dealing with a daemon.
 
        --debug=FLAGS
-              This  option  lets  you have fine-grained control over the debug
+              This option lets you have fine-grained control  over  the  debug
               output you want to see.  An individual flag name may be followed
-              by  a level number, with 0 meaning to silence that output, 1 be‐
-              ing the default output level, and higher numbers increasing  the
+              by a level number, with 0 meaning to silence that output, 1  be‐
+              ing  the default output level, and higher numbers increasing the
               output of that flag (for those that support higher levels).  Use
               --debug=help to see all the available flag names, what they out‐
               put, and what flag names are added for each increase in the ver‐
@@ -713,200 +755,200 @@ OPTION SUMMARY
                   rsync -avvv --debug=none src/ dest/
                   rsync -avA --del --debug=del2,acl src/ dest/
 
-              Note that some debug messages  will  only  be  output  when  the
+              Note  that  some  debug  messages  will  only be output when the
               --stderr=all option is specified, especially those pertaining to
               I/O and buffer debugging.
 
-              Beginning in 3.2.0, this option is no longer  auto-forwarded  to
+              Beginning  in  3.2.0, this option is no longer auto-forwarded to
               the server side in order to allow you to specify different debug
-              values for each side of the transfer, as well as  to  specify  a
-              new  debug  option that is only present in one of the rsync ver‐
-              sions.  If you want to duplicate the same option on both  sides,
-              using  brace  expansion  is an easy way to save you some typing.
+              values  for  each  side of the transfer, as well as to specify a
+              new debug option that is only present in one of the  rsync  ver‐
+              sions.   If you want to duplicate the same option on both sides,
+              using brace expansion is an easy way to save  you  some  typing.
               This works in zsh and bash:
 
                   rsync -aiv {-M,}--debug=del2 src/ dest/
 
        --stderr=errors|all|client
-              This option controls which processes output  to  stderr  and  if
-              info  messages are also changed to stderr.  The mode strings can
-              be abbreviated, so feel free to use a single letter value.   The
+              This  option  controls  which  processes output to stderr and if
+              info messages are also changed to stderr.  The mode strings  can
+              be  abbreviated, so feel free to use a single letter value.  The
               3 possible choices are:
 
-              o      errors  - (the default) causes all the rsync processes to
-                     send an error directly to stderr, even if the process  is
-                     on  the  remote  side of the transfer.  Info messages are
-                     sent to the client side  via  the  protocol  stream.   If
-                     stderr  is  not  available (i.e. when directly connecting
-                     with a daemon via a socket) errors  fall  back  to  being
+              o      errors - (the default) causes all the rsync processes  to
+                     send  an error directly to stderr, even if the process is
+                     on the remote side of the transfer.   Info  messages  are
+                     sent  to  the  client  side  via the protocol stream.  If
+                     stderr is not available (i.e.  when  directly  connecting
+                     with  a  daemon  via  a socket) errors fall back to being
                      sent via the protocol stream.
 
-              o      all  -  causes all rsync messages (info and error) to get
+              o      all - causes all rsync messages (info and error)  to  get
                      written directly to stderr from all (possible) processes.
-                     This  causes  stderr  to become line-buffered (instead of
+                     This causes stderr to become  line-buffered  (instead  of
                      raw) and eliminates the ability to divide up the info and
                      error messages by file handle.  For those doing debugging
-                     or using several levels of  verbosity,  this  option  can
-                     help  to  avoid  clogging  up  the transfer stream (which
-                     should prevent any  chance  of  a  deadlock  bug  hanging
-                     things  up).  It also allows --debug to enable some extra
+                     or  using  several  levels  of verbosity, this option can
+                     help to avoid clogging  up  the  transfer  stream  (which
+                     should  prevent  any  chance  of  a  deadlock bug hanging
+                     things up).  It also allows --debug to enable some  extra
                      I/O related messages.
 
-              o      client - causes all rsync messages  to  be  sent  to  the
-                     client  side via the protocol stream.  One client process
+              o      client  -  causes  all  rsync  messages to be sent to the
+                     client side via the protocol stream.  One client  process
                      outputs all messages, with errors on stderr and info mes‐
-                     sages  on  stdout.   This  was the default in older rsync
+                     sages on stdout.  This was the  default  in  older  rsync
                      versions, but can cause error delays when a lot of trans‐
-                     fer  data  is  ahead  of the messages.  If you're pushing
+                     fer data is ahead of the  messages.   If  you're  pushing
                      files to an older rsync, you may want to use --stderr=all
                      since that idiom has been around for several releases.
 
-              This  option  was added in rsync 3.2.3.  This version also began
-              the forwarding of a non-default  setting  to  the  remote  side,
-              though  rsync uses the backward-compatible options --msgs2stderr
-              and --no-msgs2stderr to represent the all and  client  settings,
+              This option was added in rsync 3.2.3.  This version  also  began
+              the  forwarding  of  a  non-default  setting to the remote side,
+              though rsync uses the backward-compatible options  --msgs2stderr
+              and  --no-msgs2stderr  to represent the all and client settings,
               respectively.  A newer rsync will continue to accept these older
               option names to maintain compatibility.
 
        --quiet, -q
-              This option decreases the amount of information  you  are  given
-              during  the  transfer,  notably suppressing information messages
-              from the remote server.  This option  is  useful  when  invoking
+              This  option  decreases  the amount of information you are given
+              during the transfer, notably  suppressing  information  messages
+              from  the  remote  server.   This option is useful when invoking
               rsync from cron.
 
        --no-motd
               This option affects the information that is output by the client
               at the start of a daemon transfer.  This suppresses the message-
-              of-the-day  (MOTD) text, but it also affects the list of modules
-              that the daemon sends in response to the "rsync host::"  request
+              of-the-day (MOTD) text, but it also affects the list of  modules
+              that  the daemon sends in response to the "rsync host::" request
               (due to a limitation in the rsync protocol), so omit this option
               if you want to request the list of modules from the daemon.
 
        --ignore-times, -I
-              Normally rsync will skip any files that  are  already  the  same
-              size  and  have  the  same  modification timestamp.  This option
-              turns off this "quick check" behavior, causing all files  to  be
+              Normally  rsync  will  skip  any files that are already the same
+              size and have the  same  modification  timestamp.   This  option
+              turns  off  this "quick check" behavior, causing all files to be
               updated.
 
-              This  option  can be confusing compared to --ignore-existing and
-              --ignore-non-existing in that that they cause rsync to  transfer
-              fewer  files,  while  this  option causes rsync to transfer more
+              This option can be confusing compared to  --ignore-existing  and
+              --ignore-non-existing  in that that they cause rsync to transfer
+              fewer files, while this option causes  rsync  to  transfer  more
               files.
 
        --size-only
-              This modifies rsync's "quick check" algorithm for finding  files
-              that  need  to  be  transferred, changing it from the default of
+              This  modifies rsync's "quick check" algorithm for finding files
+              that need to be transferred, changing it  from  the  default  of
               transferring files with either a changed size or a changed last-
-              modified  time  to  just  looking for files that have changed in
+              modified time to just looking for files  that  have  changed  in
               size.  This is useful when starting to use rsync after using an‐
-              other  mirroring  system  which  may not preserve timestamps ex‐
+              other mirroring system which may  not  preserve  timestamps  ex‐
               actly.
 
        --modify-window=NUM, -@
-              When comparing two timestamps, rsync treats  the  timestamps  as
-              being  equal  if  they  differ by no more than the modify-window
-              value.  The default is 0, which matches  just  integer  seconds.
-              If  you  specify  a negative value (and the receiver is at least
+              When  comparing  two  timestamps, rsync treats the timestamps as
+              being equal if they differ by no  more  than  the  modify-window
+              value.   The  default  is 0, which matches just integer seconds.
+              If you specify a negative value (and the receiver  is  at  least
               version 3.1.3) then nanoseconds will also be taken into account.
-              Specifying  1  is  useful  for  copies  to/from  MS  Windows FAT
-              filesystems, because FAT represents times with a 2-second  reso‐
-              lution  (allowing  times  to differ from the original by up to 1
+              Specifying 1  is  useful  for  copies  to/from  MS  Windows  FAT
+              filesystems,  because FAT represents times with a 2-second reso‐
+              lution (allowing times to differ from the original by  up  to  1
               second).
 
-              If you want all your transfers to default to comparing  nanosec‐
+              If  you want all your transfers to default to comparing nanosec‐
               onds, you can create a ~/.popt file and put these lines in it:
 
                   rsync alias -a -a@-1
                   rsync alias -t -t@-1
 
-              With  that  as  the default, you'd need to specify --modify-win‐
-              dow=0 (aka -@0) to override it and ignore nanoseconds,  e.g.  if
-              you're  copying between ext3 and ext4, or if the receiving rsync
+              With that as the default, you'd need  to  specify  --modify-win‐
+              dow=0  (aka  -@0) to override it and ignore nanoseconds, e.g. if
+              you're copying between ext3 and ext4, or if the receiving  rsync
               is older than 3.1.3.
 
        --checksum, -c
               This changes the way rsync checks if the files have been changed
-              and  are in need of a transfer.  Without this option, rsync uses
+              and are in need of a transfer.  Without this option, rsync  uses
               a "quick check" that (by default) checks if each file's size and
               time of last modification match between the sender and receiver.
-              This option changes this to compare a 128-bit checksum for  each
-              file  that  has a matching size.  Generating the checksums means
-              that both sides will expend a lot of disk I/O  reading  all  the
-              data  in the files in the transfer, so this can slow things down
-              significantly (and this is prior to any  reading  that  will  be
+              This  option changes this to compare a 128-bit checksum for each
+              file that has a matching size.  Generating the  checksums  means
+              that  both  sides  will expend a lot of disk I/O reading all the
+              data in the files in the transfer, so this can slow things  down
+              significantly  (and  this  is  prior to any reading that will be
               done to transfer changed files)
 
-              The  sending  side generates its checksums while it is doing the
-              file-system scan that builds the list of  the  available  files.
-              The  receiver  generates  its  checksums when it is scanning for
+              The sending side generates its checksums while it is  doing  the
+              file-system  scan  that  builds the list of the available files.
+              The receiver generates its checksums when  it  is  scanning  for
               changed files, and will checksum any file that has the same size
-              as  the corresponding sender's file: files with either a changed
+              as the corresponding sender's file: files with either a  changed
               size or a changed checksum are selected for transfer.
 
-              Note that rsync always verifies that each transferred  file  was
-              correctly  reconstructed  on  the  receiving  side by checking a
-              whole-file checksum that is generated  as  the  file  is  trans‐
-              ferred,  but  that automatic after-the-transfer verification has
-              nothing to do with this option's before-the-transfer "Does  this
+              Note  that  rsync always verifies that each transferred file was
+              correctly reconstructed on the  receiving  side  by  checking  a
+              whole-file  checksum  that  is  generated  as the file is trans‐
+              ferred, but that automatic after-the-transfer  verification  has
+              nothing  to do with this option's before-the-transfer "Does this
               file need to be updated?" check.
 
-              The  checksum used is auto-negotiated between the client and the
+              The checksum used is auto-negotiated between the client and  the
               server, but can be overridden using either the --checksum-choice
-              (--cc)  option  or  an environment variable that is discussed in
+              (--cc) option or an environment variable that  is  discussed  in
               that option's section.
 
        --archive, -a
               This is equivalent to -rlptgoD.  It is a quick way of saying you
               want recursion and want to preserve almost everything.  Be aware
-              that it does not include  preserving  ACLs  (-A),  xattrs  (-X),
-              atimes  (-U),  crtimes  (-N),  nor the finding and preserving of
+              that  it  does  not  include  preserving ACLs (-A), xattrs (-X),
+              atimes (-U), crtimes (-N), nor the  finding  and  preserving  of
               hardlinks (-H).
 
               The only exception to the above equivalence is when --files-from
               is specified, in which case -r is not implied.
 
        --no-OPTION
-              You  may  turn  off one or more implied options by prefixing the
+              You may turn off one or more implied options  by  prefixing  the
               option name with "no-".  Not all positive options have a negated
               opposite, but a lot do, including those that can be used to dis‐
-              able an implied option (e.g.  --no-D, --no-perms) or  have  dif‐
-              ferent  defaults in various circumstances (e.g. --no-whole-file,
-              --no-blocking-io, --no-dirs).  Every valid  negated  option  ac‐
-              cepts  both  the  short and the long option name after the "no-"
+              able  an  implied option (e.g.  --no-D, --no-perms) or have dif‐
+              ferent defaults in various circumstances (e.g.  --no-whole-file,
+              --no-blocking-io,  --no-dirs).   Every  valid negated option ac‐
+              cepts both the short and the long option name  after  the  "no-"
               prefix (e.g. --no-R is the same as --no-relative).
 
-              As an example, if you want to use --archive (-a) but don't  want
-              --owner  (-o),  instead  of  converting -a into -rlptgD, you can
+              As  an example, if you want to use --archive (-a) but don't want
+              --owner (-o), instead of converting -a  into  -rlptgD,  you  can
               specify -a --no-o (aka --archive --no-owner).
 
               The order of the options is important: if you specify --no-r -a,
-              the  -r  option  would  end  up being turned on, the opposite of
-              -a --no-r.  Note also that the side-effects of the  --files-from
-              option  are  NOT  positional, as it affects the default state of
-              several options and slightly changes the meaning of -a (see  the
+              the -r option would end up being  turned  on,  the  opposite  of
+              -a --no-r.   Note also that the side-effects of the --files-from
+              option are NOT positional, as it affects the  default  state  of
+              several  options and slightly changes the meaning of -a (see the
               --files-from option for more details).
 
        --recursive, -r
-              This  tells  rsync  to  copy  directories recursively.  See also
-              --dirs (-d) for an option that allows the scanning of  a  single
+              This tells rsync to  copy  directories  recursively.   See  also
+              --dirs  (-d)  for an option that allows the scanning of a single
               directory.
 
               See the --inc-recursive option for a discussion of the incremen‐
               tal recursion for creating the list of files to transfer.
 
        --inc-recursive, --i-r
-              This option explicitly enables  on  incremental  recursion  when
-              scanning  for  files, which is enabled by default when using the
-              --recursive option and both sides of the  transfer  are  running
+              This  option  explicitly  enables  on incremental recursion when
+              scanning for files, which is enabled by default when  using  the
+              --recursive  option  and  both sides of the transfer are running
               rsync 3.0.0 or newer.
 
-              Incremental  recursion  uses much less memory than non-incremen‐
-              tal, while also beginning the transfer more  quickly  (since  it
-              doesn't  need  to  scan  the entire transfer hierarchy before it
-              starts transferring files).  If no recursion is enabled  in  the
+              Incremental recursion uses much less memory  than  non-incremen‐
+              tal,  while  also  beginning the transfer more quickly (since it
+              doesn't need to scan the entire  transfer  hierarchy  before  it
+              starts  transferring  files).  If no recursion is enabled in the
               source files, this option has no effect.
 
-              Some  options require rsync to know the full file list, so these
+              Some options require rsync to know the full file list, so  these
               options disable the incremental recursion mode.  These include:
 
               o      --delete-before (the old default of --delete)
@@ -918,22 +960,22 @@ OPTION SUMMARY
               o      --delay-updates
 
               In order to make --delete compatible with incremental recursion,
-              rsync  3.0.0 made --delete-during the default delete mode (which
+              rsync 3.0.0 made --delete-during the default delete mode  (which
               was first added in 2.6.4).
 
-              One side-effect of incremental recursion  is  that  any  missing
-              sub-directories  inside  a recursively-scanned directory are (by
-              default) created prior to recursing  into  the  sub-dirs.   This
+              One  side-effect  of  incremental  recursion is that any missing
+              sub-directories inside a recursively-scanned directory  are  (by
+              default)  created  prior  to  recursing into the sub-dirs.  This
               earlier creation point (compared to a non-incremental recursion)
-              allows rsync to then set the modify time of the finished  direc‐
-              tory  right  away (without having to delay that until a bunch of
-              recursive copying has finished).  However, these early  directo‐
-              ries  don't  yet  have their completed mode, mtime, or ownership
-              set -- they have more restrictive  rights  until  the  subdirec‐
-              tory's  copying  actually begins.  This early-creation idiom can
+              allows  rsync to then set the modify time of the finished direc‐
+              tory right away (without having to delay that until a  bunch  of
+              recursive  copying has finished).  However, these early directo‐
+              ries don't yet have their completed mode,  mtime,  or  ownership
+              set --  they  have  more  restrictive rights until the subdirec‐
+              tory's copying actually begins.  This early-creation  idiom  can
               be avoided by using the --omit-dir-times option.
 
-              Incremental recursion can be disabled using the  --no-inc-recur‐
+              Incremental  recursion can be disabled using the --no-inc-recur‐
               sive (--no-i-r) option.
 
        --no-inc-recursive, --no-i-r
@@ -942,200 +984,200 @@ OPTION SUMMARY
               begins to transfer files.  See --inc-recursive for more info.
 
        --relative, -R
-              Use  relative paths.  This means that the full path names speci‐
+              Use relative paths.  This means that the full path names  speci‐
               fied on the command line are sent to the server rather than just
-              the  last  parts  of the filenames.  This is particularly useful
-              when you want to send several different directories at the  same
+              the last parts of the filenames.  This  is  particularly  useful
+              when  you want to send several different directories at the same
               time.  For example, if you used this command:
 
                   rsync -av /foo/bar/baz.c remote:/tmp/
 
-              would  create a file named baz.c in /tmp/ on the remote machine.
+              would create a file named baz.c in /tmp/ on the remote  machine.
               If instead you used
 
                   rsync -avR /foo/bar/baz.c remote:/tmp/
 
               then a file named /tmp/foo/bar/baz.c would be created on the re‐
-              mote  machine,  preserving its full path.  These extra path ele‐
-              ments are called "implied directories" (i.e. the "foo"  and  the
+              mote machine, preserving its full path.  These extra  path  ele‐
+              ments  are  called "implied directories" (i.e. the "foo" and the
               "foo/bar" directories in the above example).
 
               Beginning with rsync 3.0.0, rsync always sends these implied di‐
-              rectories as real directories in the file list, even if  a  path
-              element  is really a symlink on the sending side.  This prevents
+              rectories  as  real directories in the file list, even if a path
+              element is really a symlink on the sending side.  This  prevents
               some really unexpected behaviors when copying the full path of a
-              file  that you didn't realize had a symlink in its path.  If you
-              want to duplicate a server-side symlink, include both  the  sym‐
+              file that you didn't realize had a symlink in its path.  If  you
+              want  to  duplicate a server-side symlink, include both the sym‐
               link via its path, and referent directory via its real path.  If
-              you're dealing with an older rsync on the sending side, you  may
+              you're  dealing with an older rsync on the sending side, you may
               need to use the --no-implied-dirs option.
 
               It is also possible to limit the amount of path information that
-              is sent as implied directories for each path you specify.   With
-              a  modern  rsync on the sending side (beginning with 2.6.7), you
+              is  sent as implied directories for each path you specify.  With
+              a modern rsync on the sending side (beginning with  2.6.7),  you
               can insert a dot and a slash into the source path, like this:
 
                   rsync -avR /foo/./bar/baz.c remote:/tmp/
 
-              That would create /tmp/bar/baz.c on the  remote  machine.  (Note
-              that  the dot must be followed by a slash, so "/foo/." would not
+              That  would  create  /tmp/bar/baz.c on the remote machine. (Note
+              that the dot must be followed by a slash, so "/foo/." would  not
               be abbreviated.) For older rsync versions, you would need to use
-              a  chdir  to  limit  the source path.  For example, when pushing
+              a chdir to limit the source path.   For  example,  when  pushing
               files:
 
                   (cd /foo; rsync -avR bar/baz.c remote:/tmp/)
 
-              (Note that the parens put the two commands into a sub-shell,  so
-              that  the  "cd" command doesn't remain in effect for future com‐
-              mands.) If you're pulling files from an older  rsync,  use  this
+              (Note  that the parens put the two commands into a sub-shell, so
+              that the "cd" command doesn't remain in effect for  future  com‐
+              mands.)  If  you're  pulling files from an older rsync, use this
               idiom (but only for a non-daemon transfer):
 
                   rsync -avR --rsync-path="cd /foo; rsync" \
                        remote:bar/baz.c /tmp/
 
        --no-implied-dirs
-              This  option  affects the default behavior of the --relative op‐
-              tion.  When it is specified, the attributes of the  implied  di‐
-              rectories  from  the source names are not included in the trans‐
-              fer.  This means that the corresponding  path  elements  on  the
-              destination  system  are  left  unchanged if they exist, and any
+              This option affects the default behavior of the  --relative  op‐
+              tion.   When  it is specified, the attributes of the implied di‐
+              rectories from the source names are not included in  the  trans‐
+              fer.   This  means  that  the corresponding path elements on the
+              destination system are left unchanged if  they  exist,  and  any
               missing implied directories are created with default attributes.
               This even allows these implied path elements to have big differ‐
-              ences, such as being a symlink to a directory on  the  receiving
+              ences,  such  as being a symlink to a directory on the receiving
               side.
 
-              For  instance,  if a command-line arg or a files-from entry told
-              rsync to transfer  the  file  "path/foo/file",  the  directories
-              "path"  and  "path/foo" are implied when --relative is used.  If
-              "path/foo" is a symlink to "bar" on the destination system,  the
-              receiving  rsync would ordinarily delete "path/foo", recreate it
-              as a directory, and receive the file  into  the  new  directory.
-              With    --no-implied-dirs,    the    receiving   rsync   updates
-              "path/foo/file" using the existing path  elements,  which  means
-              that  the file ends up being created in "path/bar".  Another way
-              to accomplish this link  preservation  is  to  use  the  --keep-
-              dirlinks  option (which will also affect symlinks to directories
+              For instance, if a command-line arg or a files-from  entry  told
+              rsync  to  transfer  the  file  "path/foo/file", the directories
+              "path" and "path/foo" are implied when --relative is  used.   If
+              "path/foo"  is a symlink to "bar" on the destination system, the
+              receiving rsync would ordinarily delete "path/foo", recreate  it
+              as  a  directory,  and  receive the file into the new directory.
+              With   --no-implied-dirs,   the    receiving    rsync    updates
+              "path/foo/file"  using  the  existing path elements, which means
+              that the file ends up being created in "path/bar".  Another  way
+              to  accomplish  this  link  preservation  is  to use the --keep-
+              dirlinks option (which will also affect symlinks to  directories
               in the rest of the transfer).
 
-              When pulling files from an rsync older than 3.0.0, you may  need
+              When  pulling files from an rsync older than 3.0.0, you may need
               to use this option if the sending side has a symlink in the path
-              you request and you wish the implied directories  to  be  trans‐
+              you  request  and  you wish the implied directories to be trans‐
               ferred as normal directories.
 
        --backup, -b
-              With  this  option, preexisting destination files are renamed as
-              each file is transferred or deleted.  You can control where  the
-              backup  file  goes  and what (if any) suffix gets appended using
+              With this option, preexisting destination files are  renamed  as
+              each  file is transferred or deleted.  You can control where the
+              backup file goes and what (if any) suffix  gets  appended  using
               the --backup-dir and --suffix options.
 
               If you don't specify --backup-dir:
 
               1.     the --omit-dir-times option will be forced on
 
-              2.     the use of --delete (without  --delete-excluded),  causes
-                     rsync  to add a "protect" filter-rule for the backup suf‐
-                     fix to the end of all your existing  filters  that  looks
-                     like  this:  -f "P *~".   This  rule  prevents previously
+              2.     the  use  of --delete (without --delete-excluded), causes
+                     rsync to add a "protect" filter-rule for the backup  suf‐
+                     fix  to  the  end of all your existing filters that looks
+                     like this:  -f "P *~".   This  rule  prevents  previously
                      backed-up files from being deleted.
 
-              Note that if you are supplying your own filter  rules,  you  may
-              need  to manually insert your own exclude/protect rule somewhere
-              higher up in the list so that it has a high enough  priority  to
-              be  effective  (e.g.  if  your  rules  specify a trailing inclu‐
-              sion/exclusion  of  *,  the  auto-added  rule  would  never   be
+              Note  that  if  you are supplying your own filter rules, you may
+              need to manually insert your own exclude/protect rule  somewhere
+              higher  up  in the list so that it has a high enough priority to
+              be effective (e.g. if  your  rules  specify  a  trailing  inclu‐
+              sion/exclusion   of  *,  the  auto-added  rule  would  never  be
               reached).
 
        --backup-dir=DIR
-              This  implies  the --backup option, and tells rsync to store all
-              backups in the specified directory on the receiving side.   This
+              This implies the --backup option, and tells rsync to  store  all
+              backups  in the specified directory on the receiving side.  This
               can be used for incremental backups.  You can additionally spec‐
-              ify a backup suffix using the  --suffix  option  (otherwise  the
+              ify  a  backup  suffix  using the --suffix option (otherwise the
               files backed up in the specified directory will keep their orig‐
               inal filenames).
 
-              Note that if you specify a relative path, the  backup  directory
-              will  be  relative to the destination directory, so you probably
-              want to specify either an absolute path or a  path  that  starts
-              with  "../".  If an rsync daemon is the receiver, the backup dir
-              cannot go outside the module's path  hierarchy,  so  take  extra
+              Note  that  if you specify a relative path, the backup directory
+              will be relative to the destination directory, so  you  probably
+              want  to  specify  either an absolute path or a path that starts
+              with "../".  If an rsync daemon is the receiver, the backup  dir
+              cannot  go  outside  the  module's path hierarchy, so take extra
               care not to delete it or copy into it.
 
        --suffix=SUFFIX
-              This  option  allows  you  to override the default backup suffix
-              used with the --backup (-b) option.  The default suffix is  a  ~
-              if  no  --backup-dir  was  specified,  otherwise  it is an empty
+              This option allows you to override  the  default  backup  suffix
+              used  with  the --backup (-b) option.  The default suffix is a ~
+              if no --backup-dir was  specified,  otherwise  it  is  an  empty
               string.
 
        --update, -u
-              This forces rsync to skip any files which exist on the  destina‐
-              tion  and  have  a  modified  time that is newer than the source
-              file. (If an existing destination file has a  modification  time
-              equal  to the source file's, it will be updated if the sizes are
+              This  forces rsync to skip any files which exist on the destina‐
+              tion and have a modified time that  is  newer  than  the  source
+              file.  (If  an existing destination file has a modification time
+              equal to the source file's, it will be updated if the sizes  are
               different.)
 
               Note that this does not affect the copying of dirs, symlinks, or
-              other  special files.  Also, a difference of file format between
-              the sender and receiver is always  considered  to  be  important
+              other special files.  Also, a difference of file format  between
+              the  sender  and  receiver  is always considered to be important
               enough for an update, no matter what date is on the objects.  In
               other words, if the source has a directory where the destination
-              has  a  file,  the  transfer would occur regardless of the time‐
+              has a file, the transfer would occur  regardless  of  the  time‐
               stamps.
 
               This option is a TRANSFER RULE, so don't expect any exclude side
               effects.
 
-              A  caution for those that choose to combine --inplace with --up‐
-              date: an interrupted transfer will leave behind a  partial  file
-              on  the  receiving side that has a very recent modified time, so
-              re-running the transfer will probably not  continue  the  inter‐
-              rupted  file.   As  such,  it is usually best to avoid combining
-              this with --inplace unless you have implemented manual steps  to
+              A caution for those that choose to combine --inplace with  --up‐
+              date:  an  interrupted transfer will leave behind a partial file
+              on the receiving side that has a very recent modified  time,  so
+              re-running  the  transfer  will probably not continue the inter‐
+              rupted file.  As such, it is usually  best  to  avoid  combining
+              this  with --inplace unless you have implemented manual steps to
               handle any interrupted in-progress files.
 
        --inplace
-              This  option  changes  how  rsync transfers a file when its data
+              This option changes how rsync transfers a  file  when  its  data
               needs to be updated: instead of the default method of creating a
-              new  copy  of  the file and moving it into place when it is com‐
-              plete, rsync instead writes the updated  data  directly  to  the
+              new copy of the file and moving it into place when  it  is  com‐
+              plete,  rsync  instead  writes  the updated data directly to the
               destination file.
 
               This has several effects:
 
-              o      Hard  links are not broken.  This means the new data will
-                     be visible through other hard links  to  the  destination
-                     file.   Moreover, attempts to copy differing source files
-                     onto a multiply-linked destination file will result in  a
-                     "tug  of war" with the destination data changing back and
+              o      Hard links are not broken.  This means the new data  will
+                     be  visible  through  other hard links to the destination
+                     file.  Moreover, attempts to copy differing source  files
+                     onto  a multiply-linked destination file will result in a
+                     "tug of war" with the destination data changing back  and
                      forth.
 
-              o      In-use binaries cannot be updated  (either  the  OS  will
-                     prevent  this from happening, or binaries that attempt to
+              o      In-use  binaries  cannot  be  updated (either the OS will
+                     prevent this from happening, or binaries that attempt  to
                      swap-in their data will misbehave or crash).
 
-              o      The file's data will be in an inconsistent  state  during
+              o      The  file's  data will be in an inconsistent state during
                      the transfer and will be left that way if the transfer is
                      interrupted or if an update fails.
 
-              o      A file that rsync cannot  write  to  cannot  be  updated.
-                     While  a  super  user  can update any file, a normal user
-                     needs to be granted write permission for the open of  the
+              o      A  file  that  rsync  cannot  write to cannot be updated.
+                     While a super user can update any  file,  a  normal  user
+                     needs  to be granted write permission for the open of the
                      file for writing to be successful.
 
               o      The efficiency of rsync's delta-transfer algorithm may be
                      reduced if some data in the destination file is overwrit‐
-                     ten  before  it  can be copied to a position later in the
-                     file.  This does not apply if  you  use  --backup,  since
+                     ten before it can be copied to a position  later  in  the
+                     file.   This  does  not  apply if you use --backup, since
                      rsync is smart enough to use the backup file as the basis
                      file for the transfer.
 
               WARNING: you should not use this option to update files that are
-              being  accessed  by  others,  so be careful when choosing to use
+              being accessed by others, so be careful  when  choosing  to  use
               this for a copy.
 
-              This option is useful for transferring large files  with  block-
-              based  changes  or  appended  data, and also on systems that are
+              This  option  is useful for transferring large files with block-
+              based changes or appended data, and also  on  systems  that  are
               disk bound, not network bound.  It can also help keep a copy-on-
-              write  filesystem snapshot from diverging the entire contents of
+              write filesystem snapshot from diverging the entire contents  of
               a file that only has minor changes.
 
               The option implies --partial (since an interrupted transfer does
@@ -1144,148 +1186,153 @@ OPTION SUMMARY
               ble with --compare-dest and --link-dest.
 
        --append
-              This  special  copy  mode only works to efficiently update files
-              that are known to be growing larger where any  existing  content
-              on  the  receiving side is also known to be the same as the con‐
+              This special copy mode only works to  efficiently  update  files
+              that  are  known to be growing larger where any existing content
+              on the receiving side is also known to be the same as  the  con‐
               tent on the sender.  The use of --append can be dangerous if you
-              aren't  100% sure that all the files in the transfer are shared,
-              growing files.  You should thus use filter rules to ensure  that
+              aren't 100% sure that all the files in the transfer are  shared,
+              growing  files.  You should thus use filter rules to ensure that
               you weed out any files that do not fit this criteria.
 
-              Rsync  updates these growing file in-place without verifying any
-              of the existing content in the file (it only verifies  the  con‐
+              Rsync updates these growing file in-place without verifying  any
+              of  the  existing content in the file (it only verifies the con‐
               tent that it is appending).  Rsync skips any files that exist on
               the receiving side that are not shorter than the associated file
-              on  the  sending  side  (which  means  that new files are trans‐
+              on the sending side (which  means  that  new  files  are  trans‐
               ferred).  It also skips any files whose size on the sending side
-              gets  shorter  during the send negotiations (rsync warns about a
+              gets shorter during the send negotiations (rsync warns  about  a
               "diminished" file when this happens).
 
-              This does not interfere with the updating of a  file's  non-con‐
-              tent  attributes  (e.g.   permissions, ownership, etc.) when the
+              This  does  not interfere with the updating of a file's non-con‐
+              tent attributes (e.g.  permissions, ownership,  etc.)  when  the
               file does not need to be transferred, nor does it affect the up‐
               dating of any directories or non-regular files.
 
        --append-verify
-              This  special  copy mode works like --append except that all the
-              data in the file is included in the checksum verification  (mak‐
-              ing  it less efficient but also potentially safer).  This option
-              can be dangerous if you aren't 100% sure that all the  files  in
+              This special copy mode works like --append except that  all  the
+              data  in the file is included in the checksum verification (mak‐
+              ing it less efficient but also potentially safer).  This  option
+              can  be  dangerous if you aren't 100% sure that all the files in
               the transfer are shared, growing files.  See the --append option
               for more details.
 
-              Note: prior to rsync 3.0.0,  the  --append  option  worked  like
-              --append-verify,  so  if you are interacting with an older rsync
-              (or the transfer is using a protocol prior  to  30),  specifying
+              Note:  prior  to  rsync  3.0.0,  the --append option worked like
+              --append-verify, so if you are interacting with an  older  rsync
+              (or  the  transfer  is using a protocol prior to 30), specifying
               either append option will initiate an --append-verify transfer.
 
        --dirs, -d
-              Tell  the  sending  side to include any directories that are en‐
-              countered.  Unlike --recursive, a directory's contents  are  not
+              Tell the sending side to include any directories  that  are  en‐
+              countered.   Unlike  --recursive, a directory's contents are not
               copied unless the directory name specified is "." or ends with a
               trailing slash (e.g.  ".", "dir/.", "dir/", etc.).  Without this
-              option  or  the --recursive option, rsync will skip all directo‐
+              option or the --recursive option, rsync will skip  all  directo‐
               ries it encounters (and output a message to that effect for each
-              one).   If  you specify both --dirs and --recursive, --recursive
+              one).  If you specify both --dirs and  --recursive,  --recursive
               takes precedence.
 
-              The --dirs option is implied by the --files-from option  or  the
-              --list-only  option  (including an implied --list-only usage) if
-              --recursive wasn't specified (so that directories  are  seen  in
+              The  --dirs  option is implied by the --files-from option or the
+              --list-only option (including an implied --list-only  usage)  if
+              --recursive  wasn't  specified  (so that directories are seen in
               the listing).  Specify --no-dirs (or --no-d) if you want to turn
               this off.
 
               There is also a backward-compatibility helper option, --old-dirs
-              (--old-d)  that tells rsync to use a hack of -r --exclude='/*/*'
+              (--old-d) that tells rsync to use a hack of  -r --exclude='/*/*'
               to get an older rsync to list a single directory without recurs‐
               ing.
 
        --mkpath
               Create all missing path components of the destination path.
 
-              By  default, rsync allows only the final component of the desti‐
-              nation path to not exist, which is an attempt  to  help  you  to
+              By default, rsync allows only the final component of the  desti‐
+              nation  path  to  not  exist, which is an attempt to help you to
               validate your destination path.  With this option, rsync creates
-              all  the  missing  destination-path  components,  just   as   if
+              all   the   missing  destination-path  components,  just  as  if
               mkdir -p $DEST_PATH had been run on the receiving side.
 
-              When  specifying  a destination path, including a trailing slash
-              ensures that the whole path is treated as directory names to  be
-              created,  even  when  the  file  list has a single item. See the
-              COPYING TO A DIFFERENT NAME section  for  full  details  on  how
-              rsync  decides  if  a final destination-path component should be
+              When specifying a destination path, including a  trailing  slash
+              ensures  that the whole path is treated as directory names to be
+              created, even when the file list has  a  single  item.  See  the
+              COPYING  TO  A  DIFFERENT  NAME  section for full details on how
+              rsync decides if a final destination-path  component  should  be
               created as a directory or not.
 
-              If you would like the newly-created destination  dirs  to  match
-              the  dirs  on  the  sending side, you should be using --relative
-              (-R) instead of --mkpath.  For instance, the following two  com‐
-              mands  result  in the same destination tree, but only the second
-              command ensures that the "some/extra/path" components match  the
+              If  you  would  like the newly-created destination dirs to match
+              the dirs on the sending side, you  should  be  using  --relative
+              (-R)  instead of --mkpath.  For instance, the following two com‐
+              mands result in the same destination tree, but only  the  second
+              command  ensures that the "some/extra/path" components match the
               dirs on the sending side:
 
                   rsync -ai --mkpath host:some/extra/path/*.c some/extra/path/
                   rsync -aiR host:some/extra/path/*.c ./
 
        --links, -l
-              Add  symlinks to the transferred files instead of noisily ignor‐
-              ing them with a "non-regular file" warning for each symlink  en‐
-              countered.   You can alternately silence the warning by specify‐
+              Add symlinks to the transferred files instead of noisily  ignor‐
+              ing  them with a "non-regular file" warning for each symlink en‐
+              countered.  You can alternately silence the warning by  specify‐
               ing --info=nonreg0.
 
-              The default handling of symlinks is to recreate  each  symlink's
+              The  default  handling of symlinks is to recreate each symlink's
               unchanged value on the receiving side.
 
               See the SYMBOLIC LINKS section for multi-option info.
 
        --copy-links, -L
-              The  sender  transforms each symlink encountered in the transfer
-              into the referent item, following the symlink chain to the  file
-              or  directory that it references.  If a symlink chain is broken,
+              The sender transforms each symlink encountered in  the  transfer
+              into  the referent item, following the symlink chain to the file
+              or directory that it references.  If a symlink chain is  broken,
               an error is output and the file is dropped from the transfer.
 
               This option supersedes any other options that affect symlinks in
               the transfer, since there are no symlinks left in the transfer.
 
               This option does not change the handling of existing symlinks on
-              the receiving side, unlike versions  of  rsync  prior  to  2.6.3
-              which  had the side-effect of telling the receiving side to also
-              follow symlinks.  A modern rsync won't forward this option to  a
-              remote  receiver (since only the sender needs to know about it),
-              so this caveat should only affect someone using an rsync  client
-              older  than  2.6.7  (which is when -L stopped being forwarded to
+              the  receiving  side,  unlike  versions  of rsync prior to 2.6.3
+              which had the side-effect of telling the receiving side to  also
+              follow  symlinks.  A modern rsync won't forward this option to a
+              remote receiver (since only the sender needs to know about  it),
+              so  this caveat should only affect someone using an rsync client
+              older than 2.6.7 (which is when -L stopped  being  forwarded  to
               the receiver).
 
-              See the --keep-dirlinks (-K) if you need a symlink to  a  direc‐
+              See  the  --keep-dirlinks (-K) if you need a symlink to a direc‐
               tory to be treated as a real directory on the receiving side.
 
               See the SYMBOLIC LINKS section for multi-option info.
 
        --copy-unsafe-links
-              This  tells  rsync  to  copy the referent of symbolic links that
-              point outside the  copied  tree.   Absolute  symlinks  are  also
-              treated  like  ordinary  files,  and  so are any symlinks in the
+              This tells rsync to copy the referent  of  symbolic  links  that
+              point  outside  the  copied  tree.   Absolute  symlinks are also
+              treated like ordinary files, and so  are  any  symlinks  in  the
               source path itself when --relative is used.
 
               Note that the cut-off point is the top of the transfer, which is
-              the  part of the path that rsync isn't mentioning in the verbose
+              the part of the path that rsync isn't mentioning in the  verbose
               output.  If you copy "/src/subdir" to "/dest/" then the "subdir"
               directory is a name inside the transfer tree, not the top of the
-              transfer (which is /src) so it is  legal  for  created  relative
-              symlinks  to  refer to other names inside the /src and /dest di‐
-              rectories.  If you instead copy "/src/subdir/" (with a  trailing
-              slash)  to  "/dest/subdir"  that would not allow symlinks to any
+              transfer  (which  is  /src)  so it is legal for created relative
+              symlinks to refer to other names inside the /src and  /dest  di‐
+              rectories.   If you instead copy "/src/subdir/" (with a trailing
+              slash) to "/dest/subdir" that would not allow  symlinks  to  any
               files outside of "subdir".
 
-              Note that safe symlinks are only  copied  if  --links  was  also
-              specified  or implied. The --copy-unsafe-links option has no ex‐
+              Note  that  safe  symlinks  are  only copied if --links was also
+              specified or implied. The --copy-unsafe-links option has no  ex‐
               tra effect when combined with --copy-links.
 
               See the SYMBOLIC LINKS section for multi-option info.
 
        --safe-links
-              This tells the receiving rsync to ignore any symbolic  links  in
-              the  transfer which point outside the copied tree.  All absolute
+              This  tells  the receiving rsync to ignore any symbolic links in
+              the transfer which point outside the copied tree.  All  absolute
               symlinks are also ignored.
+
+              This option applies only to symlink entries received in the file
+              list. It does not control symlink components in the  destination
+              or other protected operator-supplied paths; those are handled by
+              the default ownership check described under --insecure-links.
 
               Since this ignoring is happening on the receiving side, it  will
               still  be  effective  even when the sending side has munged sym‐
@@ -1294,14 +1341,86 @@ OPTION SUMMARY
               matching file on the receiver from being deleted when  the  sym‐
               link is deemed to be unsafe and is skipped.
 
-              This option must be combined with --links (or --archive) to have
-              any symlinks in the transfer to conditionally ignore. Its effect
-              is superseded by --copy-unsafe-links.
+              This  option has no effect unless it is combined with --links or
+              an option that implies --links such as --archive because without
+              --links  there  will  not be any symlinks in the transfer. --ar‐
+              chive does not itself enable --safe-links.   --copy-unsafe-links
+              takes precedence over --safe-links.
 
               Using  this option in conjunction with --relative may give unex‐
               pected results.
 
               See the SYMBOLIC LINKS section for multi-option info.
+
+       --insecure-links
+              Allow rsync to follow symlinks owned by other users in the  des‐
+              tination  and  auxiliary paths. By default each symlink followed
+              in these paths must be owned by root or by  the  effective  user
+              running  that  rsync  process.  The rule applies to absolute and
+              relative paths.
+
+              The checked directories are the destination and those  named  by
+              --backup-dir,   --temp-dir   (-T),  --partial-dir,  --link-dest,
+              --compare-dest and --copy-dest.
+
+              The check also covers files  named  by  --log-file,  --password-
+              file,  --files-from,  --include-from,  --exclude-from,  --write-
+              batch, --read-batch and merge files read by --filter. Files sup‐
+              plied  locally before the transfer can live outside the transfer
+              tree. A list or merge file selected by a daemon client must stay
+              inside  the  module. Paths selected from a --files-from list and
+              merge files read during the transfer can  also  be  confined  by
+              --confine-root.
+
+              This  option  is  not  needed  to  preserve symlink entries with
+              --links or --archive: those entries are recreated  without  fol‐
+              lowing  their  targets. Use --insecure-links only when every di‐
+              rectory along the paths rsync will follow is trusted.
+
+              A build without AT_FDCWD, O_NOFOLLOW or O_DIRECTORY refuses pro‐
+              tected  path  operations with ENOSYS. This option explicitly re‐
+              quests the legacy fallback instead.
+
+              The option is local only: it is not sent to the remote  side  of
+              the  transfer.  A  remote-shell peer that needs the opt-out must
+              set it there using --rsync-path. A  daemon  refuses  --insecure-
+              links  from  a  client.   Its  administrator  can  enable  inse‐
+              cure links = yes for  a  trusted  module  in  rsyncd.conf(5);  a
+              client cannot enable it.
+
+              See the SYMBOLIC LINKS section for multi-option info.
+
+       --confine-root=DIR
+              In  the default symlink mode this bounds paths used for backups,
+              partial files, alternate-destination lookups, merge  files  read
+              during  the  transfer  and  entries selected from a --files-from
+              list. Such a path is refused if it resolves  outside  DIR,  even
+              when  its  symlinks  are  owned by root or the running user. Ex‐
+              plicit source arguments still select their own transfer roots.
+
+              Files opened locally before the transfer,  such  as  log  files,
+              password files, batch files and file lists, are checked for sym‐
+              link ownership but may reside outside DIR. A local  --files-from
+              list  can  therefore  live  outside DIR even when the paths read
+              from it are confined.
+
+              DIR must be absolute. --confine-root=/ adds no restriction.
+
+              Restricted-shell wrappers such as rrsync use this option to con‐
+              strain  paths received over the protocol. rrsync sets DIR to its
+              restricted directory unless that directory is /.
+
+              A daemon ignores this option -- its module directory is  already
+              the  boundary, and the option arrives in a client-supplied argv,
+              so honouring it could only widen the module.
+
+              --insecure-links is refused alongside it.  That opt-out restores
+              the  historical  open,  which  skips  the walk that enforces the
+              root, so the two together would silently mean no confinement  at
+              all.
+
+              Like  --drop-D,  it  is  not forwarded to the remote side: it is
+              meant to be applied to one end of a connection by itself.
 
        --munge-links
               This option affects just one side  of  the  transfer  and  tells
@@ -1641,7 +1760,45 @@ OPTION SUMMARY
               each special file encountered when this option is not set.   You
               can silence the warning by specifying --info=nonreg0.
 
+              Some systems cannot create a socket relative to a held directory
+              descriptor. On those systems a nested socket is refused in hard‐
+              ened  mode rather than created through an unconfined pathname. A
+              top-level socket can still be created relative  to  the  process
+              working directory.
+
        -D     The -D option is equivalent to "--devices --specials".
+
+       --drop-D
+              This  tells the receiving rsync to refuse to create device files
+              and special files, whatever the transfer requested.  Entries for
+              them  are  skipped  exactly as if -D had not been used, with the
+              usual "non-regular file" warning.
+
+              This differs from --no-D in that it changes only  what  is  cre‐
+              ated,  not  how the file list is encoded.  --no-D also turns off
+              the rdev fields that devices and  special  files  carry  on  the
+              wire, so applying it to one end of a connection alone leaves the
+              two ends disagreeing about the encoding and the transfer  fails.
+              --drop-D can therefore be added on the receiving side by itself,
+              which is what it exists for -- the rrsync  wrapper  uses  it  to
+              stop  a  restricted directory's clients creating device and spe‐
+              cial files in it.  Nodes already present there are left alone.
+
+              Because it only withholds creation, it has no effect on a  send‐
+              ing rsync.
+
+              This option is not forwarded to the remote side, since its whole
+              purpose is to be applied to one end of a connection  by  itself.
+              It  therefore  affects  the  rsync process you give it to and no
+              other: on a local copy, or on the receiving end  of  a  --server
+              invocation such as the one rrsync builds.  To set it on a remote
+              receiver from the command line, send it  explicitly  with  --re‐
+              mote-option (-M):
+
+                  rsync -av -M--drop-D src/ host:dest/
+
+              Passing  a  plain  --drop-D  to  a  push  affects only the local
+              sender, where it does nothing.
 
        --copy-devices
               This tells rsync to treat a device on the sending side as a reg‐
@@ -1651,59 +1808,59 @@ OPTION SUMMARY
               This option is refused by default by an rsync daemon.
 
        --write-devices
-              This  tells  rsync  to treat a device on the receiving side as a
+              This tells rsync to treat a device on the receiving  side  as  a
               regular file, allowing the writing of file data into a device.
 
               This option implies the --inplace option.
 
-              Be careful using this, as  you  should  know  what  devices  are
-              present  on  the receiving side of the transfer, especially when
+              Be  careful  using  this,  as  you  should know what devices are
+              present on the receiving side of the transfer,  especially  when
               running rsync as root.
 
               This option is refused by default by an rsync daemon.
 
        --times, -t
-              This tells rsync to transfer modification times along  with  the
-              files  and  update them on the remote system.  Note that if this
-              option is not used, the optimization that  excludes  files  that
-              have  not  been  modified cannot be effective; in other words, a
-              missing -t (or -a) will cause the next transfer to behave as  if
-              it  used  --ignore-times  (-I),  causing all files to be updated
-              (though rsync's delta-transfer algorithm will  make  the  update
-              fairly  efficient  if the files haven't actually changed, you're
+              This  tells  rsync to transfer modification times along with the
+              files and update them on the remote system.  Note that  if  this
+              option  is  not  used, the optimization that excludes files that
+              have not been modified cannot be effective; in  other  words,  a
+              missing  -t (or -a) will cause the next transfer to behave as if
+              it used --ignore-times (-I), causing all  files  to  be  updated
+              (though  rsync's  delta-transfer  algorithm will make the update
+              fairly efficient if the files haven't actually  changed,  you're
               much better off using -t).
 
-              A modern rsync that is using transfer protocol 30 or 31  conveys
-              a  modify  time using up to 8-bytes. If rsync is forced to speak
-              an older protocol (perhaps due to the remote rsync  being  older
-              than  3.0.0)  a  modify time is conveyed using 4-bytes. Prior to
-              3.2.7, these  shorter  values  could  convey  a  date  range  of
-              13-Dec-1901  to 19-Jan-2038.  Beginning with 3.2.7, these 4-byte
-              values now convey a date range of 1-Jan-1970 to 7-Feb-2106.   If
-              you  have files dated older than 1970, make sure your rsync exe‐
-              cutables are upgraded so that the full range  of  dates  can  be
+              A  modern rsync that is using transfer protocol 30 or 31 conveys
+              a modify time using up to 8-bytes. If rsync is forced  to  speak
+              an  older  protocol (perhaps due to the remote rsync being older
+              than 3.0.0) a modify time is conveyed using  4-bytes.  Prior  to
+              3.2.7,  these  shorter  values  could  convey  a  date  range of
+              13-Dec-1901 to 19-Jan-2038.  Beginning with 3.2.7, these  4-byte
+              values  now convey a date range of 1-Jan-1970 to 7-Feb-2106.  If
+              you have files dated older than 1970, make sure your rsync  exe‐
+              cutables  are  upgraded  so  that the full range of dates can be
               conveyed.
 
        --atimes, -U
-              This  tells  rsync to set the access (use) times of the destina‐
+              This tells rsync to set the access (use) times of  the  destina‐
               tion files to the same value as the source files.
 
-              If repeated, it also sets the --open-noatime option,  which  can
+              If  repeated,  it also sets the --open-noatime option, which can
               help you to make the sending and receiving systems have the same
-              access times on the transferred files  without  needing  to  run
+              access  times  on  the  transferred files without needing to run
               rsync an extra time after a file is transferred.
 
-              Note  that  some  older rsync versions (prior to 3.2.0) may have
+              Note that some older rsync versions (prior to  3.2.0)  may  have
               been built with a pre-release --atimes patch that does not imply
               --open-noatime when this option is repeated.
 
        --open-noatime
-              This  tells rsync to open files with the O_NOATIME flag (on sys‐
-              tems that support it) to avoid changing the access time  of  the
-              files  that  are being transferred.  If your OS does not support
-              the O_NOATIME flag then rsync will silently ignore this  option.
-              Note  also  that  some filesystems are mounted to avoid updating
-              the atime on read access even without the O_NOATIME  flag  being
+              This tells rsync to open files with the O_NOATIME flag (on  sys‐
+              tems  that  support it) to avoid changing the access time of the
+              files that are being transferred.  If your OS does  not  support
+              the  O_NOATIME flag then rsync will silently ignore this option.
+              Note also that some filesystems are mounted  to  avoid  updating
+              the  atime  on read access even without the O_NOATIME flag being
               set.
 
        --crtimes, -N,
@@ -1712,127 +1869,127 @@ OPTION SUMMARY
 
        --omit-dir-times, -O
               This tells rsync to omit directories when it is preserving modi‐
-              fication,  access,  and create times.  If NFS is sharing the di‐
-              rectories on the receiving side, it is a good idea  to  use  -O.
-              This  option  is  inferred if you use --backup without --backup-
+              fication, access, and create times.  If NFS is sharing  the  di‐
+              rectories  on  the  receiving side, it is a good idea to use -O.
+              This option is inferred if you use  --backup  without  --backup-
               dir.
 
-              This option also has the side-effect of avoiding early  creation
-              of  missing  sub-directories  when  incremental recursion is en‐
+              This  option also has the side-effect of avoiding early creation
+              of missing sub-directories when  incremental  recursion  is  en‐
               abled, as discussed in the --inc-recursive section.
 
        --omit-link-times, -J
-              This tells rsync to omit symlinks when it is preserving  modifi‐
+              This  tells rsync to omit symlinks when it is preserving modifi‐
               cation, access, and create times.
 
        --super
-              This  tells  the receiving side to attempt super-user activities
+              This tells the receiving side to attempt  super-user  activities
               even if the receiving rsync wasn't run by the super-user.  These
-              activities  include:  preserving  users  via the --owner option,
-              preserving all groups (not just the current user's  groups)  via
-              the  --group  option,  and copying devices via the --devices op‐
-              tion.  This is useful for systems  that  allow  such  activities
-              without  being  the  super-user,  and also for ensuring that you
+              activities include: preserving users  via  the  --owner  option,
+              preserving  all  groups (not just the current user's groups) via
+              the --group option, and copying devices via  the  --devices  op‐
+              tion.   This  is  useful  for systems that allow such activities
+              without being the super-user, and also  for  ensuring  that  you
               will get errors if the receiving side isn't being run as the su‐
               per-user.  To turn off super-user activities, the super-user can
               use --no-super.
 
        --fake-super
-              When this option is enabled, rsync simulates super-user  activi‐
-              ties  by  saving/restoring the privileged attributes via special
-              extended attributes that are attached to each file (as  needed).
-              This  includes  the file's owner and group (if it is not the de‐
-              fault), the file's device info (device & special files are  cre‐
+              When  this option is enabled, rsync simulates super-user activi‐
+              ties by saving/restoring the privileged attributes  via  special
+              extended  attributes that are attached to each file (as needed).
+              This includes the file's owner and group (if it is not  the  de‐
+              fault),  the file's device info (device & special files are cre‐
               ated as empty text files), and any permission bits that we won't
               allow to be set on the real file (e.g. the real file gets u-s,g-
-              s,o-t  for safety) or that would limit the owner's access (since
-              the real super-user can always access/change a file,  the  files
-              we  create can always be accessed/changed by the creating user).
+              s,o-t for safety) or that would limit the owner's access  (since
+              the  real  super-user can always access/change a file, the files
+              we create can always be accessed/changed by the creating  user).
               This option also handles ACLs (if --acls was specified) and non-
               user extended attributes (if --xattrs was specified).
 
-              This  is  a  good way to backup data without using a super-user,
+              This is a good way to backup data without  using  a  super-user,
               and to store ACLs from incompatible systems.
 
-              The --fake-super option only affects the side where  the  option
-              is  used.   To  affect the remote side of a remote-shell connec‐
+              The  --fake-super  option only affects the side where the option
+              is used.  To affect the remote side of  a  remote-shell  connec‐
               tion, use the --remote-option (-M) option:
 
                   rsync -av -M--fake-super /src/ host:/dest/
 
-              For a local copy, this option affects both the  source  and  the
-              destination.   If  you  wish  a local copy to enable this option
-              just for the destination files, specify -M--fake-super.  If  you
-              wish  a  local  copy  to  enable this option just for the source
+              For  a  local  copy, this option affects both the source and the
+              destination.  If you wish a local copy  to  enable  this  option
+              just  for the destination files, specify -M--fake-super.  If you
+              wish a local copy to enable this  option  just  for  the  source
               files, combine --fake-super with -M--super.
 
               This option is overridden by both --super and --no-super.
 
-              See also the fake super  setting  in  the  daemon's  rsyncd.conf
+              See  also  the  fake super  setting  in the daemon's rsyncd.conf
               file.
 
        --sparse, -S
-              Try  to  handle  sparse  files  efficiently so they take up less
-              space on the destination.  If combined with --inplace  the  file
-              created  might  not end up with sparse blocks with some combina‐
+              Try to handle sparse files efficiently  so  they  take  up  less
+              space  on  the destination.  If combined with --inplace the file
+              created might not end up with sparse blocks with  some  combina‐
               tions of kernel version and/or filesystem type.  If --whole-file
-              is  in  effect  (e.g. for a local copy) then it will always work
-              because rsync truncates the file prior to writing  out  the  up‐
+              is in effect (e.g. for a local copy) then it  will  always  work
+              because  rsync  truncates  the file prior to writing out the up‐
               dated version.
 
-              Note  that  versions  of  rsync older than 3.1.3 will reject the
+              Note that versions of rsync older than  3.1.3  will  reject  the
               combination of --sparse and --inplace.
 
        --preallocate
               This tells the receiver to allocate each destination file to its
-              eventual  size before writing data to the file.  Rsync will only
-              use the real filesystem-level preallocation support provided  by
+              eventual size before writing data to the file.  Rsync will  only
+              use  the real filesystem-level preallocation support provided by
               Linux's fallocate(2) system call or Cygwin's posix_fallocate(3),
-              not the slow glibc implementation that writes a null  byte  into
+              not  the  slow glibc implementation that writes a null byte into
               each block.
 
               Without this option, larger files may not be entirely contiguous
               on the filesystem, but with this option rsync will probably copy
-              more  slowly.   If  the  destination is not an extent-supporting
+              more slowly.  If the destination  is  not  an  extent-supporting
               filesystem (such as ext4, xfs, NTFS, etc.), this option may have
               no positive effect at all.
 
               If combined with --sparse, the file will only have sparse blocks
-              (as opposed to allocated sequences of null bytes) if the  kernel
-              version  and filesystem type support creating holes in the allo‐
+              (as  opposed to allocated sequences of null bytes) if the kernel
+              version and filesystem type support creating holes in the  allo‐
               cated data.
 
        --dry-run, -n
-              This makes rsync perform a  trial  run  that  doesn't  make  any
+              This  makes  rsync  perform  a  trial  run that doesn't make any
               changes (and produces mostly the same output as a real run).  It
-              is most commonly used in combination  with  the  --verbose  (-v)
-              and/or  --itemize-changes (-i) options to see what an rsync com‐
+              is  most  commonly  used  in combination with the --verbose (-v)
+              and/or --itemize-changes (-i) options to see what an rsync  com‐
               mand is going to do before one actually runs it.
 
-              The output of --itemize-changes is supposed to  be  exactly  the
+              The  output  of  --itemize-changes is supposed to be exactly the
               same on a dry run and a subsequent real run (barring intentional
-              trickery and system call failures); if it isn't, that's  a  bug.
-              Other  output should be mostly unchanged, but may differ in some
-              areas.  Notably, a dry run does not send  the  actual  data  for
-              file  transfers,  so --progress has no effect, the "bytes sent",
-              "bytes received", "literal data", and "matched data"  statistics
-              are  too  small,  and the "speedup" value is equivalent to a run
+              trickery  and  system call failures); if it isn't, that's a bug.
+              Other output should be mostly unchanged, but may differ in  some
+              areas.   Notably,  a  dry  run does not send the actual data for
+              file transfers, so --progress has no effect, the  "bytes  sent",
+              "bytes  received", "literal data", and "matched data" statistics
+              are too small, and the "speedup" value is equivalent  to  a  run
               where no file transfers were needed.
 
        --whole-file, -W
-              This option disables  rsync's  delta-transfer  algorithm,  which
+              This  option  disables  rsync's  delta-transfer algorithm, which
               causes all transferred files to be sent whole.  The transfer may
-              be faster if this option is used when the bandwidth between  the
-              source  and destination machines is higher than the bandwidth to
+              be  faster if this option is used when the bandwidth between the
+              source and destination machines is higher than the bandwidth  to
               disk  (especially  when  the  "disk"  is  actually  a  networked
-              filesystem).   This is the default when both the source and des‐
-              tination are specified as local paths, but  only  if  no  batch-
+              filesystem).  This is the default when both the source and  des‐
+              tination  are  specified  as  local paths, but only if no batch-
               writing option is in effect.
 
        --no-whole-file, --no-W
-              Disable  whole-file updating when it is enabled by default for a
-              local transfer.  This usually slows rsync down, but  it  can  be
-              useful  if you are trying to minimize the writes to the destina‐
+              Disable whole-file updating when it is enabled by default for  a
+              local  transfer.   This  usually slows rsync down, but it can be
+              useful if you are trying to minimize the writes to the  destina‐
               tion file (if combined with --inplace) or for testing the check‐
               sum-based update algorithm.
 
@@ -1840,10 +1997,10 @@ OPTION SUMMARY
 
        --checksum-choice=STR, --cc=STR
               This option overrides the checksum algorithms.  If one algorithm
-              name is specified, it is used for both  the  transfer  checksums
-              and  (assuming  --checksum is specified) the pre-transfer check‐
+              name  is  specified,  it is used for both the transfer checksums
+              and (assuming --checksum is specified) the  pre-transfer  check‐
               sums.  If two comma-separated names are supplied, the first name
-              affects  the transfer checksums, and the second name affects the
+              affects the transfer checksums, and the second name affects  the
               pre-transfer checksums (-c).
 
               The checksum options that you may be able to use are:
@@ -1864,229 +2021,229 @@ OPTION SUMMARY
 
               o      none
 
-              Run rsync --version to see the default  checksum  list  compiled
+              Run  rsync --version  to  see the default checksum list compiled
               into your version (which may differ from the list above).
 
-              If  "none"  is  specified  for  the  first  (or  only) name, the
+              If "none" is  specified  for  the  first  (or  only)  name,  the
               --whole-file option is forced on and no checksum verification is
-              performed  on  the transferred data.  If "none" is specified for
+              performed on the transferred data.  If "none" is  specified  for
               the second (or only) name, the --checksum option cannot be used.
 
-              The "auto" option is the default, where rsync  bases  its  algo‐
-              rithm  choice on a negotiation between the client and the server
+              The  "auto"  option  is the default, where rsync bases its algo‐
+              rithm choice on a negotiation between the client and the  server
               as follows:
 
-              When both sides of  the  transfer  are  at  least  3.2.0,  rsync
+              When  both  sides  of  the  transfer  are  at least 3.2.0, rsync
               chooses the first algorithm in the client's list of choices that
-              is also in the server's list of choices.  If no common  checksum
+              is  also in the server's list of choices.  If no common checksum
               choice is found, rsync exits with an error.  If the remote rsync
-              is too old to support checksum negotiation, a  value  is  chosen
-              based  on  the  protocol  version (which chooses between MD5 and
+              is  too  old  to support checksum negotiation, a value is chosen
+              based on the protocol version (which  chooses  between  MD5  and
               various flavors of MD4 based on protocol age).
 
-              The default order can be customized by setting  the  environment
-              variable  RSYNC_CHECKSUM_LIST  to  a space-separated list of ac‐
-              ceptable checksum names.  If the string contains a  "&"  charac‐
-              ter,  it  is separated into the "client string & server string",
-              otherwise the same string applies to both.  If  the  string  (or
-              string  portion)  contains no non-whitespace characters, the de‐
-              fault checksum list is used.  This method does not allow you  to
-              specify  the  transfer checksum separately from the pre-transfer
+              The  default  order can be customized by setting the environment
+              variable RSYNC_CHECKSUM_LIST to a space-separated  list  of  ac‐
+              ceptable  checksum  names.  If the string contains a "&" charac‐
+              ter, it is separated into the "client string &  server  string",
+              otherwise  the  same  string applies to both.  If the string (or
+              string portion) contains no non-whitespace characters,  the  de‐
+              fault  checksum list is used.  This method does not allow you to
+              specify the transfer checksum separately from  the  pre-transfer
               checksum, and it discards "auto" and all unknown checksum names.
               A list with only invalid names results in a failed negotiation.
 
-              The  use of the --checksum-choice option overrides this environ‐
+              The use of the --checksum-choice option overrides this  environ‐
               ment list.
 
        --one-file-system, -x
-              This tells rsync to avoid crossing a  filesystem  boundary  when
-              recursing.   This  does  not limit the user's ability to specify
-              items to copy from multiple filesystems, just rsync's  recursion
+              This  tells  rsync  to avoid crossing a filesystem boundary when
+              recursing.  This does not limit the user's  ability  to  specify
+              items  to copy from multiple filesystems, just rsync's recursion
               through the hierarchy of each directory that the user specified,
-              and also the analogous recursion on the  receiving  side  during
+              and  also  the  analogous recursion on the receiving side during
               deletion.  Also keep in mind that rsync treats a "bind" mount to
               the same device as being on the same filesystem.
 
               If this option is repeated, rsync omits all mount-point directo‐
-              ries  from  the copy.  Otherwise, it includes an empty directory
-              at each mount-point it encounters (using the attributes  of  the
-              mounted  directory  because  those of the underlying mount-point
+              ries from the copy.  Otherwise, it includes an  empty  directory
+              at  each  mount-point it encounters (using the attributes of the
+              mounted directory because those of  the  underlying  mount-point
               directory are inaccessible).
 
               If rsync has been told to collapse symlinks (via --copy-links or
               --copy-unsafe-links), a symlink to a directory on another device
-              is treated like a mount-point.  Symlinks to non-directories  are
+              is  treated like a mount-point.  Symlinks to non-directories are
               unaffected by this option.
 
        --ignore-non-existing, --existing
-              This  tells rsync to skip creating files (including directories)
-              that do not exist yet on the destination.   If  this  option  is
+              This tells rsync to skip creating files (including  directories)
+              that  do  not  exist  yet on the destination.  If this option is
               combined with the --ignore-existing option, no files will be up‐
-              dated (which can be useful if all you want to do is  delete  ex‐
+              dated  (which  can be useful if all you want to do is delete ex‐
               traneous files).
 
               This option is a TRANSFER RULE, so don't expect any exclude side
               effects.
 
        --ignore-existing
-              This tells rsync to skip updating files that  already  exist  on
-              the  destination  (this does not ignore existing directories, or
+              This  tells  rsync  to skip updating files that already exist on
+              the destination (this does not ignore existing  directories,  or
               nothing would get done).  See also --ignore-non-existing.
 
               This option is a TRANSFER RULE, so don't expect any exclude side
               effects.
 
-              This  option  can  be  useful  for those doing backups using the
-              --link-dest option when they need to continue a backup run  that
-              got  interrupted.   Since a --link-dest run is copied into a new
+              This option can be useful for  those  doing  backups  using  the
+              --link-dest  option when they need to continue a backup run that
+              got interrupted.  Since a --link-dest run is copied into  a  new
               directory hierarchy (when it is used properly), using [--ignore-
-              existing  will  ensure  that the already-handled files don't get
+              existing will ensure that the already-handled  files  don't  get
               tweaked (which avoids a change in permissions on the hard-linked
-              files).   This does mean that this option is only looking at the
+              files).  This does mean that this option is only looking at  the
               existing files in the destination hierarchy itself.
 
-              When --info=skip2 is used rsync  will  output  "FILENAME  exists
-              (INFO)"  messages where the INFO indicates one of "type change",
-              "sum change" (requires -c), "file change" (based  on  the  quick
+              When  --info=skip2  is  used  rsync will output "FILENAME exists
+              (INFO)" messages where the INFO indicates one of "type  change",
+              "sum  change"  (requires  -c), "file change" (based on the quick
               check), "attr change", or "uptodate".  Using --info=skip1 (which
-              is also implied by 2 -v  options)  outputs  the  exists  message
+              is  also  implied  by  2  -v options) outputs the exists message
               without the INFO suffix.
 
        --remove-source-files
-              This  tells  rsync  to  remove  from  the sending side the files
-              (meaning non-directories) that are a part of  the  transfer  and
+              This tells rsync to remove  from  the  sending  side  the  files
+              (meaning  non-directories)  that  are a part of the transfer and
               have been successfully duplicated on the receiving side.
 
-              Note  that  you should only use this option on source files that
+              Note that you should only use this option on source  files  that
               are quiescent.  If you are using this to move files that show up
-              in  a  particular directory over to another host, make sure that
-              the finished files get renamed into the  source  directory,  not
-              directly  written into it, so that rsync can't possibly transfer
-              a file that is not yet fully written.  If you can't first  write
-              the  files  into  a different directory, you should use a naming
-              idiom that lets rsync avoid transferring files that are not  yet
-              finished  (e.g.  name the file "foo.new" when it is written, re‐
-              name it to "foo" when it is done, and then use the option  --ex‐
+              in a particular directory over to another host, make  sure  that
+              the  finished  files  get renamed into the source directory, not
+              directly written into it, so that rsync can't possibly  transfer
+              a  file that is not yet fully written.  If you can't first write
+              the files into a different directory, you should  use  a  naming
+              idiom  that lets rsync avoid transferring files that are not yet
+              finished (e.g. name the file "foo.new" when it is  written,  re‐
+              name  it to "foo" when it is done, and then use the option --ex‐
               clude='*.new' for the rsync transfer).
 
-              Starting  with  3.1.0,  rsync  will skip the sender-side removal
-              (and output an error) if the file's size or modify time has  not
+              Starting with 3.1.0, rsync will  skip  the  sender-side  removal
+              (and  output an error) if the file's size or modify time has not
               stayed unchanged.
 
-              Starting  with  3.2.6,  a  local rsync copy will ensure that the
-              sender does not remove a file the receiver just  verified,  such
-              as  when  the user accidentally makes the source and destination
+              Starting with 3.2.6, a local rsync copy  will  ensure  that  the
+              sender  does  not remove a file the receiver just verified, such
+              as when the user accidentally makes the source  and  destination
               directory the same path.
 
        --delete
-              This tells rsync to delete extraneous files from  the  receiving
-              side  (ones  that  aren't on the sending side), but only for the
-              directories that are being synchronized.  You  must  have  asked
+              This  tells  rsync to delete extraneous files from the receiving
+              side (ones that aren't on the sending side), but  only  for  the
+              directories  that  are  being synchronized.  You must have asked
               rsync to send the whole directory (e.g. "dir" or "dir/") without
-              using a wildcard for the  directory's  contents  (e.g.  "dir/*")
-              since  the wildcard is expanded by the shell and rsync thus gets
-              a request to transfer individual files, not  the  files'  parent
-              directory.   Files  that are excluded from the transfer are also
+              using  a  wildcard  for  the directory's contents (e.g. "dir/*")
+              since the wildcard is expanded by the shell and rsync thus  gets
+              a  request  to  transfer individual files, not the files' parent
+              directory.  Files that are excluded from the transfer  are  also
               excluded from being deleted unless you use the --delete-excluded
-              option  or  mark  the rules as only matching on the sending side
+              option or mark the rules as only matching on  the  sending  side
               (see the include/exclude modifiers in the FILTER RULES section).
 
-              Prior to rsync 2.6.7, this option would have  no  effect  unless
-              --recursive  was  enabled.  Beginning with 2.6.7, deletions will
+              Prior  to  rsync  2.6.7, this option would have no effect unless
+              --recursive was enabled.  Beginning with 2.6.7,  deletions  will
               also occur when --dirs (-d) is enabled, but only for directories
               whose contents are being copied.
 
-              This  option  can be dangerous if used incorrectly! It is a very
-              good idea to first try a run using the --dry-run (-n) option  to
+              This option can be dangerous if used incorrectly! It is  a  very
+              good  idea to first try a run using the --dry-run (-n) option to
               see what files are going to be deleted.
 
               If the sending side detects any I/O errors, then the deletion of
-              any files at the destination  will  be  automatically  disabled.
-              This  is  to  prevent temporary filesystem failures (such as NFS
-              errors) on the sending side from causing a massive  deletion  of
-              files  on the destination.  You can override this with the --ig‐
+              any  files  at  the  destination will be automatically disabled.
+              This is to prevent temporary filesystem failures  (such  as  NFS
+              errors)  on  the sending side from causing a massive deletion of
+              files on the destination.  You can override this with the  --ig‐
               nore-errors option.
 
-              The --delete option may be combined with one  of  the  --delete-
-              WHEN  options  without  conflict,  as well as --delete-excluded.
-              However, if none of the  --delete-WHEN  options  are  specified,
-              rsync  will choose the --delete-during algorithm when talking to
-              rsync 3.0.0 or newer,  or  the  --delete-before  algorithm  when
-              talking   to  an  older  rsync.   See  also  --delete-delay  and
+              The  --delete  option  may be combined with one of the --delete-
+              WHEN options without conflict,  as  well  as  --delete-excluded.
+              However,  if  none  of  the --delete-WHEN options are specified,
+              rsync will choose the --delete-during algorithm when talking  to
+              rsync  3.0.0  or  newer,  or  the --delete-before algorithm when
+              talking  to  an  older  rsync.   See  also  --delete-delay   and
               --delete-after.
 
        --delete-before
-              Request that the file-deletions on the receiving  side  be  done
+              Request  that  the  file-deletions on the receiving side be done
               before the transfer starts.  See --delete (which is implied) for
               more details on file-deletion.
 
-              Deleting before the transfer is helpful  if  the  filesystem  is
+              Deleting  before  the  transfer  is helpful if the filesystem is
               tight for space and removing extraneous files would help to make
-              the transfer possible.  However, it does introduce a  delay  be‐
-              fore  the  start of the transfer, and this delay might cause the
-              transfer to timeout  (if  --timeout  was  specified).   It  also
+              the  transfer  possible.  However, it does introduce a delay be‐
+              fore the start of the transfer, and this delay might  cause  the
+              transfer  to  timeout  (if  --timeout  was  specified).  It also
               forces rsync to use the old, non-incremental recursion algorithm
-              that requires rsync to scan all the files in the  transfer  into
+              that  requires  rsync to scan all the files in the transfer into
               memory at once (see --recursive).
 
        --delete-during, --del
-              Request  that  the  file-deletions on the receiving side be done
+              Request that the file-deletions on the receiving  side  be  done
               incrementally as the transfer happens.  The per-directory delete
               scan is done right before each directory is checked for updates,
-              so it behaves like a more efficient  --delete-before,  including
-              doing  the deletions prior to any per-directory filter files be‐
-              ing updated.  This option  was  first  added  in  rsync  version
-              2.6.4.   See  --delete  (which  is  implied) for more details on
+              so  it  behaves like a more efficient --delete-before, including
+              doing the deletions prior to any per-directory filter files  be‐
+              ing  updated.   This  option  was  first  added in rsync version
+              2.6.4.  See --delete (which is  implied)  for  more  details  on
               file-deletion.
 
        --delete-delay
-              Request that the file-deletions on the receiving  side  be  com‐
-              puted  during  the transfer (like --delete-during), and then re‐
-              moved after the transfer completes.  This is  useful  when  com‐
+              Request  that  the  file-deletions on the receiving side be com‐
+              puted during the transfer (like --delete-during), and  then  re‐
+              moved  after  the  transfer completes.  This is useful when com‐
               bined with --delay-updates and/or --fuzzy, and is more efficient
-              than using --delete-after (but  can  behave  differently,  since
-              --delete-after  computes  the deletions in a separate pass after
+              than  using  --delete-after  (but  can behave differently, since
+              --delete-after computes the deletions in a separate  pass  after
               all updates are done).  If the number of removed files overflows
-              an  internal buffer, a temporary file will be created on the re‐
+              an internal buffer, a temporary file will be created on the  re‐
               ceiving side to hold the names (it is removed while open, so you
-              shouldn't  see  it during the transfer).  If the creation of the
-              temporary file fails, rsync will  try  to  fall  back  to  using
-              --delete-after  (which  it  cannot do if --recursive is doing an
+              shouldn't see it during the transfer).  If the creation  of  the
+              temporary  file  fails,  rsync  will  try  to fall back to using
+              --delete-after (which it cannot do if --recursive  is  doing  an
               incremental scan).  See --delete (which is implied) for more de‐
               tails on file-deletion.
 
        --delete-after
-              Request  that  the  file-deletions on the receiving side be done
-              after the transfer has completed.  This is  useful  if  you  are
-              sending  new per-directory merge files as a part of the transfer
-              and you want their exclusions to  take  effect  for  the  delete
-              phase  of the current transfer.  It also forces rsync to use the
-              old, non-incremental recursion algorithm that requires rsync  to
-              scan  all  the  files  in  the transfer into memory at once (see
-              --recursive). See --delete (which is implied) for  more  details
+              Request that the file-deletions on the receiving  side  be  done
+              after  the  transfer  has  completed.  This is useful if you are
+              sending new per-directory merge files as a part of the  transfer
+              and  you  want  their  exclusions  to take effect for the delete
+              phase of the current transfer.  It also forces rsync to use  the
+              old,  non-incremental recursion algorithm that requires rsync to
+              scan all the files in the transfer  into  memory  at  once  (see
+              --recursive).  See  --delete (which is implied) for more details
               on file-deletion.
 
               See also the --delete-delay option that might be a faster choice
-              for those that just want the deletions to occur at  the  end  of
+              for  those  that  just want the deletions to occur at the end of
               the transfer.
 
        --delete-excluded
-              This  option  turns  any  unqualified exclude/include rules into
+              This option turns any  unqualified  exclude/include  rules  into
               server-side rules that do not affect the receiver's deletions.
 
-              By default, an exclude or include has both a server-side  effect
-              (to  "hide"  and  "show"  files  when building the server's file
-              list) and a receiver-side effect (to "protect" and "risk"  files
+              By  default, an exclude or include has both a server-side effect
+              (to "hide" and "show" files  when  building  the  server's  file
+              list)  and a receiver-side effect (to "protect" and "risk" files
               when deletions are occurring).  Any rule that has no modifier to
-              specify what sides it is executed on will be instead treated  as
-              if  it  were a server-side rule only, avoiding any "protect" ef‐
+              specify  what sides it is executed on will be instead treated as
+              if it were a server-side rule only, avoiding any  "protect"  ef‐
               fects of the rules.
 
               A rule can still apply to both sides even with this option spec‐
-              ified  if  the rule is given both the sender & receiver modifier
-              letters (e.g., -f'-sr foo').  Receiver-side  protect/risk  rules
-              can  also  be explicitly specified to limit the deletions.  This
-              saves you from having to edit a bunch of  -f'- foo'  rules  into
+              ified if the rule is given both the sender &  receiver  modifier
+              letters  (e.g.,  -f'-sr foo').  Receiver-side protect/risk rules
+              can also be explicitly specified to limit the  deletions.   This
+              saves  you  from  having to edit a bunch of -f'- foo' rules into
               -f'-s foo' (aka -f'H foo') rules (not to mention the correspond‐
               ing includes).
 
@@ -2094,110 +2251,125 @@ OPTION SUMMARY
               (which is implied) for more details on deletion.
 
        --ignore-missing-args
-              When  rsync  is first processing the explicitly requested source
+              When rsync is first processing the explicitly  requested  source
               files (e.g.  command-line arguments or --files-from entries), it
-              is  normally  an error if the file cannot be found.  This option
-              suppresses that error, and does not try to  transfer  the  file.
-              This  does  not affect subsequent vanished-file errors if a file
+              is normally an error if the file cannot be found.   This  option
+              suppresses  that  error,  and does not try to transfer the file.
+              This does not affect subsequent vanished-file errors if  a  file
               was initially found to be present and later is no longer there.
 
        --delete-missing-args
-              This option takes the behavior of the  (implied)  --ignore-miss‐
-              ing-args  option  a step farther: each missing arg will become a
-              deletion request of the corresponding destination  file  on  the
-              receiving  side (should it exist).  If the destination file is a
-              non-empty directory, it will only  be  successfully  deleted  if
+              This  option  takes the behavior of the (implied) --ignore-miss‐
+              ing-args option a step farther: each missing arg will  become  a
+              deletion  request  of  the corresponding destination file on the
+              receiving side (should it exist).  If the destination file is  a
+              non-empty  directory,  it  will  only be successfully deleted if
               --force or --delete are in effect.  Other than that, this option
               is independent of any other type of delete processing.
 
-              The missing source files are represented  by  special  file-list
-              entries  which  display as a "*missing" entry in the --list-only
+              The  missing  source  files are represented by special file-list
+              entries which display as a "*missing" entry in  the  --list-only
               output.
 
        --ignore-errors
-              Tells --delete to go ahead and delete files even when there  are
+              Tells  --delete to go ahead and delete files even when there are
               I/O errors.
 
        --force
-              This  option tells rsync to delete a non-empty directory when it
-              is to be replaced by a non-directory.  This is only relevant  if
+              This option tells rsync to delete a non-empty directory when  it
+              is  to be replaced by a non-directory.  This is only relevant if
               deletions are not active (see --delete for details).
 
               Note for older rsync versions: --force used to still be required
-              when using --delete-after, and it used to be non-functional  un‐
+              when  using --delete-after, and it used to be non-functional un‐
               less the --recursive option was also enabled.
 
        --max-delete=NUM
-              This  tells  rsync not to delete more than NUM files or directo‐
-              ries.  If that limit is  exceeded,  all  further  deletions  are
+              This tells rsync not to delete more than NUM files  or  directo‐
+              ries.   If  that  limit  is  exceeded, all further deletions are
               skipped through the end of the transfer.  At the end, rsync out‐
-              puts a warning (including a count of the skipped deletions)  and
+              puts  a warning (including a count of the skipped deletions) and
               exits with an error code of 25 (unless some more important error
               condition also occurred).
 
-              Beginning with version 3.0.0, you may specify --max-delete=0  to
-              be  warned about any extraneous files in the destination without
+              Beginning  with version 3.0.0, you may specify --max-delete=0 to
+              be warned about any extraneous files in the destination  without
               removing any of them.  Older clients interpreted this as "unlim‐
-              ited",  so if you don't know what version the client is, you can
-              use the less obvious --max-delete=-1  as  a  backward-compatible
-              way  to  specify that no deletions be allowed (though really old
+              ited", so if you don't know what version the client is, you  can
+              use  the  less  obvious --max-delete=-1 as a backward-compatible
+              way to specify that no deletions be allowed (though  really  old
               versions didn't warn when the limit was exceeded).
 
        --max-size=SIZE
-              This tells rsync to avoid transferring any file that  is  larger
+              This  tells  rsync to avoid transferring any file that is larger
               than the specified SIZE.  A numeric value can be suffixed with a
-              string to indicate the numeric  units  or  left  unqualified  to
-              specify  bytes.   Feel free to use a fractional value along with
+              string  to  indicate  the  numeric  units or left unqualified to
+              specify bytes.  Feel free to use a fractional value  along  with
               the units, such as --max-size=1.5m.
 
               This option is a TRANSFER RULE, so don't expect any exclude side
               effects.
 
               The first letter of a units string can be B (bytes), K (kilo), M
-              (mega), G (giga), T (tera), or P (peta).  If  the  string  is  a
+              (mega),  G  (giga),  T  (tera), or P (peta).  If the string is a
               single char or has "ib" added to it (e.g. "G" or "GiB") then the
-              units are multiples of 1024.  If you  use  a  two-letter  suffix
-              that  ends  with  a  "B" (e.g. "kb") then you get units that are
+              units  are  multiples  of  1024.  If you use a two-letter suffix
+              that ends with a "B" (e.g. "kb") then you  get  units  that  are
               multiples of 1000.  The string's letters can be any mix of upper
               and lower-case that you want to use.
 
               Finally, if the string ends with either "+1" or "-1", it is off‐
-              set by one byte in the indicated direction.  The largest  possi‐
+              set  by one byte in the indicated direction.  The largest possi‐
               ble value is usually 8192P-1.
 
-              Examples:   --max-size=1.5mb-1  is  1499999  bytes,  and  --max-
+              Examples:  --max-size=1.5mb-1  is  1499999  bytes,  and   --max-
               size=2g+1 is 2147483649 bytes.
 
-              Note that rsync versions prior to 3.1.0  did  not  allow  --max-
+              Note  that  rsync  versions  prior to 3.1.0 did not allow --max-
               size=0.
 
        --min-size=SIZE
-              This  tells rsync to avoid transferring any file that is smaller
-              than the specified SIZE, which  can  help  in  not  transferring
-              small,  junk files.  See the --max-size option for a description
+              This tells rsync to avoid transferring any file that is  smaller
+              than  the  specified  SIZE,  which  can help in not transferring
+              small, junk files.  See the --max-size option for a  description
               of SIZE and other info.
 
-              Note that rsync versions prior to 3.1.0  did  not  allow  --min-
+              Note  that  rsync  versions  prior to 3.1.0 did not allow --min-
               size=0.
 
        --max-alloc=SIZE
-              By  default  rsync  limits an individual malloc/realloc to about
-              1GB in size.  For most people this limit  works  just  fine  and
-              prevents  a  protocol  error  causing  rsync  to request massive
-              amounts of memory.  However, if you have many millions of  files
-              in  a  transfer,  a large amount of server memory, and you don't
-              want to split up your transfer into multiple parts, you can  in‐
-              crease  the  per-allocation  limit to something larger and rsync
+              By default rsync limits an individual  malloc/realloc  to  about
+              1GB  in  size.   For  most people this limit works just fine and
+              prevents a protocol  error  causing  rsync  to  request  massive
+              amounts  of memory.  However, if you have many millions of files
+              in a transfer, a large amount of server memory,  and  you  don't
+              want  to split up your transfer into multiple parts, you can in‐
+              crease the per-allocation limit to something  larger  and  rsync
               will consume more memory.
 
               Keep in mind that this is not a limit on the total size of allo‐
-              cated  memory.   It  is a sanity-check value for each individual
+              cated memory.  It is a sanity-check value  for  each  individual
               allocation.
 
-              See the --max-size option for a description of how SIZE  can  be
+              See  the  --max-size option for a description of how SIZE can be
               specified.  The default suffix if none is given is bytes.
 
-              Beginning in 3.2.3, a value of 0 specifies no limit.
+              A value of 0 is an easy way to say "the largest limit this build
+              supports".   It resolves to the same ceiling an explicit SIZE is
+              checked against, so it is never a  higher  limit  than  one  you
+              could have typed out yourself.
+
+              Because  the  option  is passed to the remote rsync as you wrote
+              it, each side resolves a 0 against its own maximum.  That  makes
+              0  the only spelling that is correct for both ends of a transfer
+              between hosts of different word sizes:  a  literal  value  large
+              enough  to be useful on a 64-bit client is rejected as too large
+              by a 32-bit daemon.
+
+              A daemon administrator who does not want clients to  change  the
+              configured allocation ceiling can set refuse options = max-alloc
+              in the module's rsyncd.conf.  This refuses every client-supplied
+              value, including 0.
 
               You  can  set  a  default  value  using the environment variable
               RSYNC_MAX_ALLOC using the same SIZE values as supported by  this
@@ -4714,6 +4886,10 @@ BATCH MODE
        version uses a new implementation.
 
 SYMBOLIC LINKS
+       This section describes symlink entries in the transfer. Symlink  compo‐
+       nents  in  operator-supplied  paths are handled separately; see --inse‐
+       cure-links.
+
        Three basic behaviors are possible when  rsync  encounters  a  symbolic
        link in the source directory.
 
@@ -4968,7 +5144,7 @@ SYMBOLIC LINKS
        Please report bugs! See the web site at https://rsync.samba.org/.
 
 VERSION
-       This manpage is current for version 3.2.7 of rsync.
+       This manpage is current for version 3.2.8 of rsync.
 
 INTERNAL OPTIONS
        The options --server and --sender are used  internally  by  rsync,  and
@@ -5012,4 +5188,4 @@ THANKS
        Mailing   lists   for   support   and   development  are  available  at
        https://lists.samba.org/.
 
-rsync 3.2.7                       20 Oct 2022                         rsync(1)
+rsync 3.2.8                       15 Nov 2026                         rsync(1)

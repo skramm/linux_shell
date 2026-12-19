@@ -303,4 +303,4 @@
        groupdel(8), groupmod(8), login.defs(5), subgid(5), subuid(5),
        useradd(8), userdel(8).
 
-shadow-utils 4.8.1                02/06/2024                        USERMOD(8)
+shadow-utils 4.8.1                12/04/2026                        USERMOD(8)

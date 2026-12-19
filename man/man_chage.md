@@ -120,4 +120,4 @@ NOTE
 ## SEE ALSO
        passwd(5), shadow(5).
 
-shadow-utils 4.8.1                02/06/2024                          CHAGE(1)
+shadow-utils 4.8.1                12/04/2026                          CHAGE(1)
