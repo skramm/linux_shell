@@ -607,3 +607,479 @@ No manual entry for spd-say
 bash: line 1: help: no help topics match `spd-say'.  Try `help help' or `man -k spd-say' or `info spd-say'.
 troff: <standard input>:1675: warning [p 14, 1.8i]: can't break line
 troff: <standard input>:1714: warning [p 14, 8.3i]: can't break line
+troff: <standard input>:171: warning [p 3, 3.8i]: can't break line
+No manual entry for iotop
+bash: line 1: help: no help topics match `iotop'.  Try `help help' or `man -k iotop' or `info iotop'.
+No manual entry for ddrescue
+bash: line 1: help: no help topics match `ddrescue'.  Try `help help' or `man -k ddrescue' or `info ddrescue'.
+No manual entry for pango-list
+bash: line 1: help: no help topics match `pango-list'.  Try `help help' or `man -k pango-list' or `info pango-list'.
+troff: <standard input>:13780: warning [p 132, 4.5i]: can't break line
+troff: <standard input>:13798: warning [p 132, 7.2i]: can't break line
+troff: <standard input>:13860: warning [p 132, 17.5i]: can't break line
+troff: <standard input>:13780: warning [p 132, 4.5i]: can't break line
+troff: <standard input>:13798: warning [p 132, 7.2i]: can't break line
+troff: <standard input>:13860: warning [p 132, 17.5i]: can't break line
+No manual entry for cloc
+bash: line 1: help: no help topics match `cloc'.  Try `help help' or `man -k cloc' or `info cloc'.
+No manual entry for cd
+No manual entry for pushd
+No manual entry for popd
+No manual entry for ripgrep
+bash: line 1: help: no help topics match `ripgrep'.  Try `help help' or `man -k ripgrep' or `info ripgrep'.
+troff: <standard input>:659: warning [p 10, 2.3i]: cannot adjust line
+troff: <standard input>:1157: warning [p 16, 1.5i]: cannot adjust line
+No manual entry for bat
+bash: line 1: help: no help topics match `bat'.  Try `help help' or `man -k bat' or `info bat'.
+troff: <standard input>:347: warning [p 4, 5.0i]: can't break line
+troff: <standard input>:347: warning [p 4, 5.2i]: can't break line
+No manual entry for jobs
+No manual entry for fg
+No manual entry for bg
+No manual entry for eval
+No manual entry for mknode
+bash: line 1: help: no help topics match `mknode'.  Try `help help' or `man -k mknode' or `info mknode'.
+troff: <standard input>:1382: warning [p 25, 4.7i]: can't break line
+troff: <standard input>:2788: warning [p 49, 0.2i]: can't break line
+troff: <standard input>:2798: warning [p 49, 1.2i]: can't break line
+troff: <standard input>:293: warning [p 3, 8.8i]: cannot adjust line
+No manual entry for rdap
+bash: line 1: help: no help topics match `rdap'.  Try `help help' or `man -k rdap' or `info rdap'.
+No manual entry for mtr
+bash: line 1: help: no help topics match `mtr'.  Try `help help' or `man -k mtr' or `info mtr'.
+No manual entry for alias
+No manual entry for unalias
+No manual entry for yum
+bash: line 1: help: no help topics match `yum'.  Try `help help' or `man -k yum' or `info yum'.
+No manual entry for rpm
+bash: line 1: help: no help topics match `rpm'.  Try `help help' or `man -k rpm' or `info rpm'.
+No manual entry for set
+No manual entry for export
+tbl:<standard input>:2170: unrecognised format 'T'
+tbl:<standard input>:2170: giving up on this table
+tbl:<standard input>:2178: unrecognised format '\'
+tbl:<standard input>:2178: giving up on this table
+tbl:<standard input>:2184: unrecognised format 'o'
+tbl:<standard input>:2184: giving up on this table
+tbl:<standard input>:2188: unrecognised format '('
+tbl:<standard input>:2188: giving up on this table
+tbl:<standard input>:2194: unrecognised format '('
+tbl:<standard input>:2194: giving up on this table
+No manual entry for pwgen
+bash: line 1: help: no help topics match `pwgen'.  Try `help help' or `man -k pwgen' or `info pwgen'.
+No manual entry for type
+troff: <standard input>:846: warning [p 10, 10.8i, div '3tbd1,1', 0.7i]: can't break line
+troff: <standard input>:846: warning [p 10, 10.8i, div '3tbd1,1', 1.0i]: can't break line
+troff: <standard input>:873: warning [p 10, 10.8i, div '3tbd6,1', 1.0i]: can't break line
+troff: <standard input>:2475: warning [p 17, 22.3i]: can't break line
+troff: <standard input>:1117: warning [p 12, 9.0i]: can't break line
+troff: <standard input>:1306: warning [p 12, 9.5i, div 'an-div', 0.0i]: cannot adjust line
+troff: <standard input>:1306: warning [p 12, 9.5i, div 'an-div', 0.2i]: cannot adjust line
+troff: <standard input>:1306: warning [p 12, 9.5i, div 'an-div', 0.3i]: cannot adjust line
+troff: <standard input>:1306: warning [p 12, 9.5i, div 'an-div', 0.5i]: can't break line
+troff: <standard input>:1308: warning [p 12, 10.2i, div 'an-div', 0.0i]: cannot adjust line
+troff: <standard input>:1308: warning [p 12, 10.2i, div 'an-div', 0.2i]: cannot adjust line
+troff: <standard input>:1308: warning [p 12, 10.2i, div 'an-div', 0.3i]: cannot adjust line
+troff: <standard input>:1308: warning [p 12, 10.2i, div 'an-div', 0.5i]: can't break line
+troff: <standard input>:150: warning [p 2, 6.5i]: can't break line
+No manual entry for pv
+bash: line 1: help: no help topics match `pv'.  Try `help help' or `man -k pv' or `info pv'.
+No manual entry for continue
+No manual entry for if
+No manual entry for while
+No manual entry for for
+No manual entry for source
+No manual entry for return
+No manual entry for function
+No manual entry for case
+No manual entry for shift
+No manual entry for trap
+No manual entry for until
+No manual entry for auditd
+bash: line 1: help: no help topics match `auditd'.  Try `help help' or `man -k auditd' or `info auditd'.
+No manual entry for aa-xxx
+bash: line 1: help: no help topics match `aa-xxx'.  Try `help help' or `man -k aa-xxx' or `info aa-xxx'.
+No manual entry for stress
+bash: line 1: help: no help topics match `stress'.  Try `help help' or `man -k stress' or `info stress'.
+No manual entry for hey
+bash: line 1: help: no help topics match `hey'.  Try `help help' or `man -k hey' or `info hey'.
+No manual entry for wl-paste
+bash: line 1: help: no help topics match `wl-paste'.  Try `help help' or `man -k wl-paste' or `info wl-paste'.
+No manual entry for evtest
+bash: line 1: help: no help topics match `evtest'.  Try `help help' or `man -k evtest' or `info evtest'.
+troff: <standard input>:46: warning [p 1, 3.5i]: can't break line
+troff: <standard input>:1703: warning [p 25, 8.8i]: can't break line
+troff: <standard input>:49: warning [p 1, 9.0i, div 'an-div', 0.0i]: cannot adjust line
+No manual entry for jo
+No manual entry for xcowsay
+bash: line 1: help: no help topics match `xcowsay'.  Try `help help' or `man -k xcowsay' or `info xcowsay'.
+No manual entry for help
+No manual entry for tldr
+bash: line 1: help: no help topics match `tldr'.  Try `help help' or `man -k tldr' or `info tldr'.
+No manual entry for melt
+bash: line 1: help: no help topics match `melt'.  Try `help help' or `man -k melt' or `info melt'.
+troff: <standard input>:1873: warning [p 20, 2.2i, div 'an-div', 0.2i]: can't break line
+troff: <standard input>:2049: warning [p 21, 14.0i, div 'an-div', 0.2i]: can't break line
+troff: <standard input>:2136: warning [p 22, 10.7i, div 'an-div', 0.2i]: can't break line
+troff: <standard input>:1177: warning [p 16, 4.2i]: cannot adjust line
+troff: <standard input>:1578: warning [p 21, 0.3i]: cannot adjust line
+troff: <standard input>:2148: warning [p 27, 5.2i]: cannot adjust line
+troff: <standard input>:2828: warning [p 33, 12.0i]: cannot adjust line
+troff: <standard input>:2909: warning [p 34, 11.8i]: cannot adjust line
+No manual entry for asciinema
+bash: line 1: help: no help topics match `asciinema'.  Try `help help' or `man -k asciinema' or `info asciinema'.
+troff: <standard input>:1675: warning [p 14, 1.8i]: can't break line
+troff: <standard input>:1714: warning [p 14, 8.3i]: can't break line
+No manual entry for screen
+bash: line 1: help: no help topics match `screen'.  Try `help help' or `man -k screen' or `info screen'.
+troff: <standard input>:171: warning [p 3, 3.8i]: can't break line
+No manual entry for iotop
+bash: line 1: help: no help topics match `iotop'.  Try `help help' or `man -k iotop' or `info iotop'.
+No manual entry for ddrescue
+bash: line 1: help: no help topics match `ddrescue'.  Try `help help' or `man -k ddrescue' or `info ddrescue'.
+No manual entry for pango-list
+bash: line 1: help: no help topics match `pango-list'.  Try `help help' or `man -k pango-list' or `info pango-list'.
+troff: <standard input>:13780: warning [p 132, 4.5i]: can't break line
+troff: <standard input>:13798: warning [p 132, 7.2i]: can't break line
+troff: <standard input>:13860: warning [p 132, 17.5i]: can't break line
+troff: <standard input>:13780: warning [p 132, 4.5i]: can't break line
+troff: <standard input>:13798: warning [p 132, 7.2i]: can't break line
+troff: <standard input>:13860: warning [p 132, 17.5i]: can't break line
+No manual entry for cloc
+bash: line 1: help: no help topics match `cloc'.  Try `help help' or `man -k cloc' or `info cloc'.
+No manual entry for cd
+No manual entry for pushd
+No manual entry for popd
+No manual entry for ripgrep
+bash: line 1: help: no help topics match `ripgrep'.  Try `help help' or `man -k ripgrep' or `info ripgrep'.
+No manual entry for bat
+bash: line 1: help: no help topics match `bat'.  Try `help help' or `man -k bat' or `info bat'.
+No manual entry for jobs
+No manual entry for fg
+No manual entry for bg
+No manual entry for eval
+No manual entry for mknode
+bash: line 1: help: no help topics match `mknode'.  Try `help help' or `man -k mknode' or `info mknode'.
+troff: <standard input>:2798: warning [p 33, 11.3i]: can't break line
+No manual entry for rdap
+bash: line 1: help: no help topics match `rdap'.  Try `help help' or `man -k rdap' or `info rdap'.
+No manual entry for mtr
+bash: line 1: help: no help topics match `mtr'.  Try `help help' or `man -k mtr' or `info mtr'.
+No manual entry for alias
+No manual entry for unalias
+No manual entry for yum
+bash: line 1: help: no help topics match `yum'.  Try `help help' or `man -k yum' or `info yum'.
+No manual entry for rpm
+bash: line 1: help: no help topics match `rpm'.  Try `help help' or `man -k rpm' or `info rpm'.
+No manual entry for set
+No manual entry for export
+tbl:<standard input>:2170: unrecognised format 'T'
+tbl:<standard input>:2170: giving up on this table
+tbl:<standard input>:2178: unrecognised format '\'
+tbl:<standard input>:2178: giving up on this table
+tbl:<standard input>:2184: unrecognised format 'o'
+tbl:<standard input>:2184: giving up on this table
+tbl:<standard input>:2188: unrecognised format '('
+tbl:<standard input>:2188: giving up on this table
+tbl:<standard input>:2194: unrecognised format '('
+tbl:<standard input>:2194: giving up on this table
+No manual entry for pwgen
+bash: line 1: help: no help topics match `pwgen'.  Try `help help' or `man -k pwgen' or `info pwgen'.
+No manual entry for type
+troff: <standard input>:1306: warning [p 9, 8.3i, div 'an-div', 0.0i]: cannot adjust line
+troff: <standard input>:1308: warning [p 9, 8.7i, div 'an-div', 0.0i]: cannot adjust line
+No manual entry for pv
+bash: line 1: help: no help topics match `pv'.  Try `help help' or `man -k pv' or `info pv'.
+No manual entry for continue
+No manual entry for if
+No manual entry for while
+No manual entry for for
+No manual entry for source
+No manual entry for return
+No manual entry for function
+No manual entry for case
+No manual entry for shift
+No manual entry for trap
+No manual entry for until
+No manual entry for auditd
+bash: line 1: help: no help topics match `auditd'.  Try `help help' or `man -k auditd' or `info auditd'.
+No manual entry for aa-xxx
+bash: line 1: help: no help topics match `aa-xxx'.  Try `help help' or `man -k aa-xxx' or `info aa-xxx'.
+No manual entry for stress
+bash: line 1: help: no help topics match `stress'.  Try `help help' or `man -k stress' or `info stress'.
+No manual entry for hey
+bash: line 1: help: no help topics match `hey'.  Try `help help' or `man -k hey' or `info hey'.
+No manual entry for wl-paste
+bash: line 1: help: no help topics match `wl-paste'.  Try `help help' or `man -k wl-paste' or `info wl-paste'.
+No manual entry for evtest
+bash: line 1: help: no help topics match `evtest'.  Try `help help' or `man -k evtest' or `info evtest'.
+No manual entry for jo
+No manual entry for xcowsay
+bash: line 1: help: no help topics match `xcowsay'.  Try `help help' or `man -k xcowsay' or `info xcowsay'.
+No manual entry for help
+No manual entry for tldr
+bash: line 1: help: no help topics match `tldr'.  Try `help help' or `man -k tldr' or `info tldr'.
+No manual entry for melt
+bash: line 1: help: no help topics match `melt'.  Try `help help' or `man -k melt' or `info melt'.
+No manual entry for asciinema
+bash: line 1: help: no help topics match `asciinema'.  Try `help help' or `man -k asciinema' or `info asciinema'.
+No manual entry for screen
+bash: line 1: help: no help topics match `screen'.  Try `help help' or `man -k screen' or `info screen'.
+No manual entry for iotop
+bash: line 1: help: no help topics match `iotop'.  Try `help help' or `man -k iotop' or `info iotop'.
+No manual entry for ddrescue
+bash: line 1: help: no help topics match `ddrescue'.  Try `help help' or `man -k ddrescue' or `info ddrescue'.
+No manual entry for pango-list
+bash: line 1: help: no help topics match `pango-list'.  Try `help help' or `man -k pango-list' or `info pango-list'.
+No manual entry for cloc
+bash: line 1: help: no help topics match `cloc'.  Try `help help' or `man -k cloc' or `info cloc'.
+No manual entry for cd
+No manual entry for pushd
+No manual entry for popd
+No manual entry for ripgrep
+bash: line 1: help: no help topics match `ripgrep'.  Try `help help' or `man -k ripgrep' or `info ripgrep'.
+No manual entry for bat
+bash: line 1: help: no help topics match `bat'.  Try `help help' or `man -k bat' or `info bat'.
+No manual entry for jobs
+No manual entry for fg
+No manual entry for bg
+No manual entry for eval
+No manual entry for mknode
+bash: line 1: help: no help topics match `mknode'.  Try `help help' or `man -k mknode' or `info mknode'.
+troff: <standard input>:2798: warning [p 33, 11.3i]: can't break line
+No manual entry for rdap
+bash: line 1: help: no help topics match `rdap'.  Try `help help' or `man -k rdap' or `info rdap'.
+No manual entry for mtr
+bash: line 1: help: no help topics match `mtr'.  Try `help help' or `man -k mtr' or `info mtr'.
+No manual entry for alias
+No manual entry for unalias
+No manual entry for yum
+bash: line 1: help: no help topics match `yum'.  Try `help help' or `man -k yum' or `info yum'.
+No manual entry for rpm
+bash: line 1: help: no help topics match `rpm'.  Try `help help' or `man -k rpm' or `info rpm'.
+No manual entry for set
+No manual entry for export
+tbl:<standard input>:2170: unrecognised format 'T'
+tbl:<standard input>:2170: giving up on this table
+tbl:<standard input>:2178: unrecognised format '\'
+tbl:<standard input>:2178: giving up on this table
+tbl:<standard input>:2184: unrecognised format 'o'
+tbl:<standard input>:2184: giving up on this table
+tbl:<standard input>:2188: unrecognised format '('
+tbl:<standard input>:2188: giving up on this table
+tbl:<standard input>:2194: unrecognised format '('
+tbl:<standard input>:2194: giving up on this table
+No manual entry for pwgen
+bash: line 1: help: no help topics match `pwgen'.  Try `help help' or `man -k pwgen' or `info pwgen'.
+No manual entry for type
+troff: <standard input>:1306: warning [p 9, 8.3i, div 'an-div', 0.0i]: cannot adjust line
+troff: <standard input>:1308: warning [p 9, 8.7i, div 'an-div', 0.0i]: cannot adjust line
+No manual entry for pv
+bash: line 1: help: no help topics match `pv'.  Try `help help' or `man -k pv' or `info pv'.
+No manual entry for continue
+No manual entry for if
+No manual entry for while
+No manual entry for for
+No manual entry for source
+No manual entry for return
+No manual entry for function
+No manual entry for case
+No manual entry for shift
+No manual entry for trap
+No manual entry for until
+No manual entry for auditd
+bash: line 1: help: no help topics match `auditd'.  Try `help help' or `man -k auditd' or `info auditd'.
+No manual entry for aa-xxx
+bash: line 1: help: no help topics match `aa-xxx'.  Try `help help' or `man -k aa-xxx' or `info aa-xxx'.
+No manual entry for stress
+bash: line 1: help: no help topics match `stress'.  Try `help help' or `man -k stress' or `info stress'.
+No manual entry for hey
+bash: line 1: help: no help topics match `hey'.  Try `help help' or `man -k hey' or `info hey'.
+No manual entry for wl-paste
+bash: line 1: help: no help topics match `wl-paste'.  Try `help help' or `man -k wl-paste' or `info wl-paste'.
+No manual entry for evtest
+bash: line 1: help: no help topics match `evtest'.  Try `help help' or `man -k evtest' or `info evtest'.
+No manual entry for jo
+No manual entry for xcowsay
+bash: line 1: help: no help topics match `xcowsay'.  Try `help help' or `man -k xcowsay' or `info xcowsay'.
+No manual entry for help
+No manual entry for tldr
+bash: line 1: help: no help topics match `tldr'.  Try `help help' or `man -k tldr' or `info tldr'.
+No manual entry for melt
+bash: line 1: help: no help topics match `melt'.  Try `help help' or `man -k melt' or `info melt'.
+No manual entry for asciinema
+bash: line 1: help: no help topics match `asciinema'.  Try `help help' or `man -k asciinema' or `info asciinema'.
+No manual entry for screen
+bash: line 1: help: no help topics match `screen'.  Try `help help' or `man -k screen' or `info screen'.
+No manual entry for iotop
+bash: line 1: help: no help topics match `iotop'.  Try `help help' or `man -k iotop' or `info iotop'.
+No manual entry for ddrescue
+bash: line 1: help: no help topics match `ddrescue'.  Try `help help' or `man -k ddrescue' or `info ddrescue'.
+No manual entry for pango-list
+bash: line 1: help: no help topics match `pango-list'.  Try `help help' or `man -k pango-list' or `info pango-list'.
+No manual entry for cloc
+bash: line 1: help: no help topics match `cloc'.  Try `help help' or `man -k cloc' or `info cloc'.
+No manual entry for cd
+No manual entry for pushd
+No manual entry for popd
+No manual entry for ripgrep
+bash: line 1: help: no help topics match `ripgrep'.  Try `help help' or `man -k ripgrep' or `info ripgrep'.
+No manual entry for bat
+bash: line 1: help: no help topics match `bat'.  Try `help help' or `man -k bat' or `info bat'.
+No manual entry for jobs
+No manual entry for fg
+No manual entry for bg
+No manual entry for eval
+No manual entry for mknode
+bash: line 1: help: no help topics match `mknode'.  Try `help help' or `man -k mknode' or `info mknode'.
+troff: <standard input>:2798: warning [p 33, 11.3i]: can't break line
+No manual entry for rdap
+bash: line 1: help: no help topics match `rdap'.  Try `help help' or `man -k rdap' or `info rdap'.
+No manual entry for mtr
+bash: line 1: help: no help topics match `mtr'.  Try `help help' or `man -k mtr' or `info mtr'.
+No manual entry for alias
+No manual entry for unalias
+No manual entry for yum
+bash: line 1: help: no help topics match `yum'.  Try `help help' or `man -k yum' or `info yum'.
+No manual entry for rpm
+bash: line 1: help: no help topics match `rpm'.  Try `help help' or `man -k rpm' or `info rpm'.
+No manual entry for set
+No manual entry for export
+tbl:<standard input>:2170: unrecognised format 'T'
+tbl:<standard input>:2170: giving up on this table
+tbl:<standard input>:2178: unrecognised format '\'
+tbl:<standard input>:2178: giving up on this table
+tbl:<standard input>:2184: unrecognised format 'o'
+tbl:<standard input>:2184: giving up on this table
+tbl:<standard input>:2188: unrecognised format '('
+tbl:<standard input>:2188: giving up on this table
+tbl:<standard input>:2194: unrecognised format '('
+tbl:<standard input>:2194: giving up on this table
+No manual entry for pwgen
+bash: line 1: help: no help topics match `pwgen'.  Try `help help' or `man -k pwgen' or `info pwgen'.
+No manual entry for type
+troff: <standard input>:1306: warning [p 9, 8.3i, div 'an-div', 0.0i]: cannot adjust line
+troff: <standard input>:1308: warning [p 9, 8.7i, div 'an-div', 0.0i]: cannot adjust line
+No manual entry for pv
+bash: line 1: help: no help topics match `pv'.  Try `help help' or `man -k pv' or `info pv'.
+No manual entry for continue
+No manual entry for if
+No manual entry for while
+No manual entry for for
+No manual entry for source
+No manual entry for return
+No manual entry for function
+No manual entry for case
+No manual entry for shift
+No manual entry for trap
+No manual entry for until
+No manual entry for auditd
+bash: line 1: help: no help topics match `auditd'.  Try `help help' or `man -k auditd' or `info auditd'.
+No manual entry for aa-xxx
+bash: line 1: help: no help topics match `aa-xxx'.  Try `help help' or `man -k aa-xxx' or `info aa-xxx'.
+No manual entry for stress
+bash: line 1: help: no help topics match `stress'.  Try `help help' or `man -k stress' or `info stress'.
+No manual entry for hey
+bash: line 1: help: no help topics match `hey'.  Try `help help' or `man -k hey' or `info hey'.
+No manual entry for wl-paste
+bash: line 1: help: no help topics match `wl-paste'.  Try `help help' or `man -k wl-paste' or `info wl-paste'.
+No manual entry for evtest
+bash: line 1: help: no help topics match `evtest'.  Try `help help' or `man -k evtest' or `info evtest'.
+No manual entry for jo
+No manual entry for xcowsay
+bash: line 1: help: no help topics match `xcowsay'.  Try `help help' or `man -k xcowsay' or `info xcowsay'.
+No manual entry for help
+No manual entry for tldr
+bash: line 1: help: no help topics match `tldr'.  Try `help help' or `man -k tldr' or `info tldr'.
+No manual entry for melt
+bash: line 1: help: no help topics match `melt'.  Try `help help' or `man -k melt' or `info melt'.
+No manual entry for asciinema
+bash: line 1: help: no help topics match `asciinema'.  Try `help help' or `man -k asciinema' or `info asciinema'.
+No manual entry for screen
+bash: line 1: help: no help topics match `screen'.  Try `help help' or `man -k screen' or `info screen'.
+No manual entry for iotop
+bash: line 1: help: no help topics match `iotop'.  Try `help help' or `man -k iotop' or `info iotop'.
+No manual entry for ddrescue
+bash: line 1: help: no help topics match `ddrescue'.  Try `help help' or `man -k ddrescue' or `info ddrescue'.
+No manual entry for pango-list
+bash: line 1: help: no help topics match `pango-list'.  Try `help help' or `man -k pango-list' or `info pango-list'.
+No manual entry for cloc
+bash: line 1: help: no help topics match `cloc'.  Try `help help' or `man -k cloc' or `info cloc'.
+No manual entry for cd
+No manual entry for pushd
+No manual entry for popd
+No manual entry for ripgrep
+bash: line 1: help: no help topics match `ripgrep'.  Try `help help' or `man -k ripgrep' or `info ripgrep'.
+No manual entry for bat
+bash: line 1: help: no help topics match `bat'.  Try `help help' or `man -k bat' or `info bat'.
+No manual entry for jobs
+No manual entry for fg
+No manual entry for bg
+No manual entry for eval
+No manual entry for mknode
+bash: line 1: help: no help topics match `mknode'.  Try `help help' or `man -k mknode' or `info mknode'.
+troff: <standard input>:2798: warning [p 33, 11.3i]: can't break line
+No manual entry for rdap
+bash: line 1: help: no help topics match `rdap'.  Try `help help' or `man -k rdap' or `info rdap'.
+No manual entry for mtr
+bash: line 1: help: no help topics match `mtr'.  Try `help help' or `man -k mtr' or `info mtr'.
+No manual entry for alias
+No manual entry for unalias
+No manual entry for yum
+bash: line 1: help: no help topics match `yum'.  Try `help help' or `man -k yum' or `info yum'.
+No manual entry for rpm
+bash: line 1: help: no help topics match `rpm'.  Try `help help' or `man -k rpm' or `info rpm'.
+No manual entry for set
+No manual entry for export
+tbl:<standard input>:2170: unrecognised format 'T'
+tbl:<standard input>:2170: giving up on this table
+tbl:<standard input>:2178: unrecognised format '\'
+tbl:<standard input>:2178: giving up on this table
+tbl:<standard input>:2184: unrecognised format 'o'
+tbl:<standard input>:2184: giving up on this table
+tbl:<standard input>:2188: unrecognised format '('
+tbl:<standard input>:2188: giving up on this table
+tbl:<standard input>:2194: unrecognised format '('
+tbl:<standard input>:2194: giving up on this table
+No manual entry for pwgen
+bash: line 1: help: no help topics match `pwgen'.  Try `help help' or `man -k pwgen' or `info pwgen'.
+No manual entry for type
+troff: <standard input>:1306: warning [p 9, 8.3i, div 'an-div', 0.0i]: cannot adjust line
+troff: <standard input>:1308: warning [p 9, 8.7i, div 'an-div', 0.0i]: cannot adjust line
+No manual entry for pv
+bash: line 1: help: no help topics match `pv'.  Try `help help' or `man -k pv' or `info pv'.
+No manual entry for continue
+No manual entry for if
+No manual entry for while
+No manual entry for for
+No manual entry for source
+No manual entry for return
+No manual entry for function
+No manual entry for case
+No manual entry for shift
+No manual entry for trap
+No manual entry for until
+No manual entry for auditd
+bash: line 1: help: no help topics match `auditd'.  Try `help help' or `man -k auditd' or `info auditd'.
+No manual entry for aa-xxx
+bash: line 1: help: no help topics match `aa-xxx'.  Try `help help' or `man -k aa-xxx' or `info aa-xxx'.
+No manual entry for stress
+bash: line 1: help: no help topics match `stress'.  Try `help help' or `man -k stress' or `info stress'.
+No manual entry for hey
+bash: line 1: help: no help topics match `hey'.  Try `help help' or `man -k hey' or `info hey'.
+No manual entry for wl-paste
+bash: line 1: help: no help topics match `wl-paste'.  Try `help help' or `man -k wl-paste' or `info wl-paste'.
+No manual entry for evtest
+bash: line 1: help: no help topics match `evtest'.  Try `help help' or `man -k evtest' or `info evtest'.
+No manual entry for jo
+No manual entry for xcowsay
+bash: line 1: help: no help topics match `xcowsay'.  Try `help help' or `man -k xcowsay' or `info xcowsay'.
+No manual entry for help
+No manual entry for tldr
+bash: line 1: help: no help topics match `tldr'.  Try `help help' or `man -k tldr' or `info tldr'.
+No manual entry for melt
+bash: line 1: help: no help topics match `melt'.  Try `help help' or `man -k melt' or `info melt'.
+No manual entry for asciinema
+bash: line 1: help: no help topics match `asciinema'.  Try `help help' or `man -k asciinema' or `info asciinema'.
+No manual entry for screen
+bash: line 1: help: no help topics match `screen'.  Try `help help' or `man -k screen' or `info screen'.
